@@ -55,7 +55,8 @@
 }
 .label svg {
   bottom: 0;
-  filter: drop-shadow(0 2px 3px var(--color-shadow));
+  filter: drop-shadow(0 0.5px 1.2px var(--color-shadow))
+    drop-shadow(0 4px 7px var(--color-glow));
   height: 31px;
   left: -20px;
   overflow: visible;
@@ -68,8 +69,18 @@
   top: 0;
   transform: none;
 }
+/* From the light side of the logo to its dark side */
+stop {
+  stop-color: var(--color-sky);
+}
+stop:first-child {
+  stop-color: var(--color-ice);
+}
+stop:last-child {
+  stop-color: var(--color-indigo);
+}
 .label path {
-  fill: var(--color-ink);
+  fill: url("#glass");
   stroke: var(--color-paper);
   stroke-linejoin: round;
   stroke-width: 8;
@@ -109,8 +120,8 @@
    to movePointer so the first fade cannot move it to the window origin. */
 .pointer {
   animation: pointer-fade var(--motion-quick) var(--ease-out);
-  filter: drop-shadow(0 0 7px var(--color-glow))
-    drop-shadow(0 0 18px var(--color-glow));
+  filter: drop-shadow(0 0.5px 1.2px var(--color-shadow))
+    drop-shadow(0 5px 9px var(--color-glow));
   height: 34px;
   left: 0;
   margin: -2px 0 0 -16px;
@@ -142,8 +153,34 @@
 .pointer.tap svg {
   animation: tap var(--motion-quick);
 }
+.pointer.glide svg {
+  animation: lean var(--motion-quick) var(--ease-out);
+}
+.pointer.slow.glide svg {
+  animation-duration: var(--motion-arrive);
+}
+/* A ring spreads from the tip with each press. */
+.pointer::after {
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--color-paper);
+  content: "";
+  height: 36px;
+  left: -2px;
+  opacity: 0;
+  position: absolute;
+  top: -16px;
+  width: 36px;
+}
+.windows .pointer::after {
+  left: calc(var(--tip-x) - 18px);
+  top: calc(var(--tip-y) - 18px);
+}
+.pointer.tap::after {
+  animation: ring var(--motion-move) var(--ease-out);
+}
 .pointer path {
-  fill: var(--color-ink);
+  fill: url("#glass");
   stroke: var(--color-paper);
   stroke-linejoin: round;
   stroke-width: 7;
@@ -153,6 +190,17 @@
     opacity: 0;
   }
 }
+@keyframes lean {
+  35% {
+    transform: rotate(calc(-38deg + var(--lean, 0deg)));
+  }
+}
+@keyframes ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.15);
+  }
+}
 @keyframes tap {
   50% {
     transform: rotate(-38deg) scale(0.78);
@@ -160,7 +208,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pointer,
-  .pointer.tap svg {
+  .pointer.glide svg,
+  .pointer.tap svg,
+  .pointer.tap::after {
     animation: none;
     transition: none;
   }

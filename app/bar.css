@@ -11,7 +11,6 @@
   display: flex;
   flex-direction: column;
   height: var(--command-height);
-  padding-top: 2px;
 }
 #orb {
   -webkit-app-region: drag;
@@ -21,20 +20,27 @@
   align-items: center;
   border-radius: var(--radius-pill);
   display: flex;
-  gap: 9px;
-  height: 38px;
+  gap: 8px;
+  height: 34px;
   /* The orb rests on the bar. */
-  margin-top: -6px;
+  margin-top: -8px;
   overflow: hidden;
-  padding: 0 4px 0 16px;
+  padding: 0 4px 0 15px;
   transition: width var(--motion-move) var(--ease-out);
   width: 240px;
+}
+#pill .rnd:not(#gear) {
+  height: 26px;
+  width: 26px;
 }
 #pill .rnd:not(.stop, :hover) {
   background: none;
 }
+#pill .btn {
+  min-height: 26px;
+}
 #mark {
-  margin-right: 9px;
+  margin-right: 6px;
 }
 #prompt {
   background: none;
@@ -52,7 +58,7 @@
 }
 #words {
   flex: 1;
-  letter-spacing: -0.01em;
+  font-weight: 500;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -69,7 +75,8 @@
 /* Always in the Tab order, but it takes no room until it’s needed. Then it
    takes room from the field, so the bar and the microphone stay put. */
 #gear {
-  margin-left: -9px;
+  height: 26px;
+  margin-left: -8px;
   opacity: 0;
   overflow: hidden;
   transition:
@@ -82,7 +89,7 @@
 #gear:focus-visible {
   margin-left: 0;
   opacity: 1;
-  width: 30px;
+  width: 26px;
 }
 #carry {
   white-space: nowrap;
@@ -95,7 +102,7 @@
   max-height: calc(var(--room) - var(--command-height) - var(--gap));
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 14px 16px 16px;
+  padding: 16px;
 }
 /* An answer is a bubble of its own, as wide as its words. */
 #sheet[data-kind="reply"] {
@@ -110,8 +117,7 @@
 #settings {
   /* Each page restores its own scroll position when its contents change. */
   overflow-anchor: none;
-  padding-bottom: 8px;
-  padding-top: 4px;
+  padding: 12px;
 }
 /* The same page change hides the command and frees its space for the list. */
 #bar.paged {
@@ -124,6 +130,7 @@
 /* The heading stays put while the page scrolls under it. */
 .paged #settings {
   background: var(--color-surface-solid);
+  padding-top: 4px;
 }
 .head {
   align-items: center;
@@ -132,11 +139,11 @@
   border-radius: var(--radius-tile) var(--radius-tile) 0 0;
   display: flex;
   font-size: var(--size-heading);
-  font-weight: 630;
+  font-weight: 600;
   gap: 8px;
   height: 46px;
   letter-spacing: -0.012em;
-  margin: 0 -8px;
+  margin: 0 -5px;
 }
 .head .rnd {
   background: none;
@@ -169,12 +176,16 @@
   color: var(--color-link);
   cursor: pointer;
 }
+.cmds {
+  background: var(--color-group);
+  border-radius: var(--radius-tile);
+}
 .cmds > div {
   border-top: 1px solid var(--color-line);
   display: flex;
-  font-weight: 560;
+  font-weight: 500;
   gap: 12px;
-  padding: 8px 0;
+  padding: 9px 12px;
 }
 .cmds > div:first-child {
   border: 0;

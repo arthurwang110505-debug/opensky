@@ -8,7 +8,6 @@ header {
   display: flex;
   flex-direction: column;
   height: 82px;
-  padding-top: 2px;
 }
 .orb {
   z-index: 1;
@@ -17,13 +16,18 @@ header {
   align-items: center;
   border-radius: var(--radius-pill);
   display: flex;
-  gap: 9px;
-  height: 38px;
-  margin-top: -6px;
+  gap: 8px;
+  height: 34px;
+  margin-top: -8px;
   max-width: 100%;
-  padding: 0 4px 0 16px;
+  padding: 0 4px 0 15px;
+}
+#pill .rnd {
+  height: 26px;
+  width: 26px;
 }
 #waiting {
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

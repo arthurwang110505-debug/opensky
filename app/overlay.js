@@ -41,27 +41,37 @@ function drawLine(el, x, y, w, h) {
   el.append(svg);
 }
 // Opensky's own pointer, the peak of its logo. The tip is the exact place. It
-// glides there from where it last was, and dips as it presses.
-let peak;
+// glides there from where it last was, leaning into the way it goes, and dips
+// as it presses. It only ever turns around its tip.
+let peak, from;
 function movePointer(step, pixel) {
   const { x, y } = overlayPoint(step, pixel);
   const at = `translate(${x}px, ${y}px)`;
   if (!peak?.isConnected) {
     peak = document.createElement("div");
-    peak.innerHTML =
-      '<svg viewBox="12 20 102 80"><path d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>';
+    peak.innerHTML = `<svg viewBox="12 20 102 80">${glass}<path d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>`;
     peak.className = "pointer";
     document.body.append(peak);
     // The first time, it comes up from a little below.
     peak.style.transform = at + " translate(40px, 60px)";
+    from = { x: x + 40, y: y + 60 };
     void peak.offsetWidth;
   }
   peak.className = step.slow ? "pointer slow" : "pointer";
   peak.style.transform = at;
+  const far = Math.hypot(x - from.x, y - from.y);
+  // Its tail trails behind, so a move across its own direction turns it most.
+  const turn = (x - from.x - (y - from.y)) / (far || 1);
+  peak.style.setProperty("--lean", Math.min(1, far / 400) * turn * 12 + "deg");
+  if (far > 2) {
+    void peak.offsetWidth;
+    peak.classList.add("glide");
+  }
+  from = { x, y };
 }
 function tapPointer() {
   if (!peak) return;
-  peak.classList.remove("tap");
+  peak.classList.remove("glide", "tap");
   void peak.offsetWidth;
   peak.classList.add("tap");
 }

@@ -5,6 +5,9 @@ function bubble(text) {
   label.textContent = text;
   return label;
 }
+// The colors of the logo, inside the pointer's white edge
+const glass =
+  '<linearGradient id="glass" x2=".35" y2="1"><stop/><stop offset=".5"/><stop offset="1"/></linearGradient>';
 // The logo's peak points at the exact coordinate. Its label stays off it.
 function pointer() {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -16,7 +19,7 @@ function pointer() {
       : "14.500 22 108 84",
   );
   svg.setAttribute("aria-hidden", "true");
-  svg.innerHTML = '<path d="M18 87 65 29q4-5 7 1l37 57-38-24z"/>';
+  svg.innerHTML = glass + '<path d="M18 87 65 29q4-5 7 1l37 57-38-24z"/>';
   return svg;
 }
 function placeLabel(

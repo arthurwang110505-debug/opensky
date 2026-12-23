@@ -165,36 +165,102 @@ function drawSky(canvas, up, time) {
   c.fillStyle = g;
   c.fillRect(0, 400, width, 200);
 }
+const [ice, sky, indigo, violet, snow] = [
+  "#66d7ff",
+  "#268bff",
+  "#3844df",
+  "#6a5cff",
+  "#ffffff",
+];
+const edge = (angle, time, level) =>
+  1 +
+  (0.008 + level * 0.06) *
+    (0.5 * Math.sin(3 * angle + time * 1.7) +
+      0.35 * Math.sin(2 * angle - time * 1.1) +
+      0.15 * Math.sin(5 * angle + time * 2.6));
+// The glass that moves with the voice, as in app/wave.js
 function drawWave(canvas, level, time) {
-  const { clientWidth: width, clientHeight: height } = canvas;
-  if (!width) return;
-  const ratio = Math.min(2, devicePixelRatio || 1);
-  if (canvas.width !== Math.round(width * ratio)) {
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+  const ratio = Math.min(2, devicePixelRatio) || 1;
+  const { clientWidth: size } = canvas;
+  if (!size) return;
+  if (canvas.width !== Math.round(size * ratio))
+    canvas.width = canvas.height = Math.round(size * ratio);
+  const context = canvas.getContext("2d");
+  const radius = size * 0.464;
+  const now = time / 1000;
+  // One unit is the radius of the orb at rest.
+  const unit = ratio * radius;
+  context.setTransform(unit, 0, 0, unit, canvas.width / 2, canvas.height / 2);
+  context.clearRect(-2, -2, 4, 4);
+  context.beginPath();
+  for (let i = 0; i < 72; i++) {
+    const angle = (i / 72) * 2 * Math.PI;
+    const r = edge(angle, now, level);
+    context.lineTo(r * Math.cos(angle), r * Math.sin(angle));
   }
-  const c = canvas.getContext("2d");
-  c.setTransform(ratio, 0, 0, ratio, 0, 0);
-  c.clearRect(0, 0, width, height);
-  for (const [color, alpha, pace, stretch] of [
-    ["#66d7ff", 0.75, 1.7, 1.2],
-    ["#ffffff", 0.96, 1, 0.9],
+  context.closePath();
+  const glass = context.createLinearGradient(0, -1, 0, 1);
+  glass.addColorStop(0, ice);
+  glass.addColorStop(0.56, sky);
+  glass.addColorStop(1, indigo);
+  context.fillStyle = glass;
+  context.fill();
+  context.save();
+  context.clip();
+  // Lights that drift inside. Silence leaves them dim, so the orb never looks
+  // broken, and a voice makes them bright.
+  for (const [color, x, y, r, alpha] of [
+    [violet, 0.25 * Math.sin(now * 0.7), 1.05, 0.95, 0.9],
+    [ice, -0.4 + 0.2 * Math.sin(now * 0.9), -0.6, 0.95, 0.75],
+    [
+      snow,
+      0.5 * Math.cos(now * 1.3),
+      0.45 * Math.sin(now * 1.7),
+      0.7,
+      0.55 * level,
+    ],
+    [
+      ice,
+      -0.5 * Math.cos(now * 1.1),
+      0.5 * Math.sin(now * 0.8),
+      0.7,
+      0.6 * level,
+    ],
   ]) {
-    c.beginPath();
-    c.moveTo(0, height);
-    for (let x = 0; x <= width; x++) {
-      const middle = 0.4 + 0.6 * Math.sin((Math.PI * x) / width);
-      const peak = ridge((x / width) * 2.4 + time / (900 * pace), 5 + pace * 9);
-      const tall = 0.14 + peak * middle * (0.18 + level * 0.72) * stretch;
-      c.lineTo(x, height * (1 - Math.min(0.92, tall)));
-    }
-    c.lineTo(width, height);
-    c.closePath();
-    c.globalAlpha = alpha;
-    c.fillStyle = color;
-    c.fill();
+    const light = context.createRadialGradient(x, y, 0, x, y, r);
+    light.addColorStop(0, color);
+    // The same color, clear. Plain “transparent” would add gray.
+    light.addColorStop(1, color + "00");
+    context.globalAlpha = alpha;
+    context.fillStyle = light;
+    context.fillRect(-1.2, -1.2, 2.4, 2.4);
   }
-  c.globalAlpha = 1;
+  // The light caught in the rim spreads inward with the voice.
+  const rim = context.createRadialGradient(
+    0,
+    0,
+    0.5 - level * 0.14,
+    0,
+    0,
+    1.04,
+  );
+  rim.addColorStop(0, snow + "00");
+  rim.addColorStop(0.55, snow + "26");
+  rim.addColorStop(1, snow + "d0");
+  context.globalAlpha = 0.78 + 0.22 * level;
+  context.fillStyle = rim;
+  context.fillRect(-1.2, -1.2, 2.4, 2.4);
+  context.globalAlpha = 0.8;
+  context.lineWidth = 2.6 / radius;
+  context.strokeStyle = snow;
+  context.stroke();
+  context.restore();
+  context.globalAlpha = 0.55;
+  context.lineWidth = 0.5 / radius;
+  context.strokeStyle = sky;
+  context.stroke();
+  context.globalAlpha = 1;
+  canvas.parentNode?.style?.setProperty("--level", level.toFixed(3));
 }
 
 // One clock draws whatever is on screen. With Reduce Motion it only draws when

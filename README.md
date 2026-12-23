@@ -170,7 +170,7 @@ I edited together several real Linux runs, shortened the waits and added a voice
 ## Inside Opensky
 
 <table>
-<tr><td width="50%"><img src="docs/screenshots/bar-typing.png" alt="The bar below its round logo, with a typed question about a budget"></td><td width="50%"><img src="docs/screenshots/bar-reply.png" alt="The bar with a short answer in a black bubble below it"></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/bar-typing.png" alt="The bar below its glass orb, with a typed question about a budget"></td><td width="50%"><img src="docs/screenshots/bar-reply.png" alt="The bar with a short answer in a black bubble below it"></td></tr>
 <tr><td align="center">Type or say what you want</td><td align="center">Read the answer and ask more</td></tr>
 <tr><td><img src="docs/screenshots/setup-welcome.png" alt="Setup opens with an example request in the bar"></td><td><img src="docs/screenshots/setup-access.png" alt="Setup shows what Opensky is allowed to do"></td></tr>
 <tr><td align="center">Set up by voice</td><td align="center">Stay in control of what it can do</td></tr>

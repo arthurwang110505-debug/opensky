@@ -40,6 +40,36 @@
 #close:hover {
   background: var(--color-fill-hover);
 }
+/* A Mac has its red button there. The cross shows when you point at it. */
+.mac #close {
+  background: none;
+  height: 26px;
+  left: 13px;
+  top: 13px;
+  width: 26px;
+}
+.mac #close::before {
+  background: var(--color-light-close);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.5px var(--color-line);
+  content: "";
+  height: 14px;
+  left: 6px;
+  position: absolute;
+  top: 6px;
+  width: 14px;
+}
+.mac #close svg {
+  opacity: 0;
+  position: relative;
+  color: var(--color-ink);
+  stroke-width: 3;
+  width: 12px;
+}
+.mac #close:hover svg,
+.mac #close:focus-visible svg {
+  opacity: 0.7;
+}
 .win #close {
   background: none;
   border-radius: 0 var(--radius-window) 0 0;
@@ -93,9 +123,9 @@ h1:focus-visible {
 }
 h1 {
   font-size: var(--size-display);
-  font-weight: 640;
-  letter-spacing: -0.026em;
-  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 .sub {
@@ -156,13 +186,26 @@ h1 {
 
 /* The orb and the bar, as they look on the desktop */
 .desk {
-  background: linear-gradient(
-    170deg,
-    var(--color-sky),
-    var(--color-ice) 70%,
-    color-mix(in srgb, var(--color-ice) 40%, var(--color-snow))
-  );
+  /* A sky with the first light in it, like a wallpaper */
+  background:
+    radial-gradient(
+      ellipse 60% 90% at 88% 6%,
+      var(--color-dawn),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 80% at 62% 108%,
+      color-mix(in srgb, var(--color-violet) 60%, var(--color-snow)),
+      transparent 72%
+    ),
+    radial-gradient(ellipse 60% 90% at 8% 96%, var(--color-sky), transparent),
+    linear-gradient(
+      115deg,
+      var(--color-ice),
+      color-mix(in srgb, var(--color-ice) 35%, var(--color-snow))
+    );
   border-radius: var(--radius-sheet);
+  box-shadow: inset 0 0 0 1px var(--color-line);
 }
 .sample {
   align-items: center;
@@ -170,8 +213,8 @@ h1 {
   flex-direction: column;
 }
 .sample .orb {
-  height: 84px;
-  width: 84px;
+  height: 96px;
+  width: 96px;
   z-index: 1;
 }
 .sample .pill {
@@ -180,7 +223,7 @@ h1 {
   display: flex;
   gap: 12px;
   height: 46px;
-  margin-top: -9px;
+  margin-top: -13px;
   max-width: 480px;
   min-width: 120px;
   padding: 0 8px 0 20px;
@@ -199,7 +242,7 @@ h1 {
 /* Microphone */
 .micbig {
   animation: call 2.2s ease-out infinite;
-  background: var(--color-accent);
+  background: linear-gradient(var(--color-tint-blue), var(--color-accent));
   color: var(--color-on-accent);
   border-radius: 50%;
   display: grid;
@@ -242,7 +285,8 @@ h1 {
 
 /* Things to say */
 .paper {
-  background: var(--color-fill);
+  background: var(--color-group);
+  box-shadow: inset 0 0 0 1px var(--color-line);
   border-radius: var(--radius-sheet);
   display: block;
   overflow: hidden;
@@ -251,7 +295,7 @@ h1 {
 .paper h2 {
   border-bottom: 1px solid var(--color-line);
   font-size: var(--size-lead);
-  font-weight: 640;
+  font-weight: 600;
   padding: 13px 20px;
 }
 .paper .roll {
@@ -296,8 +340,9 @@ h1 {
 }
 .way {
   align-items: center;
-  background: var(--color-fill);
+  background: var(--color-group);
   border-radius: var(--radius-card);
+  box-shadow: inset 0 0 0 1px var(--color-line);
   display: flex;
   gap: 16px;
   padding: 10px 20px 10px 16px;
@@ -305,25 +350,22 @@ h1 {
   transition: background var(--motion-quick);
 }
 .way:hover {
-  background: var(--color-fill-hover);
+  background-image: linear-gradient(var(--color-fill), var(--color-fill));
 }
-.way > svg {
-  background: var(--color-fill);
-  border-radius: 50%;
-  box-sizing: border-box;
-  flex: none;
-  height: 44px;
-  padding: 11px;
-  width: 44px;
+.way .tint,
+.card.large .tint {
+  height: 46px;
+  width: 46px;
 }
-.way.big > svg {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+.way .tint svg,
+.card.large .tint svg {
+  stroke-width: 1.8;
+  width: 60%;
 }
 .way strong {
   display: block;
   font-size: var(--size-heading);
-  font-weight: 630;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.25;
 }
@@ -341,7 +383,7 @@ h1 {
   flex: none;
   font-size: var(--size-caption);
   font-style: normal;
-  font-weight: 620;
+  font-weight: 600;
   margin-left: auto;
   order: 1;
   padding: 5px 12px;
@@ -349,7 +391,8 @@ h1 {
 
 /* Cards */
 .card {
-  background: var(--color-fill);
+  background: var(--color-group);
+  box-shadow: inset 0 0 0 1px var(--color-line);
   border-radius: var(--radius-sheet);
   left: 60px;
   max-height: 336px;
@@ -373,32 +416,33 @@ h1 {
 .card.large {
   background: none;
   border-radius: 0;
+  box-shadow: none;
   display: grid;
   gap: 12px;
   overflow: visible;
   padding: 0;
 }
 .card.large .ln {
-  background: var(--color-fill);
+  background: var(--color-group);
   border-radius: var(--radius-sheet);
+  box-shadow: inset 0 0 0 1px var(--color-line);
   font-size: var(--size-heading);
   font-weight: 600;
-  margin: 0;
-  padding: 22px 24px;
-  width: 100%;
+  padding: 20px 22px;
 }
 .card.large .ln::before {
   display: none;
 }
 .card.large button.ln:hover {
-  background: var(--color-fill-hover);
+  background: var(--color-group)
+    linear-gradient(var(--color-fill), var(--color-fill));
 }
 .card.large .ln small {
   font-weight: 400;
 }
 .card.large .st {
-  height: 30px;
-  width: 30px;
+  height: 20px;
+  width: 20px;
 }
 .card .field {
   height: 52px;
@@ -433,16 +477,17 @@ h1 {
   top: 56px;
 }
 .kc {
-  background: var(--color-fill);
-  border-radius: var(--radius-sheet);
+  background: var(--color-group);
+  border-radius: var(--radius-card);
   box-shadow:
     inset 0 0 0 1px var(--color-line),
-    0 8px 0 var(--color-line);
+    0 1px 0 1px var(--color-line),
+    0 6px 14px -4px var(--color-shadow);
   display: flex;
   flex: 1;
   flex-direction: column;
   font-size: var(--size-heading);
-  font-weight: 560;
+  font-weight: 500;
   height: 120px;
   justify-content: space-between;
   max-width: 150px;
@@ -462,9 +507,9 @@ h1 {
 }
 .kc.down {
   background: var(--color-accent);
-  box-shadow: 0 2px 0 var(--color-line);
+  box-shadow: 0 0 0 1px var(--color-line);
   color: var(--color-on-accent);
-  transform: translateY(6px);
+  transform: translateY(3px) scale(0.98);
 }
 
 /* Ready */
@@ -480,6 +525,9 @@ h1 {
   left: calc(50% - 58px);
   top: 84px;
   width: 116px;
+}
+.logo {
+  filter: drop-shadow(0 8px 18px var(--color-glow));
 }
 [data-step="ready"] .copy {
   top: 228px;
@@ -500,7 +548,7 @@ h1 {
   border-radius: var(--radius-pill);
   display: flex;
   font-size: var(--size-label);
-  font-weight: 570;
+  font-weight: 500;
   gap: 8px;
   min-height: 38px;
   padding: 7px 16px 7px 10px;
@@ -515,7 +563,7 @@ h1 {
   align-items: center;
   display: flex;
   font-size: var(--size-label);
-  font-weight: 550;
+  font-weight: 500;
   gap: 10px;
   min-height: 38px;
 }
@@ -559,7 +607,7 @@ h1 {
 }
 #helper b {
   font-size: var(--size-heading);
-  font-weight: 630;
+  font-weight: 600;
   letter-spacing: -0.015em;
 }
 #helper p {

@@ -31,6 +31,7 @@ function renderSetup(prefs, invoke) {
       },
     },
     draw() {},
+    tint() {},
     tr: (s) => s,
     reason: (error) => error.message,
     words() {},

@@ -42,19 +42,18 @@ function pillWidth() {
   // Pointing at the bar shows Settings in the field's room. Growing from the
   // center would move the microphone out from under the pointer.
   if (mode === "idle" && (!hint || input.value)) return input.value ? 320 : 240;
-  const style = getComputedStyle(input);
+  const style = getComputedStyle(mode === "idle" ? input : $("words"));
   measure.font = style.font || style.fontSize + " sans-serif";
   // The room around the words: the ends, the gaps and what's on the right.
   const extra = {
-    done: 66,
-    recording: 80,
-    paused: (voice ? 78 : 39) + $("carry").offsetWidth,
+    recording: 76,
+    paused: (voice ? 64 : 30) + $("carry").offsetWidth,
   };
   const words = $("words").textContent || hint;
   const wanted =
-    Math.ceil(measure.measureText(words).width) + (extra[mode] || 60);
+    Math.ceil(measure.measureText(words).width) + (extra[mode] || 56);
   // A hint is in the field, so it needs room for Settings too.
-  return Math.min(400, hint ? Math.max(240, wanted + 39) : wanted);
+  return Math.min(400, hint ? Math.max(240, wanted + 34) : wanted);
 }
 function resize(width, height) {
   if (width === size.width && height === size.height) return;

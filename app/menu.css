@@ -8,7 +8,9 @@
   align-items: center;
   display: flex;
   gap: 10px;
-  padding: 8px 9px 11px;
+  border-bottom: 1px solid var(--color-line);
+  margin: 0 4px 6px;
+  padding: 6px 6px 11px;
 }
 #menu header img {
   height: 32px;
@@ -16,7 +18,7 @@
 }
 #menu header b {
   display: block;
-  font-weight: 630;
+  font-weight: 600;
   line-height: 1.25;
 }
 #menu header small {
@@ -43,14 +45,15 @@
   align-items: center;
   border-radius: var(--radius-control);
   display: flex;
-  min-height: 32px;
+  min-height: 28px;
   padding: 0 10px;
   text-align: left;
   width: 100%;
 }
 #menu button:hover,
 #menu button:focus-visible {
-  background: var(--color-fill-hover);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   outline: 0;
 }
 #menu button span {
@@ -60,7 +63,7 @@
 }
 #menu button:hover span,
 #menu button:focus-visible span {
-  color: var(--color-text-2);
+  color: inherit;
 }
 #menu .fix {
   background: color-mix(in srgb, var(--color-warn) 15%, transparent);
@@ -70,7 +73,7 @@
 #menu .fix:hover,
 #menu .fix:focus-visible {
   background: color-mix(in srgb, var(--color-warn) 28%, transparent);
-  color: var(--color-text);
+  color: var(--color-warn);
 }
 #menu hr {
   background: var(--color-line);

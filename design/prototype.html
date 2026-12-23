@@ -8,38 +8,50 @@
       /* tokens:start */
       /* Generated from design/tokens.json by `npm run design`. Do not edit. */
       :root {
-        --color-text: light-dark(#17181c, #f5f6f8);
-        --color-text-2: light-dark(#535862, #b9bdc7);
-        --color-text-3: light-dark(#666b76, #a4a9b4);
-        --color-surface: light-dark(#fffffff2, #222327f5);
-        --color-surface-solid: light-dark(#ffffff, #222327);
-        --color-well: light-dark(#0f121a0b, #ffffff0f);
-        --color-line: light-dark(#0f121a1f, #ffffff24);
-        --color-fill: light-dark(#0f121a0f, #ffffff1a);
-        --color-fill-hover: light-dark(#0f121a1f, #ffffff2e);
-        --color-accent: #136af0;
-        --color-accent-hover: #0b58d0;
+        --color-text: light-dark(#1d1d1f, #f5f5f7);
+        --color-text-2: light-dark(#58585d, #b4b4ba);
+        --color-text-3: light-dark(#68686e, #a1a1a7);
+        --color-surface: light-dark(#f6f6f8f5, #1f1f21f5);
+        --color-surface-solid: light-dark(#f6f6f8, #1f1f21);
+        --color-group: light-dark(#ffffff, #2c2c2f);
+        --color-raised: light-dark(#ffffff, #636366);
+        --color-shine: light-dark(#ffffff, #ffffff2e);
+        --color-well: light-dark(#0000000a, #ffffff0f);
+        --color-line: light-dark(#0000001a, #ffffff21);
+        --color-fill: light-dark(#0000000f, #ffffff1a);
+        --color-fill-hover: light-dark(#0000001c, #ffffff2b);
+        --color-accent: #0071e3;
+        --color-accent-hover: #0063c9;
         --color-on-accent: #ffffff;
-        --color-strong: light-dark(#101114, #ffffff);
-        --color-on-strong: light-dark(#ffffff, #101114);
-        --color-bubble: #0c0d0ff5;
+        --color-strong: light-dark(#1d1d1f, #ffffff);
+        --color-on-strong: light-dark(#ffffff, #1d1d1f);
+        --color-bubble: #000000eb;
         --color-on-bubble: #ffffff;
-        --color-link: #86c5ff;
+        --color-link: #6cb8ff;
         --color-paper: #ffffff;
-        --color-ink: #101114;
+        --color-ink: #1d1d1f;
         --color-sky: #268bff;
         --color-ice: #66d7ff;
         --color-indigo: #3844df;
         --color-snow: #ffffff;
-        --color-ok: light-dark(#0a7a50, #4fe0b0);
-        --color-on-ok: light-dark(#ffffff, #0b2a1f);
-        --color-warn: light-dark(#8f5400, #ffc861);
-        --color-on-warn: light-dark(#ffffff, #2b1c00);
-        --color-stop: light-dark(#c62828, #ff8d85);
-        --color-shadow: light-dark(#0b1c3b40, #00000099);
-        --color-glow: #7cc4ff80;
-        --color-outline: light-dark(#0f121a85, #ffffff85);
-        --color-off: light-dark(#7f858f, #6d727c);
+        --color-violet: #6a5cff;
+        --color-dawn: #ffc7a1;
+        --color-ok: light-dark(#1b7437, #30d158);
+        --color-on-ok: light-dark(#ffffff, #04240e);
+        --color-warn: light-dark(#a84b00, #ffb340);
+        --color-on-warn: light-dark(#ffffff, #2e1a00);
+        --color-stop: light-dark(#d70015, #ff7a72);
+        --color-shadow: light-dark(#0000003d, #00000099);
+        --color-glow: #2a8cff4d;
+        --color-outline: light-dark(#00000080, #ffffff85);
+        --color-off: light-dark(#85858b, #6e6e74);
+        --color-tint-blue: #1f8bff;
+        --color-tint-green: #32c05a;
+        --color-tint-orange: #ff9130;
+        --color-tint-pink: #ff4a75;
+        --color-tint-violet: #8b63f0;
+        --color-tint-gray: #8e8e95;
+        --color-light-close: #ff5f57;
         --size-display: 30px;
         --size-title: 26px;
         --size-heading: 17px;
@@ -55,17 +67,17 @@
         --space-5: 20px;
         --space-6: 24px;
         --space-8: 40px;
-        --radius-window: 24px;
-        --radius-sheet: 22px;
+        --radius-window: 26px;
+        --radius-sheet: 24px;
         --radius-card: 20px;
-        --radius-tile: 14px;
+        --radius-tile: 12px;
         --radius-control: 10px;
         --radius-small: 6px;
         --radius-pill: 999px;
         --motion-quick: 200ms;
         --motion-move: 400ms;
         --motion-arrive: 700ms;
-        --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
       }
       .win {
         --radius-window: 8px;
@@ -211,6 +223,7 @@
         transition:
           transform 0.7s var(--ease-out),
           opacity 0.5s,
+          visibility 0.5s,
           filter 0.5s;
       }
       .win #win {
@@ -223,6 +236,7 @@
       #win.gone {
         transform: translateY(-160px) scale(0.9);
         opacity: 0;
+        visibility: hidden;
         pointer-events: none;
       }
       #close {
@@ -232,7 +246,7 @@
         width: 13px;
         height: 13px;
         border-radius: 50%;
-        background: #ff5f57;
+        background: var(--color-light-close);
         box-shadow: inset 0 0 0 0.5px #0004;
         z-index: 5;
       }
@@ -304,9 +318,9 @@
       }
       h1 {
         font-size: var(--size-display);
-        line-height: 1.08;
-        font-weight: 640;
-        letter-spacing: -0.026em;
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.022em;
         text-wrap: balance;
       }
       .sub {
@@ -428,6 +442,7 @@
       .glass {
         background: var(--surface);
         box-shadow:
+          inset 0 1px 0 var(--color-shine),
           0 0 0 1px var(--color-line),
           0 24px 50px -16px var(--color-shadow);
       }
@@ -442,17 +457,35 @@
       .desk {
         display: grid;
         place-items: center;
+        /* A sky with the first light in it, like a wallpaper */
+        background:
+          radial-gradient(
+            ellipse 60% 90% at 88% 6%,
+            var(--color-dawn),
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 50% 80% at 62% 108%,
+            color-mix(in srgb, var(--color-violet) 60%, var(--color-snow)),
+            transparent 72%
+          ),
+          radial-gradient(
+            ellipse 60% 90% at 8% 96%,
+            var(--color-sky),
+            transparent
+          ),
+          linear-gradient(
+            115deg,
+            var(--color-ice),
+            color-mix(in srgb, var(--color-ice) 35%, var(--color-snow))
+          );
         border-radius: var(--radius-sheet);
-        background: linear-gradient(
-          170deg,
-          var(--color-sky),
-          var(--color-ice) 70%,
-          color-mix(in srgb, var(--color-ice) 40%, var(--color-snow))
-        );
+        box-shadow: inset 0 0 0 1px var(--color-line);
       }
       .paper {
-        background: var(--color-fill);
+        background: var(--color-group);
         border-radius: var(--radius-sheet);
+        box-shadow: inset 0 0 0 1px var(--color-line);
         overflow: hidden;
       }
 
@@ -461,74 +494,167 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding-top: 2px;
         font-size: var(--size-label);
       }
       .orb {
-        width: 48px;
-        height: 48px;
+        --level: 0;
         flex: none;
+        height: 56px;
         position: relative;
-        z-index: 1;
-        overflow: hidden;
-        border-radius: 50%;
-        background: radial-gradient(
-          circle at 36% 14%,
-          color-mix(in srgb, var(--color-ice) 45%, var(--color-snow)),
-          var(--color-ice) 25%,
-          var(--color-sky) 62%,
-          var(--color-indigo)
-        );
+        width: 56px;
       }
       .orb > * {
-        position: absolute;
-        inset: 0;
-        width: 100%;
         height: 100%;
-      }
-      .orb::after {
-        content: "";
-        position: absolute;
         inset: 0;
+        position: absolute;
+        width: 100%;
+      }
+      .orb::before,
+      .orb::after {
         border-radius: 50%;
+        content: "";
+        inset: 3.6%;
+        position: absolute;
+      }
+      .orb::before {
+        background:
+          radial-gradient(
+            circle at 50% 108%,
+            var(--color-violet),
+            transparent 48%
+          ),
+          radial-gradient(
+            circle at 30% 16%,
+            color-mix(in srgb, var(--color-ice) 55%, var(--color-snow)),
+            transparent 56%
+          ),
+          linear-gradient(
+            var(--color-ice),
+            var(--color-sky) 56%,
+            var(--color-indigo)
+          );
         box-shadow:
-          inset 0 0 0 0.5px
-            color-mix(in srgb, var(--color-sky) 45%, transparent),
-          inset 0 0 6px 1px
-            color-mix(in srgb, var(--color-snow) 75%, transparent);
+          0 0 0 0.5px color-mix(in srgb, var(--color-sky) 55%, transparent),
+          0 1px 3px color-mix(in srgb, var(--color-indigo) 45%, transparent);
+      }
+      /* The light caught in the rim */
+      .orb::after {
+        box-shadow:
+          inset 0 0 1px 0.8px
+            color-mix(in srgb, var(--color-snow) 85%, transparent),
+          inset 0 0 8px 2px
+            color-mix(in srgb, var(--color-ice) 25%, var(--color-snow)),
+          inset 0 3px 6px color-mix(in srgb, var(--color-snow) 55%, transparent);
+        opacity: 0.92;
+      }
+      /* The canvas draws the glass while Opensky listens. It fades in over the still
+         one, which then goes, and comes back at once. */
+      .orb:has(canvas)::before,
+      .orb:has(canvas)::after {
+        opacity: 0;
+        transition: opacity 0s var(--motion-quick);
+      }
+      .orb canvas {
+        animation: appear var(--motion-quick);
+      }
+      .orb img {
+        filter: drop-shadow(
+          0 1px 1.5px color-mix(in srgb, var(--color-indigo) 60%, transparent)
+        );
+        scale: calc(1 + var(--level) * 0.14);
+        transition: rotate var(--motion-arrive) var(--ease-out);
+        translate: 0 calc(var(--level) * -4%);
+        z-index: 1;
+      }
+      .bar.work .orb img {
+        animation: roam 3.2s var(--ease-out) infinite;
+        rotate: -38deg;
       }
       .bar.work .orb::after {
         animation: breathe 1.6s ease-in-out infinite alternate;
       }
+      @keyframes appear {
+        from {
+          opacity: 0;
+        }
+      }
       @keyframes breathe {
+        from {
+          opacity: 0.7;
+        }
         to {
-          box-shadow:
-            inset 0 0 0 0.5px
-              color-mix(in srgb, var(--color-sky) 45%, transparent),
-            inset 0 0 14px 6px var(--color-snow);
+          opacity: 1;
+        }
+      }
+      /* To a place, a press, and on to the next one */
+      @keyframes roam {
+        0%,
+        8% {
+          scale: 1;
+          translate: 0 0;
+        }
+        26%,
+        30% {
+          scale: 1;
+          translate: 9% -7%;
+        }
+        35% {
+          scale: 0.82;
+          translate: 9% -7%;
+        }
+        42%,
+        46% {
+          scale: 1;
+          translate: 9% -7%;
+        }
+        66%,
+        70% {
+          scale: 1;
+          translate: -9% 5%;
+        }
+        75% {
+          scale: 0.82;
+          translate: -9% 5%;
+        }
+        82%,
+        86% {
+          scale: 1;
+          translate: -9% 5%;
+        }
+        100% {
+          scale: 1;
+          translate: 0 0;
         }
       }
       .pill {
         display: flex;
         align-items: center;
-        gap: 9px;
-        height: 38px;
+        gap: 8px;
+        height: 34px;
         max-width: 400px;
-        margin-top: -6px;
-        padding: 0 4px 0 16px;
+        margin-top: -8px;
+        padding: 0 4px 0 15px;
         border-radius: var(--radius-pill);
         transition: width 0.4s var(--ease-out);
       }
       .bar.idle .pill {
         width: calc(var(--w, 300) * 0.8px);
       }
+      .pill .rnd {
+        width: 26px;
+        height: 26px;
+      }
+      .desk .pill .rnd {
+        width: 30px;
+        height: 30px;
+      }
       .desk .orb {
-        width: 84px;
-        height: 84px;
+        width: 96px;
+        height: 96px;
       }
       .desk .pill {
         height: 46px;
-        margin-top: -9px;
+        margin-top: -13px;
         padding: 0 8px 0 20px;
         font-size: var(--size-lead);
       }
@@ -538,7 +664,10 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        letter-spacing: -0.01em;
+        font-weight: 500;
+      }
+      .bar .ask1 {
+        font-weight: 400;
       }
       .bar .ph {
         color: var(--color-text-3);
@@ -623,13 +752,13 @@
       }
       .bar .gearb {
         width: 0;
-        margin-left: -9px;
+        margin-left: -8px;
         opacity: 0;
         overflow: hidden;
       }
       #dock > .bar:hover .gearb,
       #dock > .bar:focus-within .gearb {
-        width: 30px;
+        width: 26px;
         margin-left: 0;
         opacity: 1;
       }
@@ -777,7 +906,9 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 8px 9px 11px;
+        margin: 0 4px 6px;
+        padding: 6px 6px 11px;
+        border-bottom: 1px solid var(--color-line);
       }
       #menu .top img {
         width: 32px;
@@ -785,7 +916,7 @@
       }
       #menu .top b {
         display: block;
-        font-weight: 630;
+        font-weight: 600;
         line-height: 1.25;
       }
       #menu .top small {
@@ -807,13 +938,14 @@
         width: 100%;
         align-items: center;
         text-align: left;
-        height: 32px;
+        height: 28px;
         padding: 0 10px;
         border-radius: var(--radius-control);
       }
       #menu button:hover,
       #menu button:focus-visible {
-        background: var(--color-fill-hover);
+        background: var(--color-accent);
+        color: var(--color-on-accent);
         outline: 0 !important;
       }
       #menu button span {
@@ -821,8 +953,9 @@
         color: var(--color-text-3);
         font-size: var(--size-caption);
       }
-      #menu button:hover span {
-        color: var(--color-text-2);
+      #menu button:hover span,
+      #menu button:focus-visible span {
+        color: inherit;
       }
       #menu hr {
         border: 0;
@@ -835,6 +968,11 @@
         color: var(--color-warn);
         margin-bottom: 4px;
       }
+      #menu .fix:hover,
+      #menu .fix:focus-visible {
+        background: color-mix(in srgb, var(--color-warn) 28%, transparent);
+        color: var(--color-warn);
+      }
       .where {
         display: flex;
         padding: 2px;
@@ -843,13 +981,14 @@
       }
       .where button {
         height: 26px;
-        padding: 0 10px;
+        padding: 0 8px;
         border-radius: var(--radius-small);
         font-size: var(--size-caption);
         color: var(--color-text-2);
       }
       .where button[aria-pressed="true"] {
-        background: var(--color-fill-hover);
+        background: var(--color-raised);
+        box-shadow: 0 1px 2px var(--color-line);
         color: var(--color-text);
         font-weight: 600;
       }
@@ -883,17 +1022,17 @@
         gap: 16px;
         padding: 10px 20px 10px 16px;
         border-radius: var(--radius-card);
-        background: var(--color-fill);
+        background-color: var(--color-group);
+        box-shadow: inset 0 0 0 1px var(--color-line);
         text-align: left;
-        transition: background 0.2s;
       }
       .way:hover {
-        background: var(--color-fill-hover);
+        background-image: linear-gradient(var(--color-fill), var(--color-fill));
       }
       .way strong {
         display: block;
         font-size: var(--size-heading);
-        font-weight: 630;
+        font-weight: 600;
         letter-spacing: -0.015em;
         line-height: 1.25;
       }
@@ -903,17 +1042,49 @@
         font-size: var(--size-caption);
         line-height: 1.4;
       }
-      .way svg.i {
+      /* The symbol beside a setting. The words carry the meaning. */
+      .tint {
+        background: var(--tint, var(--color-tint-gray));
+        background-image: linear-gradient(
+          color-mix(in srgb, var(--color-snow) 22%, transparent),
+          transparent
+        );
+        border-radius: 27%;
+        color: var(--color-snow);
+        display: grid;
         flex: none;
-        width: 44px;
-        height: 44px;
-        padding: 11px;
-        border-radius: 50%;
-        background: var(--color-fill);
+        height: 28px;
+        place-items: center;
+        width: 28px;
       }
-      .way.big svg.i {
-        background: var(--color-accent);
-        color: var(--color-on-accent);
+      .tint svg {
+        stroke-width: 2;
+        width: 66%;
+      }
+      .tint.blue {
+        --tint: var(--color-tint-blue);
+      }
+      .tint.green {
+        --tint: var(--color-tint-green);
+      }
+      .tint.orange {
+        --tint: var(--color-tint-orange);
+      }
+      .tint.pink {
+        --tint: var(--color-tint-pink);
+      }
+      .tint.violet {
+        --tint: var(--color-tint-violet);
+      }
+      .way .tint,
+      .card .tint {
+        height: 46px;
+        width: 46px;
+      }
+      .way .tint svg,
+      .card .tint svg {
+        stroke-width: 1.8;
+        width: 60%;
       }
       .way .rec {
         order: 1;
@@ -924,7 +1095,7 @@
         background: var(--color-accent);
         color: var(--color-on-accent);
         font-size: var(--size-caption);
-        font-weight: 620;
+        font-weight: 600;
       }
       .card {
         position: absolute;
@@ -935,7 +1106,44 @@
         padding: 10px 24px;
         max-height: 336px;
         overflow: auto;
-        background: var(--color-fill);
+        background: var(--color-group);
+        box-shadow: inset 0 0 0 1px var(--color-line);
+      }
+      /* Each permission is a card of its own. */
+      .card.large {
+        display: grid;
+        gap: 12px;
+        padding: 0;
+        overflow: visible;
+        background: none;
+        box-shadow: none;
+      }
+      .card.large .ln {
+        width: 100%;
+        margin: 0;
+        padding: 20px 22px !important;
+        border: 0;
+        border-radius: var(--radius-sheet);
+        background-color: var(--color-group);
+        box-shadow: inset 0 0 0 1px var(--color-line);
+        font-size: var(--size-heading);
+        font-weight: 600;
+      }
+      .card.large button.ln:hover {
+        background: var(--color-group)
+          linear-gradient(var(--color-fill), var(--color-fill));
+      }
+      .card.large small {
+        font-weight: 400;
+      }
+      .card.large .r {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .card.large .st {
+        width: 20px;
+        height: 20px;
       }
 
       .ln {
@@ -1105,7 +1313,7 @@
         border-radius: 16px;
         background: #ffffff26;
         font-size: var(--size-caption);
-        font-weight: 550;
+        font-weight: 500;
       }
       .alert button.y {
         background: #2f8bff;
@@ -1375,7 +1583,7 @@
       .helper b {
         font-size: var(--size-heading);
         letter-spacing: -0.015em;
-        font-weight: 630;
+        font-weight: 600;
       }
       .helper p {
         font-size: var(--size-caption);
@@ -1414,19 +1622,20 @@
       }
       .kc {
         height: 120px;
-        border-radius: var(--radius-sheet);
+        border-radius: var(--radius-card);
         text-align: left;
         padding: 18px 20px;
         font-size: var(--size-heading);
-        font-weight: 560;
+        font-weight: 500;
         letter-spacing: -0.01em;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        background: var(--color-fill);
+        background: var(--color-group);
         box-shadow:
           inset 0 0 0 1px var(--color-line),
-          0 8px 0 var(--color-line);
+          0 1px 0 1px var(--color-line),
+          0 6px 14px -4px var(--color-shadow);
         transition:
           transform 0.14s,
           box-shadow 0.14s;
@@ -1436,9 +1645,9 @@
         line-height: 1;
       }
       .kc.dn {
-        transform: translateY(6px);
+        transform: translateY(3px) scale(0.98);
         background: var(--color-accent);
-        box-shadow: 0 2px 0 var(--color-line);
+        box-shadow: 0 0 0 1px var(--color-line);
         color: var(--color-on-accent);
       }
 
@@ -1451,15 +1660,45 @@
         width: 34px;
         height: 34px;
         pointer-events: none;
-        filter: drop-shadow(0 0 7px var(--color-glow))
-          drop-shadow(0 0 18px var(--color-glow));
+        filter: drop-shadow(0 0.5px 1.2px var(--color-shadow))
+          drop-shadow(0 5px 9px var(--color-glow));
         transition:
           transform 0.95s cubic-bezier(0.45, 0.05, 0.15, 1),
           opacity 0.3s;
         opacity: 0;
       }
+      #cur.glide svg {
+        animation: lean 0.95s cubic-bezier(0.45, 0.05, 0.15, 1);
+      }
       #cur.tap svg {
         animation: tap 0.3s;
+      }
+      /* A ring spreads from the tip with each press. */
+      #cur::after {
+        content: "";
+        position: absolute;
+        left: -2px;
+        top: -16px;
+        width: 36px;
+        height: 36px;
+        border: 2px solid var(--color-accent);
+        border-radius: 50%;
+        box-shadow: 0 0 0 1px var(--color-paper);
+        opacity: 0;
+      }
+      #cur.tap::after {
+        animation: press 0.4s var(--ease-out);
+      }
+      @keyframes lean {
+        35% {
+          transform: rotate(calc(-38deg + var(--lean, 0deg)));
+        }
+      }
+      @keyframes press {
+        from {
+          opacity: 0.9;
+          transform: scale(0.15);
+        }
       }
       @keyframes tap {
         50% {
@@ -1497,7 +1736,7 @@
         background: var(--color-paper);
         color: var(--color-ink);
         font-size: var(--size-caption);
-        font-weight: 620;
+        font-weight: 600;
         padding: 5px 12px;
         border-radius: var(--radius-tile);
         white-space: nowrap;
@@ -2013,7 +2252,7 @@
         padding: 0 13px;
         background: var(--color-fill);
         font-size: var(--size-label);
-        font-weight: 550;
+        font-weight: 500;
         display: flex;
         align-items: center;
       }
@@ -2024,24 +2263,40 @@
         display: flex;
         width: 100%;
         align-items: center;
-        gap: 13px;
+        gap: 12px;
         text-align: left;
-        padding: 8px 10px;
-        margin: 0 -10px;
-        width: calc(100% + 20px);
-        border-radius: var(--radius-control);
-        font-size: var(--size-body);
-        font-weight: 560;
-        min-height: 49px;
+        padding: 9px 12px;
+        font-size: var(--size-label);
+        font-weight: 500;
+        min-height: 46px;
+        background-color: var(--color-group);
+      }
+      .md + .md {
+        border-top: 1px solid var(--color-line);
+      }
+      /* Choices and rows next to each other share a card. */
+      .md:not(.md + .md),
+      .set > .ln:not(.ln + .ln) {
+        border-top-left-radius: var(--radius-tile);
+        border-top-right-radius: var(--radius-tile);
+      }
+      .md:not(:has(+ .md)),
+      .set > .ln:not(:has(+ .ln)) {
+        border-bottom-left-radius: var(--radius-tile);
+        border-bottom-right-radius: var(--radius-tile);
+      }
+      .set > .md + .ln,
+      .set > .ln + .md {
+        margin-top: 12px;
       }
       .md small {
         display: block;
         font-size: var(--size-caption);
-        font-weight: 450;
+        font-weight: 400;
         color: var(--color-text-2);
       }
       .md:hover:not(:disabled) {
-        background: var(--color-fill);
+        background-image: linear-gradient(var(--color-fill), var(--color-fill));
       }
       .md:disabled {
         opacity: 0.5;
@@ -2068,8 +2323,10 @@
         white-space: nowrap;
       }
       .mds {
-        border-top: 1px solid var(--color-line);
         padding: 6px 0 4px;
+      }
+      .card .md {
+        background-color: var(--color-well);
       }
       button.ln {
         width: calc(100% + 24px);
@@ -2100,7 +2357,7 @@
       .hd {
         padding: 15px 20px;
         border-bottom: 1px solid var(--color-line);
-        font-weight: 640;
+        font-weight: 600;
         font-size: var(--size-lead);
       }
       .guide {
@@ -2137,6 +2394,10 @@
         margin-top: 1px;
       }
       .micbig {
+        background-image: linear-gradient(
+          var(--color-tint-blue),
+          var(--color-accent)
+        );
         width: 112px;
         height: 112px;
         border-radius: 50%;
@@ -2165,6 +2426,7 @@
         }
       }
       .micbig.no {
+        background-image: none;
         animation: none;
         background: var(--color-off);
         box-shadow: 0 0 0 12px var(--color-fill);
@@ -2253,7 +2515,7 @@
         border-radius: var(--radius-pill);
         background: var(--color-fill);
         font-size: var(--size-label);
-        font-weight: 570;
+        font-weight: 500;
       }
       .sum button {
         background: color-mix(in srgb, var(--color-warn) 16%, transparent);
@@ -2271,6 +2533,7 @@
         top: 84px;
         width: 116px;
         height: 116px;
+        filter: drop-shadow(0 8px 18px var(--color-glow));
       }
       .logo ~ .copy {
         top: 228px;
@@ -2280,7 +2543,7 @@
         align-items: center;
         gap: 10px;
         font-size: var(--size-label);
-        font-weight: 550;
+        font-weight: 500;
       }
       .tog .sw {
         margin: 0;
@@ -2292,10 +2555,10 @@
         z-index: 1;
       }
       .set {
-        padding: 0 16px 8px;
+        padding: 0 12px 12px;
       }
       .set.glass {
-        padding-top: 8px;
+        padding-top: 12px;
       }
       .set .ln {
         padding: 9px 0;
@@ -2365,7 +2628,7 @@
       .sh {
         display: block;
         font-size: var(--size-heading);
-        font-weight: 630;
+        font-weight: 600;
         line-height: 1.3;
         letter-spacing: -0.012em;
       }
@@ -2388,7 +2651,7 @@
         gap: 8px;
         padding: 9px 12px 7px 9px;
         font-size: var(--size-heading);
-        font-weight: 630;
+        font-weight: 600;
         letter-spacing: -0.012em;
       }
       .ph2 button {
@@ -2407,32 +2670,38 @@
       .ph2 svg {
         width: 18px;
       }
+      /* Rows that belong together share a card, as in System Settings. */
+      .group {
+        border-radius: var(--radius-tile);
+        overflow: hidden;
+      }
+      .group + .group {
+        margin-top: 12px;
+      }
       .set .ln {
-        border-top-color: transparent !important;
+        width: 100%;
+        margin: 0;
+        padding: 10px 12px !important;
+        border: 0;
+        border-radius: 0;
+        background-color: var(--color-group);
         position: relative;
       }
       .set .ln + .ln::before {
         content: "";
         position: absolute;
-        left: 0;
+        left: 12px;
         right: 0;
-        top: -1px;
+        top: 0;
         height: 1px;
         background: var(--color-line);
       }
-      .set button.ln::before {
-        left: 8px !important;
-        right: 8px !important;
+      .set .ln:has(> .tint) + .ln::before {
+        left: 50px;
       }
       .set button.ln:hover {
-        background: var(--color-fill);
-      }
-      .set button.ln {
-        width: calc(100% + 16px);
-        margin: 0 -8px;
-        padding-left: 8px !important;
-        padding-right: 8px !important;
-        border-radius: var(--radius-control);
+        background-color: var(--color-group);
+        background-image: linear-gradient(var(--color-fill), var(--color-fill));
       }
       .set .ln .r {
         display: flex;
@@ -2515,16 +2784,20 @@
         border-radius: var(--radius-control);
         display: grid;
         place-items: center;
-        background: var(--color-surface-solid);
+        background: var(--color-raised);
         box-shadow:
           0 0 0 1px var(--color-line),
-          0 2px 0 1px var(--color-line);
+          0 1px 0 1px var(--color-line);
         font-size: var(--size-body);
         font-weight: 600;
       }
+      .cmds {
+        border-radius: var(--radius-tile);
+        background: var(--color-group);
+      }
       .cmds div {
         display: flex;
-        padding: 7px 0;
+        padding: 9px 12px;
         font-size: var(--size-label);
       }
       .cmds div + div {
@@ -2646,7 +2919,7 @@
         top: 2px;
         width: 26px;
         height: 26px;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 18 106 84'%3E%3Cpath fill='%23101114' stroke='%23fff' stroke-width='8' stroke-linejoin='round' d='M18 87 65 29q4-5 7 1l37 57-38-24z'/%3E%3C/svg%3E")
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 18 106 84'%3E%3ClinearGradient id='g' x2='.35' y2='1'%3E%3Cstop stop-color='%2366d7ff'/%3E%3Cstop offset='.5' stop-color='%23268bff'/%3E%3Cstop offset='1' stop-color='%233844df'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' stroke='%23fff' stroke-width='8' stroke-linejoin='round' d='M18 87 65 29q4-5 7 1l37 57-38-24z'/%3E%3C/svg%3E")
           center/contain no-repeat;
       }
       .mk.pt.up::before {
@@ -2852,15 +3125,15 @@
       const $ = (s) => document.querySelector(s),
         $$ = (s) => [...document.querySelectorAll(s)];
       const svg = (text) => "data:image/svg+xml," + encodeURIComponent(text);
-      // assets/icon.svg and assets/orb.svg
+      // assets/icon.svg and assets/peak.svg
       const ICON = svg(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><radialGradient id="sky" cx=".36" cy=".14" r="1.04"><stop stop-color="#c9f7ff"/><stop offset=".25" stop-color="#66d7ff"/><stop offset=".62" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></radialGradient><radialGradient id="rim" cy=".53" r=".53"><stop offset=".84" stop-color="#fff" stop-opacity="0"/><stop offset=".96" stop-color="#e2fbff" stop-opacity=".7"/><stop offset="1" stop-color="#fff"/></radialGradient><linearGradient id="far" x2="0" y2="1"><stop stop-color="#a6e3ff"/><stop offset="1" stop-color="#58b0ff"/></linearGradient><clipPath id="ball"><circle cx="64" cy="64" r="60"/></clipPath><linearGradient id="tile" x2="0" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#d6e4f9"/></linearGradient><radialGradient id="fall"><stop offset=".55" stop-color="#1c5fd0" stop-opacity=".42"/><stop offset="1" stop-color="#1c5fd0" stop-opacity="0"/></radialGradient></defs><rect width="128" height="128" rx="32" fill="url(#tile)"/><circle cx="64" cy="73" r="54" fill="url(#fall)"/><g transform="translate(14.080 14.080) scale(.78)"><circle cx="64" cy="64" r="60" fill="url(#sky)"/><g clip-path="url(#ball)"><path fill="#8fd6ff" d="M80 128 101 79q3-6 7 0l28 49z"/><path fill="#fff" d="M-2 128 56 41q6-8 12 0l48 87z"/><path fill="url(#far)" d="M62 37q3 0 6 4l48 87H74l-8-27 9-17-13-15z"/></g><circle cx="64" cy="64" r="60" fill="url(#rim)"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2f7df0" stroke-opacity=".35" stroke-width="1.500"/></g></svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="sky" x2=".8" y2="1"><stop stop-color="#66d7ff"/><stop offset=".55" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></linearGradient></defs><rect width="128" height="128" rx="32" fill="url(#sky)"/><path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/><path fill="#b8ebff" d="m38 95 33-24 23 17-24-6z"/></svg>',
       );
-      const ORB = svg(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><radialGradient id="sky" cx=".36" cy=".14" r="1.04"><stop stop-color="#c9f7ff"/><stop offset=".25" stop-color="#66d7ff"/><stop offset=".62" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></radialGradient><radialGradient id="rim" cy=".53" r=".53"><stop offset=".84" stop-color="#fff" stop-opacity="0"/><stop offset=".96" stop-color="#e2fbff" stop-opacity=".7"/><stop offset="1" stop-color="#fff"/></radialGradient><linearGradient id="far" x2="0" y2="1"><stop stop-color="#a6e3ff"/><stop offset="1" stop-color="#58b0ff"/></linearGradient><clipPath id="ball"><circle cx="64" cy="64" r="60"/></clipPath></defs><circle cx="64" cy="64" r="60" fill="url(#sky)"/><g clip-path="url(#ball)"><path fill="#8fd6ff" d="M80 128 101 79q3-6 7 0l28 49z"/><path fill="#fff" d="M-2 128 56 41q6-8 12 0l48 87z"/><path fill="url(#far)" d="M62 37q3 0 6 4l48 87H74l-8-27 9-17-13-15z"/></g><circle cx="64" cy="64" r="60" fill="url(#rim)"/><circle cx="64" cy="64" r="60" fill="none" stroke="#2f7df0" stroke-opacity=".35" stroke-width="1.500"/></svg>',
+      const PEAK = svg(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="snow" x2="0" y2="1"><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#d3ecff"/></linearGradient></defs><path transform="translate(64 63) scale(.64) translate(-64 -57)" fill="url(#snow)" stroke="url(#snow)" stroke-width="4" stroke-linejoin="round" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>',
       );
       const img = `<img src="${ICON}" alt="">`;
-      const orb = `<img src="${ORB}" alt="">`;
+      const peak = `<img src="${PEAK}" alt="">`;
       const I = {
         go: '<svg class="i" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></svg>',
         mic: '<svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
@@ -2879,10 +3152,23 @@
           '<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2.500"/><path d="M12 15V9m-3 2.500L12 8.500l3 3"/></svg>',
         end: '<svg class="i" viewBox="0 0 24 24"><path d="M4 14c0-6 16-6 16 0l-1 2-4-1v-2.500a12 12 0 0 0-6 0V15l-4 1z" fill="currentColor"/></svg>',
         send: '<svg class="i" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>',
-        cur: '<svg viewBox="12 20 102 80"><path fill="var(--color-ink)" stroke="#fff" stroke-width="7" stroke-linejoin="round" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>',
+        spark:
+          '<svg class="i" viewBox="0 0 24 24"><path d="M11 3.500c.7 5 2.500 6.800 7.500 7.500-5 .7-6.800 2.500-7.500 7.500-.7-5-2.500-6.800-7.500-7.500 5-.7 6.800-2.500 7.500-7.500zM18.500 16v4.500M16.250 18.250h4.500"/></svg>',
+        hand: '<svg class="i" viewBox="0 0 24 24"><path d="M8 12.500V6.250a1.500 1.500 0 0 1 3 0V11V4.750a1.500 1.500 0 0 1 3 0V11V6.250a1.500 1.500 0 0 1 3 0v7.250c0 4-2.300 7-6 7-2.800 0-4.300-1.300-5.600-3.700L3.700 13.300a1.450 1.450 0 0 1 2.500-1.450z"/></svg>',
+        keyboard:
+          '<svg class="i" viewBox="0 0 24 24"><rect x="2.500" y="6" width="19" height="12.500" rx="2.500"/><path d="M6.500 10h.01M10.200 10h.01M13.800 10h.01M17.500 10h.01M8 14.500h8"/></svg>',
+        dock: '<svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="M7.500 15.750h9"/></svg>',
+        power:
+          '<svg class="i" viewBox="0 0 24 24"><path d="M12 3.500v8M7 6.700a7.500 7.500 0 1 0 10 0"/></svg>',
+        more: '<svg class="i" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></svg>',
+        screen:
+          '<svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="12.500" rx="2.500"/><path d="M9 20.500h6M12 17v3.500"/></svg>',
+        pointer:
+          '<svg class="i" viewBox="0 0 24 24"><path transform="rotate(-38 12 12) translate(12 12.500) scale(.19) translate(-64 -57)" fill="currentColor" stroke-width="7" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>',
+        cur: '<svg viewBox="12 20 102 80"><linearGradient id="glass" x2=".35" y2="1"><stop stop-color="#66d7ff"/><stop offset=".5" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></linearGradient><path fill="url(#glass)" stroke="#fff" stroke-width="7" stroke-linejoin="round" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>',
       };
       $("#tb").innerHTML = img;
-      $("#tray").innerHTML = orb;
+      $("#tray").innerHTML = img;
       const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
       const STEPS = [
         ["welcome", "Welcome"],
@@ -3135,35 +3421,110 @@
           cx.fillRect(0, 400, 720, 200);
         }
       }
-      // The mountains in the orb, as in app/wave.js.
-      function wave(c, t) {
-        const r = Math.min(2, devicePixelRatio * scale) || 1;
-        const w = c.clientWidth;
-        if (!w) return;
-        if (c.width !== Math.round(w * r))
-          c.width = c.height = Math.round(w * r);
-        const g = c.getContext("2d");
-        g.setTransform(r, 0, 0, r, 0, 0);
-        g.clearRect(0, 0, w, w);
-        for (const [col, alpha, pace, stretch] of [
-          ["#66d7ff", 0.75, 1.7, 1.2],
-          ["#ffffff", 0.96, 1, 0.9],
-        ]) {
-          g.beginPath();
-          g.moveTo(0, w);
-          for (let x = 0; x <= w; x++) {
-            const middle = 0.4 + 0.6 * Math.sin((Math.PI * x) / w);
-            const n = ridge((x / w) * 2.4 + t / (900 * pace), 5 + pace * 9);
-            const tall = 0.14 + n * middle * (0.18 + level * 0.72) * stretch;
-            g.lineTo(x, w * (1 - Math.min(0.92, tall)));
-          }
-          g.lineTo(w, w);
-          g.closePath();
-          g.globalAlpha = alpha;
-          g.fillStyle = col;
-          g.fill();
+      // The glass that moves with the voice, as in app/wave.js.
+      const outline = (angle, time, level) =>
+        1 +
+        (0.008 + level * 0.06) *
+          (0.5 * Math.sin(3 * angle + time * 1.7) +
+            0.35 * Math.sin(2 * angle - time * 1.1) +
+            0.15 * Math.sin(5 * angle + time * 2.6));
+      function wave(canvas, time) {
+        const ratio = Math.min(2, devicePixelRatio * scale) || 1;
+        const { clientWidth: size } = canvas;
+        if (!size) return;
+        if (canvas.width !== Math.round(size * ratio))
+          canvas.width = canvas.height = Math.round(size * ratio);
+        const context = canvas.getContext("2d");
+        const style = getComputedStyle(canvas);
+        const [ice, sky, indigo, violet, snow] = [
+          "ice",
+          "sky",
+          "indigo",
+          "violet",
+          "snow",
+        ].map((name) => style.getPropertyValue("--color-" + name).trim());
+        const radius = size * 0.464;
+        const now = time / 1000;
+        // One unit is the radius of the orb at rest.
+        const unit = ratio * radius;
+        context.setTransform(
+          unit,
+          0,
+          0,
+          unit,
+          canvas.width / 2,
+          canvas.height / 2,
+        );
+        context.clearRect(-2, -2, 4, 4);
+        context.beginPath();
+        for (let i = 0; i < 72; i++) {
+          const angle = (i / 72) * 2 * Math.PI;
+          const r = outline(angle, now, level);
+          context.lineTo(r * Math.cos(angle), r * Math.sin(angle));
         }
-        g.globalAlpha = 1;
+        context.closePath();
+        const glass = context.createLinearGradient(0, -1, 0, 1);
+        glass.addColorStop(0, ice);
+        glass.addColorStop(0.56, sky);
+        glass.addColorStop(1, indigo);
+        context.fillStyle = glass;
+        context.fill();
+        context.save();
+        context.clip();
+        // Lights that drift inside. Silence leaves them dim, so the orb never looks
+        // broken, and a voice makes them bright.
+        for (const [color, x, y, r, alpha] of [
+          [violet, 0.25 * Math.sin(now * 0.7), 1.05, 0.95, 0.9],
+          [ice, -0.4 + 0.2 * Math.sin(now * 0.9), -0.6, 0.95, 0.75],
+          [
+            snow,
+            0.5 * Math.cos(now * 1.3),
+            0.45 * Math.sin(now * 1.7),
+            0.7,
+            0.55 * level,
+          ],
+          [
+            ice,
+            -0.5 * Math.cos(now * 1.1),
+            0.5 * Math.sin(now * 0.8),
+            0.7,
+            0.6 * level,
+          ],
+        ]) {
+          const light = context.createRadialGradient(x, y, 0, x, y, r);
+          light.addColorStop(0, color);
+          // The same color, clear. Plain “transparent” would add gray.
+          light.addColorStop(1, color + "00");
+          context.globalAlpha = alpha;
+          context.fillStyle = light;
+          context.fillRect(-1.2, -1.2, 2.4, 2.4);
+        }
+        // The light caught in the rim spreads inward with the voice.
+        const rim = context.createRadialGradient(
+          0,
+          0,
+          0.5 - level * 0.14,
+          0,
+          0,
+          1.04,
+        );
+        rim.addColorStop(0, snow + "00");
+        rim.addColorStop(0.55, snow + "26");
+        rim.addColorStop(1, snow + "d0");
+        context.globalAlpha = 0.78 + 0.22 * level;
+        context.fillStyle = rim;
+        context.fillRect(-1.2, -1.2, 2.4, 2.4);
+        context.globalAlpha = 0.8;
+        context.lineWidth = 2.6 / radius;
+        context.strokeStyle = snow;
+        context.stroke();
+        context.restore();
+        context.globalAlpha = 0.55;
+        context.lineWidth = 0.5 / radius;
+        context.strokeStyle = sky;
+        context.stroke();
+        context.globalAlpha = 1;
+        canvas.parentNode?.style?.setProperty("--level", level.toFixed(3));
       }
       function frame(t) {
         const target = talk
@@ -3172,11 +3533,17 @@
             ? 0.2
             : 0.06;
         level += (target - level) * 0.16;
-        $$("canvas.rw").forEach((c) => wave(c, t));
+        $$("canvas.rw").forEach(
+          // A screen that has left stops drawing.
+          (c) => getComputedStyle(c).visibility === "visible" && wave(c, t),
+        );
         requestAnimationFrame(frame);
       }
 
       /* ---------- pieces ---------- */
+      // A symbol on a small colored tile
+      const tint = (sym) =>
+        sym ? `<span class="tint ${sym[1]}">${I[sym[0]]}</span>` : "";
       const stop = (label = "Stop") =>
         `<button class="rnd stop" data-a="stop" aria-label="${label}">${I.stop}</button>`;
       const mic = `<button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>`;
@@ -3191,14 +3558,14 @@
           `<span class="t">${t}</span><button class="btn pri" data-m="${o.m || "work"}">${o.b || "Carry on"}</button>`,
         miss: (t) => `<span class="t">${t}</span>${mic}`,
         ok: (t) =>
-          `<span class="t">${t}</span><span class="st ok" style="margin-right:9px"></span>`,
+          `<span class="t">${t}</span><span class="st ok" style="margin-right:6px"></span>`,
         idle: (t, o) =>
           `<input class="t ask1" aria-label="Ask Opensky" placeholder="${t || "Ask Opensky…"}" autocomplete="off" spellcheck="false">${o.close ? `<button class="rnd" data-m="${o.close}" aria-label="Close">${I.close}</button>` : ""}${o.gear ? `<button class="rnd gearb" data-a="settings" aria-label="Settings">${I.gear}</button>` : ""}${mic}`,
       };
       const bar = (st, txt = "", o = {}) => {
         const hears =
           ["listen", "talk"].includes(st) || (st === "wait" && S.voice);
-        return `<div class="bar ${st}"${o.w ? ` style="--w:${o.w}"` : ""}><div class="orb">${hears ? '<canvas class="rw" data-wave></canvas>' : orb}</div><div class="pill glass">${(inPill[st] || inPill.idle)(txt, o)}</div></div>`;
+        return `<div class="bar ${st}"${o.w ? ` style="--w:${o.w}"` : ""}><div class="orb">${hears ? '<canvas class="rw" data-wave></canvas>' : ""}${peak}</div><div class="pill glass">${(inPill[st] || inPill.idle)(txt, o)}</div></div>`;
       };
       const dock = (h) => {
         const d = $("#dock");
@@ -3223,18 +3590,32 @@
         talk = false;
         await sleep(260);
       }
+      let tip = { x: 0, y: 0 };
       function cur(el, dx = 0.5, dy = 0.5) {
         const c = $("#cur"),
           w = $("#stage").getBoundingClientRect(),
           r = el.getBoundingClientRect();
         c.innerHTML = c.innerHTML || I.cur;
         c.style.opacity = 1;
-        c.style.transform = `translate(${(r.left - w.left + r.width * dx) / scale - 10}px,${(r.top - w.top + r.height * dy) / scale - 3}px)`;
+        // The tip is the exact place, and the tail trails behind.
+        const x = (r.left - w.left + r.width * dx) / scale - 16;
+        const y = (r.top - w.top + r.height * dy) / scale - 2;
+        const far = Math.hypot(x - tip.x, y - tip.y) || 1;
+        const turn = (x - tip.x - (y - tip.y)) / far;
+        c.style.setProperty(
+          "--lean",
+          Math.min(1, far / 400) * turn * 12 + "deg",
+        );
+        tip = { x, y };
+        c.style.transform = `translate(${x}px,${y}px)`;
+        c.classList.remove("glide", "tap");
+        void c.offsetWidth;
+        c.classList.add("glide");
         return sleep(1000);
       }
       const tap = () => {
         const c = $("#cur");
-        c.classList.remove("tap");
+        c.classList.remove("glide", "tap");
         void c.offsetWidth;
         c.classList.add("tap");
         return sleep(260);
@@ -3297,7 +3678,7 @@
         },
         ai() {
           view(
-            `${copy("Choose your AI", "It reads your screen and works out the steps. You can switch any time.", "top")}<div class="ways in d2"><button class="way big" data-a="chatgpt"><span class="rec">Best for most people</span>${I.chat}<span><strong>Use ChatGPT</strong><p>Sign in with the account you have. Requests count toward your plan.</p></span></button><button class="way" data-a="local">${I.lock}<span><strong>Keep it on ${here()}</strong><p>Private and free. One 1.9 GB download.</p></span></button><button class="way" data-a="key">${I.key}<span><strong>Use an API key</strong><p>OpenAI, Google, OpenRouter, Vercel and more.</p></span></button><button class="way" data-a="server">${I.net}<span><strong>Connect your own server</strong><p>On your network or online, if it’s OpenAI compatible.</p></span></button></div>${foot("")}`,
+            `${copy("Choose your AI", "It reads your screen and works out the steps. You can switch any time.", "top")}<div class="ways in d2"><button class="way big" data-a="chatgpt"><span class="rec">Best for most people</span>${tint(["chat", "blue"])}<span><strong>Use ChatGPT</strong><p>Sign in with the account you have. Requests count toward your plan.</p></span></button><button class="way" data-a="local">${tint(["lock", "gray"])}<span><strong>Keep it on ${here()}</strong><p>Private and free. One 1.9 GB download.</p></span></button><button class="way" data-a="key">${tint(["key", "orange"])}<span><strong>Use an API key</strong><p>OpenAI, Google, OpenRouter, Vercel and more.</p></span></button><button class="way" data-a="server">${tint(["net", "violet"])}<span><strong>Connect your own server</strong><p>On your network or online, if it’s OpenAI compatible.</p></span></button></div>${foot("")}`,
           );
         },
         chatgpt() {
@@ -3471,10 +3852,10 @@
           const r = (k, t, d, x) => {
             const on = P[k],
               tag = on ? "div" : "button";
-            return `<${tag} class="ln" ${on ? "" : `data-p="${k}"`} style="padding:20px 0"><span class="st ${on ? "ok" : P[k] === false ? "no" : ""}" style="width:30px;height:30px"></span><div style="font-size:var(--size-heading);font-weight:600">${t}<small style="font-weight:450">${P[k] === false ? x : d}</small></div><span class="r">${on ? "On" : '<span class="btn sec sm">Turn on</span>'}</span></${tag}>`;
+            return `<${tag} class="ln" ${on ? "" : `data-p="${k}"`} >${tint(k === "ctl" ? ["pointer", "blue"] : ["screen", "violet"])}<div>${t}<small>${P[k] === false ? x : d}</small></div><span class="r">${on ? '<i class="st ok"></i>On' : P[k] === false ? '<i class="st no"></i>' : ""}${on ? "" : '<span class="btn sec sm">Turn on</span>'}</span></${tag}>`;
           };
           view(
-            `${copy(all ? "You’re in control" : some ? "Some access is still off" : "Let Opensky help on screen", all ? "Say or press Stop at any time to end what Opensky is doing." : some ? "You can turn it on now, or carry on and do it later." : mac() ? "macOS asks you to allow two things. Drag Opensky into each list and you’re done." : "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.", "top")}<div class="card in d2">${r("ctl", "Click and type", "Only when you ask for something", "Off. Opensky can explain and point, but can’t click.")}${r("scr", "See your screen", "To find the right button, and to check its work", "Off. Opensky can’t find things on your screen.")}</div>${foot(all ? next : some ? '<button class="btn sec" data-a="next">Continue for now</button>' : '<button class="link" data-a="noaccess" style="margin-right:10px">Not now</button><button class="btn pri" data-a="sys">' + (mac() ? "Open System Settings" : "Choose a screen") + "</button>")}`,
+            `${copy(all ? "You’re in control" : some ? "Some access is still off" : "Let Opensky help on screen", all ? "Say or press Stop at any time to end what Opensky is doing." : some ? "You can turn it on now, or carry on and do it later." : mac() ? "macOS asks you to allow two things. Drag Opensky into each list and you’re done." : "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.", "top")}<div class="card large in d2">${r("ctl", "Click and type", "Only when you ask for something", "Off. Opensky can explain and point, but can’t click.")}${r("scr", "See your screen", "To find the right button, and to check its work", "Off. Opensky can’t find things on your screen.")}</div>${foot(all ? next : some ? '<button class="btn sec" data-a="next">Continue for now</button>' : '<button class="link" data-a="noaccess" style="margin-right:10px">Not now</button><button class="btn pri" data-a="sys">' + (mac() ? "Open System Settings" : "Choose a screen") + "</button>")}`,
           );
         },
         shortcut() {
@@ -3621,7 +4002,7 @@
         },
         ready() {
           dock();
-          view(`<img class="logo" src="${ORB}" alt="">
+          view(`<img class="logo" src="${ICON}" alt="">
   <div class="sum in d3">${S.voice ? `<span><i class="st ok"></i>Voice ${S.live ? "through " + S.ai : "on " + here()}</span>` : '<button data-a="fixvoice"><i class="st no"></i>Voice is off. <u>Turn on</u></button>'}<span><i class="st ok"></i>${S.ai || "ChatGPT"}</span>${S.os === "win" ? "" : off("ctl") || off("scr") ? `<button data-p="${off("ctl") ? "ctl" : "scr"}"><i class="st no"></i>Screen access is off. <u>Turn on</u></button>` : '<span><i class="st ok"></i>Screen access</span>'}<span><i class="st ok"></i>${keyName()}</span></div>${copy("Opensky is ready", `Press ${mac() ? "Control" : "Ctrl"} + Space whenever you need it. It’s also in your ${mac() ? "menu bar and Dock" : "tray and taskbar"}.`)}${foot(`<button class="tog" data-a="login" role="switch" aria-checked="${S.login}"><span class="sw ${S.login ? "on" : ""}"></span>Open at login</button><button class="btn pri" data-a="next" style="margin-left:10px">Start using Opensky</button>`)}`);
         },
         daily(m = "idle") {
@@ -4008,7 +4389,7 @@
             `<button data-a="${a}">${l}${x ? `<span>${x}</span>` : ""}</button>`;
         m.innerHTML =
           (k === "tray"
-            ? `<div class="top">${orb}<div><b>Opensky</b><small style="--f:${f}">${t}</small></div></div>${off("mic") ? '<button class="fix" data-a="micset">Turn on microphone</button>' : ""}`
+            ? `<div class="top">${img}<div><b>Opensky</b><small style="--f:${f}">${t}</small></div></div>${off("mic") ? '<button class="fix" data-a="micset">Turn on microphone</button>' : ""}`
             : "") +
           (busy ? it("stop", "Stop") : "") +
           it("openbar", "Ask Opensky", keyName()) +
@@ -4098,10 +4479,10 @@
       /* ---------- settings ---------- */
       const sw = (on, k, l) =>
         `<button class="sw ${on ? "on" : ""}" data-flip="${k}" role="switch" aria-checked="${!!on}" aria-label="${l}"></button>`;
-      const line = (a, b, c) =>
-        `<div class="ln"><div>${a}${b ? `<small>${b}</small>` : ""}</div><span class="r">${c}</span></div>`;
-      const link = (a, b, c, attr) =>
-        `<button class="ln" ${attr}><div>${a}${b ? `<small>${b}</small>` : ""}</div><span class="r">${c || ""}${I.go}</span></button>`;
+      const line = (a, b, c, sym) =>
+        `<div class="ln">${tint(sym)}<div>${a}${b ? `<small>${b}</small>` : ""}</div><span class="r">${c}</span></div>`;
+      const link = (a, b, c, attr, sym) =>
+        `<button class="ln" ${attr}>${tint(sym)}<div>${a}${b ? `<small>${b}</small>` : ""}</div><span class="r">${c || ""}${I.go}</span></button>`;
       const pick = (k, l) =>
         l
           .map(
@@ -4116,7 +4497,7 @@
       const PAGES = {
         main() {
           const bad = off("mic") || off("ctl") || off("scr");
-          return `<div class="sheet">${bar("idle", "", { close: "idle" })}<div class="set glass in">${link("Your AI", S.ai + ", " + plain(S.model), "", 'data-pg="ai"')}${link("Voice", !S.voice ? "Off" : S.live || (S.ai === "ChatGPT" && S.set.away) ? "Heard by " + S.ai : "Turned into text on " + here(), "", 'data-pg="voice"')}${link("Ask before", ["Moving, sending, buying, deleting", "Every click and keystroke", "Never asks"][S.set.ask || 0], "", 'data-pg="ask"')}${link("Access", bad ? '<span style="color:var(--color-warn)">Something is off</span>' : "Everything is on", "", 'data-pg="access"')}${link("Shortcut", S.set.keys || keyName(), "", 'data-pg="keys"')}${line(
+          return `<div class="sheet">${bar("idle", "", { close: "idle" })}<div class="set glass in"><div class="group">${link("Your AI", S.ai + ", " + plain(S.model), "", 'data-pg="ai"', ["spark", "violet"])}${link("Voice", !S.voice ? "Off" : S.live || (S.ai === "ChatGPT" && S.set.away) ? "Heard by " + S.ai : "Turned into text on " + here(), "", 'data-pg="voice"', ["mic", "pink"])}${link("Ask before", ["Moving, sending, buying, deleting", "Every click and keystroke", "Never asks"][S.set.ask || 0], "", 'data-pg="ask"', ["hand", "orange"])}${link("Access", bad ? '<span style="color:var(--color-warn)">Something is off</span>' : "Everything is on", "", 'data-pg="access"', ["pointer", "blue"])}</div><div class="group">${link("Shortcut", S.set.keys || keyName(), "", 'data-pg="keys"', ["keyboard", "gray"])}${line(
             "Show Opensky in",
             "",
             `<span class="where" role="group" aria-label="Show Opensky in">${[
@@ -4129,7 +4510,8 @@
                   `<button data-w="${v}" aria-pressed="${S.where === v}">${l}</button>`,
               )
               .join("")}</span>`,
-          )}${line("Open at login", "", sw(S.login, "login", "Open at login"))}${link("More", "", `<span>Version 0.9</span>`, 'data-pg="more"')}</div></div>`;
+            ["dock", "blue"],
+          )}${line("Open at login", "", sw(S.login, "login", "Open at login"), ["power", "green"])}</div><div class="group">${link("More", "", `<span>Version 0.9</span>`, 'data-pg="more"', ["more", "gray"])}</div></div></div>`;
         },
         ai() {
           const gpt = S.ai === "ChatGPT",
@@ -5605,7 +5987,7 @@
             [
               "bar-listening",
               "Listening",
-              "The ridge follows the voice.",
+              "The glass moves with the voice.",
               () => mode("listen"),
             ],
             [

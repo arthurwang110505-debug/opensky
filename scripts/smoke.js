@@ -518,7 +518,7 @@ app
     }
     await open("main");
     assert.equal(await run('$("gear").ariaLabel'), "Close");
-    await check('$("gear").offsetWidth >= 30');
+    await check('$("gear").offsetWidth >= 26');
     // Clicks inside it don't, and nothing that isn't saved gets lost.
     await run(
       '$("settings").querySelector("button").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }))',
@@ -1219,7 +1219,7 @@ app
     await check(`${reply}.scrollHeight > ${reply}.clientHeight`);
     await run(`${reply}.scrollTop = ${reply}.scrollHeight`);
     await check(
-      `${reply}.scrollTop > 0 && $("close-reply").offsetWidth >= 30 && $("stop").hidden`,
+      `${reply}.scrollTop > 0 && $("close-reply").offsetWidth >= 26 && $("stop").hidden`,
     );
     await run('$("close-reply").click()');
     await until(() => !bar.isVisible(), "Close to hide the reply and bar");
@@ -1266,10 +1266,10 @@ app
           panel.onmouseenter();
           return r.x + r.width / 2;
         })()`);
-        await check('$("gear").offsetWidth === 30');
+        await check('$("gear").offsetWidth === 26');
         assert.equal(bar.getBounds().width, 240);
         await check(
-          `!$("go").hidden && $("go").contains(document.elementFromPoint(${micCenter}, 63))`,
+          `!$("go").hidden && $("go").contains(document.elementFromPoint(${micCenter}, 65))`,
         );
         // The bar can change while the button is down. That draws the icon
         // again, and Chromium drops a click whose first element is gone.
@@ -1284,7 +1284,7 @@ app
           bar.webContents.sendInputEvent({
             type,
             x: Math.round(micCenter),
-            y: 63,
+            y: 65,
             button: "left",
             clickCount: 1,
           });

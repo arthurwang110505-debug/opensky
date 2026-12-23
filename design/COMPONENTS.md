@@ -24,16 +24,16 @@ Every component needs a hover, pressed, focused and disabled state, and works wi
 Opensky’s home. Everything in daily use grows out of it and returns to it.
 
 ```
-                    [ orb 48 ]
-[ 16  words 9 round button 30  4 ]   38 high, 6 under the orb
+                    [ orb 56 ]
+[ 15  words 8 round button 26  4 ]   34 high, 8 under the orb
 ```
 
 | Property | Value |
 | --- | --- |
-| Height | 82 in all: 2 of room, the orb at 48, the strip at 38, less 6 where they meet |
+| Height | 82 in all: the orb at 56 and the strip at 34, less 8 where they meet |
 | Width of the strip | 240 idle or pointed at, 320 typing, otherwise fitted to its words, 400 at most |
 | Corner | `pill` |
-| Fill | `surface`, edge `line` |
+| Fill | `surface`, edge `line`, `shine` along the top |
 | Text | `label`, cut with … only as a last resort |
 | Place | Centered at the top of the work area, 7 below the menu bar. People can drag it by the orb, and it returns there |
 
@@ -42,7 +42,7 @@ Opensky’s home. Everything in daily use grows out of it and returns to it.
 | Idle | “Ask Opensky…” in `text-3` | Microphone |
 | Pointed at or typing | Their words | Settings, then the microphone, or Send once there are words |
 | Listening | “Listening”. The orb shows the voice shape | Stop |
-| Working | What it’s doing, such as “Reading your budget”, or “Working”. The orb glows slowly | Stop |
+| Working | What it’s doing, such as “Reading your budget”, or “Working”. The peak in the orb becomes a pointer | Stop |
 | Waiting | “Waiting for you”, with the voice shape if it can hear an answer | Stop |
 | Recording | Red dot, “Recording, 0:04 of 0:10” | Stop |
 | Paused | “Paused. You took over.” | **Carry on** |
@@ -58,11 +58,11 @@ Opensky’s home. Everything in daily use grows out of it and returns to it.
 
 `.orb` · see `bar`, `bar-working`, `ready`
 
-Opensky’s logo: a snowy peak under a clear sky, in a circle with a bright rim. 48 in the bar, 32 in the menu, 84 on the first setup step and 116 on the last. The app icon puts it on a pale rounded square.
+A drop of glass with the white peak of Opensky’s logo in it. The glass goes from `ice` through `sky` to `indigo`, with `violet` light at the bottom and a bright rim. 56 in the bar and 96 on the first setup step. The menu and the last setup step show the app icon, at 32 and 116.
 
-It shows the logo when Opensky is idle, the [voice shape](#voice-shape) when it listens, and a slow glow from the rim when it works, 1.6 seconds each way. Reduce Motion: a still, brighter rim. Drag it to move the bar. It’s decorative to a screen reader, because the words below it say the same thing.
+The peak points up when Opensky is idle. When it listens, the glass becomes the [voice shape](#voice-shape). When it works, the peak leans over by 38 degrees, the angle of the [cursor](#cursor), and goes from place to place with a small press at each, 3.2 seconds a round. Meanwhile the rim glows, 1.6 seconds each way. Reduce Motion: it leans but stays where it is. Drag it to move the bar. It’s decorative to a screen reader, because the words below it say the same thing.
 
-**In the app.** `assets/orb.svg` and `assets/icon.svg`. `scripts/assets.js` makes the icon and the tray picture from them.
+**In the app.** `.orb` in `app/ui.css` draws the glass and `assets/peak.svg` is the peak. The app icon is `assets/icon.svg`, and `scripts/assets.js` makes the other icons and the tray picture from it.
 
 ## Sheet
 
@@ -74,7 +74,7 @@ A card that opens 8 below the bar. The bar stays as it is.
 | --- | --- |
 | Width | 352 |
 | Corner | `sheet` |
-| Fill | `surface`, edge `line` |
+| Fill | `surface`, edge `line`, `shine` along the top |
 | Padding | 14 above, 16 at the sides and below |
 | Height | Fits its content, up to the bottom of the screen less 24. Then the content scrolls and the bar stays |
 
@@ -84,9 +84,9 @@ Opens in `move`. Escape closes it. Only one is ever open. If it would leave the 
 
 `canvas[data-wave]` · see `bar-listening`
 
-Mountains inside the orb that rise with the voice. It proves the microphone works, so it must follow the real level. Never play a canned animation.
+The glass of the orb, moving with the voice. It proves the microphone works, so it must follow the real level. Never play a canned animation.
 
-It fills the orb, over the same sky as the logo. Two layers in `snow` and `ice`. Quiet still shows a low ridge, so it’s never mistaken for broken. Reduce Motion: the ridge changes height in place. It’s decorative to a screen reader, which hears “Listening”.
+It takes the place of the still glass, in the same colors. A louder voice makes its edge swell and its light brighter, and lifts the peak a little. In silence the light still drifts slowly, so it’s never mistaken for broken. Reduce Motion: the light changes in place. It’s decorative to a screen reader, which hears “Listening”.
 
 ## Approval
 
@@ -128,6 +128,8 @@ When the answer is complete and Opensky is idle, **Close** stays in the bar abov
 
 A sheet whose first row is a 30 back button, a `heading` title and a 30 close button. A page takes the place of the bar. The main page keeps the bar instead, and its settings button becomes the close button. A click anywhere else closes Settings too, in the bar or in another app. It stays open while that would lose something: unsaved instructions, a shortcut being recorded, or a permission someone is turning on in the system’s settings. Pages never nest more than three deep. Each is made of rows, choice lists and at most one pair of buttons.
 
+Rows that belong together share a card: `group` with corner `tile`, 12 from the next one, and a `line` between rows that starts where the words do. On the main page every row has a white symbol on a 28 tile, `.tint`. Lines and the hover color stay inside the card.
+
 ## Menu
 
 `#menu` · see `menu-mac`, `menu-tray`
@@ -135,10 +137,10 @@ A sheet whose first row is a 30 back button, a `heading` title and a 30 close bu
 | Property | Value |
 | --- | --- |
 | Width | 250 from the menu bar or tray, 216 from the Dock or taskbar |
-| Item | 32 high, 10 padding, corner `control`, text `label` |
+| Item | 28 high, 10 padding, corner `control`, text `label` |
 | Shortcut hint | `caption` in `text-3`, right aligned |
-| Selected item | `fill-hover` |
-| Top | Orb 32, “Opensky”, and its state with a colored dot |
+| Selected item | `accent` with `on-accent` words, as in a Mac menu |
+| Top | The app icon at 32, “Opensky”, and its state with a colored dot |
 
 Order: the fix if something is off, Stop if busy, then Ask Opensky, Start listening, a line, Settings, Check for updates, a line, Quit. Leave out what can’t be used now. Don’t gray it out.
 
@@ -289,7 +291,7 @@ A small lock and one sentence that says who receives what. Green when it stays p
 
 `.mk` · `.mk.pt` pointer, `.mk.bx` box, `.mk.li` underline, `.mk.nu` number · see `mark-label`, `mark-numbers`
 
-Drawn over other apps, so they need to stand out on any background and look the same in light and dark mode. Boxes, lines and numbers are `accent` with a 2 px `paper` edge. Words are on a `paper` card in `ink`, 15 px. The pointer is `ink` with a `paper` edge.
+Drawn over other apps, so they need to stand out on any background and look the same in light and dark mode. Boxes, lines and numbers are `accent` with a 2 px `paper` edge. Words are on a `paper` card in `ink`, 15 px. The pointer has the colors of the logo and a `paper` edge.
 
 | Mark | Size | Place |
 | --- | --- | --- |
@@ -306,7 +308,7 @@ They appear in 500 ms, take no clicks and are left out of Opensky’s own screen
 
 `#cur` · see `practice-1`, `bar-pointer`
 
-Opensky’s peak as a pointer, 34 across. Dark with a white edge and a blue glow, so nobody mistakes it for their own. It fades in just below the first target, glides there before the click, and dips as it presses.
+The peak of Opensky’s logo as a pointer, 34 across. Blue with a white edge and a soft shadow, so nobody mistakes it for their own. It fades in just below the first target and glides there before the click. On the way its tail trails behind by up to 12 degrees. As it presses it dips, and a thin ring spreads from its tip. The tip never leaves its place, so it always shows the exact spot.
 
 People keep their own pointer and can use it while Opensky works. Moving the mouse never stops anything. The pointer stays between steps and leaves just after the last one. It’s left out of screenshots. With Reduce Motion it appears in place.
 

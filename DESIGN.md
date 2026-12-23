@@ -17,9 +17,9 @@ This is how Opensky looks, reads and behaves, and why. Follow it for anything a 
 
 Opensky is for people who don’t want to learn another app. They say what they want, see it happen and stay in charge.
 
-Opensky is one round logo at the top of the screen: a snowy peak under a clear sky. A rounded strip below it says what’s happening. Anything longer opens under that. The surfaces are plain, white in light mode and near black in dark mode, so the words and the logo stand out. While Opensky listens, the logo turns into mountains that rise with your voice.
+Opensky is one drop of glass at the top of the screen, with the white peak of its logo inside. A rounded strip below it says what’s happening. Anything longer opens under that. The surfaces are plain, light gray with white cards in light mode and near black in dark mode, so the words and the glass stand out. While Opensky listens, the glass moves with your voice. While it works, the peak leans over and becomes the pointer you see on your screen.
 
-The layout follows [OpenAI Skydive](https://openai.com/index/meet-skydive/), so people who know one can use the other: a logo on top, a strip, a black answer, white notes. The logo, the pointer and the mountains are Opensky’s own.
+The layout follows [OpenAI Skydive](https://openai.com/index/meet-skydive/), so people who know one can use the other: an orb on top, a strip, a black answer, white notes. The rest feels like macOS: cards of rows in Settings, small colored symbols, calm motion. The logo and the pointer are Opensky’s own.
 
 ## Rules
 
@@ -33,7 +33,7 @@ Cite these by number in reviews.
 6. **Stop is always one step away** while Opensky is listening, working, recording or waiting. It’s a black circle, white in dark mode, at the right end of the bar every time.
 7. **Say where things go.** When a voice, screen, key or message leaves the computer, name who receives it on the same screen.
 8. **Whole rows are buttons.** If a row has a switch or a “Turn on”, clicking anywhere on it works, including the circle.
-9. **Small until needed.** The bar is 240 by 82 with its logo, and its strip is 38 high. It grows only to show something, and shrinks back.
+9. **Small until needed.** The bar is 240 by 82 with its orb, and its strip is 34 high. It grows only to show something, and shrinks back.
 10. **No raw values.** Colors, text sizes and corners come from the tokens. If none fits, change the tokens in their own commit and say why.
 11. **Nothing smaller than 13 px,** nothing below 4.5:1 contrast for words, and no meaning carried by color alone.
 12. **Feel native.** Use each system’s words, corner shapes, menus and keys. Never draw a fake system dialog in the real app.
@@ -71,6 +71,9 @@ Opensky follows the system: white surfaces with dark words in light mode, near b
 | Words to read first, then supporting words, then hints | `text`, `text-2`, `text-3` |
 | Bar, sheets and menus | `surface`, a little see-through |
 | Setup, and every surface when people ask for less transparency | `surface-solid` |
+| A card of rows, on a surface | `group` |
+| The chosen part of a segmented control, and key caps | `raised` |
+| The light along the top edge of a surface | `shine` |
 | Fields set into a surface | `well` |
 | Quiet buttons and their hover | `fill`, `fill-hover` |
 | The main button | `accent` with `on-accent` text |
@@ -78,12 +81,13 @@ Opensky follows the system: white surfaces with dark words in light mode, near b
 | An answer | `bubble` with `on-bubble` text |
 | Switches that are on, the field you’re typing in, boxes and numbers on the screen | `accent` |
 | A note on the screen | `paper` with `ink` text |
-| The pointer | `ink` with a `paper` edge |
+| The pointer | From `ice` through `sky` to `indigo`, with a `paper` edge |
+| The tile behind a symbol in Settings and setup | `tint-blue`, `tint-green`, `tint-orange`, `tint-pink`, `tint-violet`, `tint-gray` |
 | It worked | `ok` with a tick |
 | It needs you | `warn` with a dash |
 | Recording or destroying | `stop`, always with words |
 
-`sky`, `ice`, `indigo` and `snow` belong to the logo and the mountains in it. Never put words on them.
+`sky`, `ice`, `indigo`, `violet` and `snow` belong to the logo, the orb and the pointer. `dawn` is the first light on the first setup screen. Never put words on them. A symbol’s tile is a decoration too: its color never carries a meaning, and the words are beside it.
 
 Red is rare on purpose. If something is merely off, it’s amber and there’s a way to turn it on.
 
@@ -93,23 +97,23 @@ Use the system font: San Francisco on a Mac, Segoe UI on Windows, the desktop’
 
 | Token | Size | Weight | Used for |
 | --- | --- | --- | --- |
-| `display` | 30 | 640 | One heading per setup screen |
-| `title` | 26 | 640 | Practice, the recommended choice |
-| `heading` | 17 | 630 | Headings in sheets and cards |
+| `display` | 30 | 700 | One heading per setup screen |
+| `title` | 26 | 600 | Practice, the recommended choice |
+| `heading` | 17 | 600 | Headings in sheets and cards |
 | `lead` | 16 | 400 | The sentence under a display heading |
 | `body` | 15 | 400 | Cards in setup |
 | `label` | 14 | 400, 600 on buttons | Bar, sheets, settings, menus |
 | `caption` | 13 | 400 | Second lines. The smallest allowed |
 
-Headings tighten slightly (−0.012 to −0.026 em). Numbers that change or line up use tabular figures. Keys and addresses use the system monospace font.
+Headings tighten slightly (−0.012 to −0.022 em). Numbers that change or line up use tabular figures. Keys and addresses use the system monospace font.
 
 ### Space, corners and depth
 
 Space in steps of 4: `4, 8, 12, 16, 20, 24, 40`. Setup is one centered column, 60 px from each side. Text in a sheet starts 16 px in.
 
-Corners get smaller as things nest: window 24, sheet 22, card 20, tile 14, control 10. Windows and Linux use tighter corners (8, 12, 8, 8, 6), set by the `.win` class. Don’t write platform corners by hand.
+Corners get smaller as things nest: window 26, sheet 24, card 20, tile 12, control 10. Windows and Linux use tighter corners (8, 12, 8, 8, 6), set by the `.win` class. Don’t write platform corners by hand.
 
-Opensky’s surfaces have a 1 px `line` edge and one soft shadow below. Nothing inside a surface has its own shadow except key caps.
+Opensky’s surfaces have a 1 px `line` edge, a `shine` along the top and one soft shadow below. Inside a surface, only things that move or press have a shadow: key caps, a switch and the chosen part of a segmented control.
 
 ### Motion
 
@@ -119,13 +123,13 @@ Opensky’s surfaces have a 1 px `line` edge and one soft shadow below. Nothing 
 | `move` | 400 ms | The bar changing width, a switch |
 | `arrive` | 700 ms | A setup screen arriving, 70 ms between parts |
 
-Everything uses `ease-out`: it starts fast and settles. Nothing bounces, spins for decoration or delays a click. Motion always explains something: where the bar went, that Opensky is busy, what it pressed.
+Everything uses `ease-out`: it starts fast and settles slowly, as windows do on a Mac. Nothing bounces, spins for decoration or delays a click. Motion always explains something: where the bar went, that Opensky is busy, what it pressed.
 
-With Reduce Motion on, things appear in place, the logo doesn’t pulse, and the voice shape shows level without travelling.
+With Reduce Motion on, things appear in place, the peak leans over but stays in its place, and the voice shape shows level without travelling.
 
 ### Icons
 
-Draw icons on a 24 px grid with a 1.8 px rounded line and no fill. Always pair an icon with words, except for these five: microphone, stop, back, close and settings. Those still need an accessible name.
+Draw icons on a 24 px grid with a 1.8 px rounded line and no fill. A symbol beside a setting is white on a small colored tile. Always pair an icon with words, except for these five: microphone, stop, back, close and settings. Those still need an accessible name.
 
 ## Accessibility
 
@@ -190,7 +194,7 @@ Checked in December 2026 against the earlier app and the first version of this p
 | Nearly every click needed approval, so people would stop reading | Asks only when a mistake would cost something |
 | While waiting for approval, Opensky stopped listening | Say “Allow” or the other button |
 | “No” at a system prompt left people stuck | Every refusal has its own way back |
-| A 360 by 62 bar covered what people were working on | A strip 240 by 38 under the logo, wider when you type. Clicks beside the logo reach the window behind. Pointing at the microphone keeps it in place |
+| A 360 by 62 bar covered what people were working on | A strip 240 by 34 under the orb, wider when you type. Clicks beside the orb reach the window behind. Pointing at the microphone keeps it in place |
 | On Windows, only in the tray. On a Mac, always in two places | People choose |
 | 18 text sizes and 26 corner sizes | 7 and 7, from the tokens |
 | White text on two blues that were too light to read | One darker `accent` for anything with words |
@@ -204,7 +208,9 @@ Checked in December 2026 against the earlier app and the first version of this p
 | Decision | Why |
 | --- | --- |
 | The look follows Skydive, in light and dark mode | Night blue in both modes looked out of place on a light desktop. People who have seen Skydive know where to look |
-| The logo, the pointer and the mountains stay Opensky’s own | Nobody should think OpenAI made this |
+| The logo and the pointer stay Opensky’s own | Nobody should think OpenAI made this |
+| The pointer is the peak of the logo, everywhere | The same shape in the app icon, in the orb and on the screen tells people who is clicking |
+| Settings looks like System Settings | People already know how to read cards of rows with a symbol beside each |
 | Setup is plain, with one picture per step | The moving landscape took attention away from the one thing to do |
 | ChatGPT is the recommended AI | Most people already have an account, and there’s no key to find |
 | Speech turns into text on the computer by default | Private, free and works with every AI. Live models can hear you directly if you choose one |

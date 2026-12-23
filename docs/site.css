@@ -9,17 +9,18 @@
   --line: #ffffff1f;
   --fill: #ffffff1c;
   --fill-hover: #ffffff30;
-  --accent: #136af0;
+  --accent: #0071e3;
   --paper: #fff;
-  --words: #17181c;
-  --words-2: #535862;
-  --bubble: #0c0d0f;
+  --words: #1d1d1f;
+  --words-2: #58585d;
+  --bubble: #0f0f0f;
   --sky: #268bff;
   --ice: #66d7ff;
   --indigo: #3844df;
-  --ok: #0a7a50;
+  --violet: #6a5cff;
+  --ok: #1b7437;
   --daylight: #ecf7ff;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
   --gap: clamp(88px, 11vw, 168px);
 }
 * {
@@ -68,7 +69,7 @@ figure {
 }
 h1,
 h2 {
-  font-weight: 640;
+  font-weight: 600;
   letter-spacing: -0.032em;
   line-height: 1.04;
   text-wrap: balance;
@@ -78,7 +79,7 @@ h2 {
 }
 h3 {
   font-size: 23px;
-  font-weight: 630;
+  font-weight: 600;
   letter-spacing: -0.018em;
   line-height: 1.25;
 }
@@ -161,7 +162,7 @@ nav {
   align-items: center;
   display: flex;
   font-size: 15px;
-  font-weight: 560;
+  font-weight: 500;
   gap: 30px;
   padding: 22px 0;
 }
@@ -178,7 +179,7 @@ footer a:hover {
   align-items: center;
   display: flex;
   font-size: 20px;
-  font-weight: 650;
+  font-weight: 600;
   gap: 10px;
   letter-spacing: -0.02em;
   margin-right: auto;
@@ -201,20 +202,13 @@ footer a.brand:hover {
   display: flex;
   flex-direction: column;
 }
+/* A drop of glass with the peak of the logo in it. */
 .orb {
-  background: radial-gradient(
-    circle at 36% 14%,
-    #c9f7ff,
-    var(--ice) 25%,
-    var(--sky) 62%,
-    var(--indigo)
-  );
-  border-radius: 50%;
+  --level: 0;
   flex: none;
-  height: 3.2em;
-  overflow: hidden;
+  height: 3.8em;
   position: relative;
-  width: 3.2em;
+  width: 3.8em;
   z-index: 1;
 }
 .orb > * {
@@ -223,22 +217,79 @@ footer a.brand:hover {
   position: absolute;
   width: 100%;
 }
+.orb::before,
 .orb::after {
   border-radius: 50%;
-  box-shadow: inset 0 0 6px 1px #ffffffbf;
   content: "";
-  inset: 0;
+  inset: 3.6%;
   position: absolute;
 }
-.orb img {
-  transition: opacity 200ms;
+.orb::before {
+  background:
+    radial-gradient(circle at 50% 108%, var(--violet), transparent 48%),
+    radial-gradient(circle at 30% 16%, #baeeff, transparent 56%),
+    linear-gradient(var(--ice), var(--sky) 56%, var(--indigo));
+  box-shadow: 0 0.1em 0.3em #3844df73;
 }
-.talking .orb img,
+.orb::after {
+  box-shadow:
+    inset 0 0 1px 1px #ffffffd9,
+    inset 0 0 0.55em 0.14em #d9f5ff,
+    inset 0 0.2em 0.4em #ffffff8c;
+  opacity: 0.92;
+}
+.talking .orb::before,
+.talking .orb::after,
 .orb canvas {
   opacity: 0;
 }
 .talking .orb canvas {
   opacity: 1;
+}
+.orb img {
+  filter: drop-shadow(0 1px 2px #3844df99);
+  scale: calc(1 + var(--level) * 0.14);
+  transition: rotate 700ms var(--ease);
+  translate: 0 calc(var(--level) * -4%);
+  z-index: 1;
+}
+/* While it works, the peak leans over into a pointer and moves about. */
+.bar:not(.talking, .finished, .resting, .open) .orb img {
+  animation: roam 3.2s var(--ease) infinite;
+  rotate: -38deg;
+}
+@keyframes roam {
+  0%,
+  8% {
+    scale: 1;
+    translate: 0 0;
+  }
+  26%,
+  30%,
+  42%,
+  46% {
+    scale: 1;
+    translate: 9% -7%;
+  }
+  35% {
+    scale: 0.82;
+    translate: 9% -7%;
+  }
+  66%,
+  70%,
+  82%,
+  86% {
+    scale: 1;
+    translate: -9% 5%;
+  }
+  75% {
+    scale: 0.82;
+    translate: -9% 5%;
+  }
+  100% {
+    scale: 1;
+    translate: 0 0;
+  }
 }
 .pill {
   align-items: center;
@@ -247,8 +298,8 @@ footer a.brand:hover {
   box-shadow: 0 14px 40px #02071580;
   display: flex;
   gap: 0.6em;
-  height: 2.55em;
-  margin-top: -0.4em;
+  height: 2.4em;
+  margin-top: -0.55em;
   max-width: 100%;
   padding: 0 0.3em 0 1.1em;
 }
@@ -257,6 +308,7 @@ footer a.brand:hover {
 }
 .words {
   flex: 1;
+  font-weight: 500;
   letter-spacing: -0.01em;
   min-width: 0;
   overflow: hidden;
@@ -268,9 +320,9 @@ footer a.brand:hover {
   border-radius: 50%;
   display: grid;
   flex: none;
-  height: 2em;
+  height: 1.85em;
   place-items: center;
-  width: 2em;
+  width: 1.85em;
 }
 .stop::after {
   background: var(--paper);
@@ -332,7 +384,7 @@ h1 {
   box-shadow: 0 10px 34px #7cc4ff59;
   color: var(--ink);
   font-size: 18px;
-  font-weight: 620;
+  font-weight: 600;
   padding: 15px 28px;
   text-decoration: none;
   transition: background 200ms;
@@ -342,7 +394,7 @@ h1 {
 }
 .quiet {
   color: #fff;
-  font-weight: 560;
+  font-weight: 500;
 }
 .pitch .fits {
   font-size: 15px;
@@ -417,7 +469,7 @@ h1 {
 .asks b {
   display: block;
   font-size: 19px;
-  font-weight: 620;
+  font-weight: 600;
   letter-spacing: -0.014em;
 }
 .asks span {
@@ -517,7 +569,7 @@ h1 {
   color: #fff;
 }
 .two [data-say="yes"]:hover {
-  background: #0b58d0;
+  background: #0063c9;
 }
 .window {
   background: #fbfdff;
@@ -531,7 +583,7 @@ h1 {
   background: #dfe7f2;
   display: flex;
   font-size: 14px;
-  font-weight: 560;
+  font-weight: 500;
   gap: 8px;
   height: 42px;
   padding: 0 16px;
@@ -575,7 +627,7 @@ th:first-child {
 thead th,
 .total th,
 .total td {
-  font-weight: 640;
+  font-weight: 600;
 }
 .over td:last-child {
   background: #fdeaea;
@@ -598,7 +650,7 @@ thead th,
     0 10px 26px -6px #02071580;
   color: var(--words);
   font-size: 15px;
-  font-weight: 620;
+  font-weight: 600;
   left: -3px;
   padding: 7px 15px;
   position: absolute;
@@ -655,7 +707,7 @@ details {
 }
 summary {
   cursor: pointer;
-  font-weight: 580;
+  font-weight: 500;
 }
 .film details p {
   font-size: 15px;
@@ -742,7 +794,7 @@ summary {
 }
 dt {
   font-size: 21px;
-  font-weight: 630;
+  font-weight: 600;
   letter-spacing: -0.016em;
 }
 dd {
@@ -764,7 +816,7 @@ dd + dt {
   color: #fff;
   font-size: clamp(84px, 11.5vw, 156px);
   font-variant-numeric: tabular-nums;
-  font-weight: 640;
+  font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 1;
   margin-bottom: 18px;
@@ -907,7 +959,7 @@ code {
 .downloads b {
   display: block;
   font-size: 24px;
-  font-weight: 640;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 .downloads span {
@@ -930,7 +982,7 @@ footer {
   display: flex;
   flex-wrap: wrap;
   font-size: 15px;
-  font-weight: 560;
+  font-weight: 500;
   gap: 12px 28px;
   margin-top: 44px;
   padding-top: 20px;

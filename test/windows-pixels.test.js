@@ -44,7 +44,7 @@ test("the renderer uses the monitor pixel offset for the label and pointer at 15
   const listeners = {},
     elements = [];
   const create = () => ({
-    style: {},
+    style: { setProperty() {} },
     offsetWidth: 60,
     offsetHeight: 24,
     setAttribute() {},

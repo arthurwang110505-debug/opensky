@@ -96,7 +96,7 @@ const line = (state, title, detail, right) => {
   };
   return node;
 };
-const picture = () => h("img.logo.in", { src: "../assets/orb.svg", alt: "" });
+const picture = () => h("img.logo.in", { src: "../assets/icon.svg", alt: "" });
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let start;
@@ -150,7 +150,7 @@ const screens = {
     const orb = h(
       ".orb",
       null,
-      h("img", { src: "../assets/orb.svg", alt: "" }),
+      h("img", { src: "../assets/peak.svg", alt: "" }),
       canvas,
     );
     const stop = h("i.rnd.stop", { "aria-hidden": "true" }, draw("stop"));
@@ -311,7 +311,7 @@ const screens = {
         "button.way" + (kind ? "." + kind : ""),
         { onclick: () => go(next) },
         badge && h("em", null, badge),
-        draw(icon),
+        tint(icon),
         h("span", null, h("strong", null, title), h("small", null, text)),
       );
     show(
@@ -327,7 +327,7 @@ const screens = {
         null,
         way(
           "big",
-          "chat",
+          ["chat", "blue"],
           tr("Use ChatGPT"),
           tr(
             "Sign in with the account you have. Requests count toward your plan.",
@@ -337,21 +337,21 @@ const screens = {
         ),
         way(
           "",
-          "here",
+          ["here", "gray"],
           tr("Keep it on {computer}", { computer: here() }),
           tr("Private and free. One 1.9 GB download."),
           "local",
         ),
         way(
           "",
-          "key",
+          ["key", "orange"],
           tr("Use an API key"),
           tr("OpenAI, Google, OpenRouter, Vercel and more."),
           "key",
         ),
         way(
           "",
-          "server",
+          ["server", "violet"],
           tr("Connect your own server"),
           tr("On your network or online, if it’s OpenAI compatible."),
           "server",
@@ -989,17 +989,25 @@ const screens = {
       state === "ready" || (state === "test" && accessChecked);
     const all = fine(input) && fine(screen);
     const help = (fine(input) ? screen : input) === "help";
-    const row = (kind, title, text, state, off) => {
-      if (fine(state)) return line("ok", title, text, tr("On"));
+    const row = (kind, symbol, title, text, state, off) => {
+      if (fine(state))
+        return h(
+          ".ln",
+          null,
+          tint(symbol),
+          words(title, text),
+          h("span.r", null, h("span.st.ok"), tr("On")),
+        );
       const skipped = trouble === "later" || state === "help";
       return h(
         "button.ln",
         { onclick: () => openAccess(kind) },
-        h("span.st" + (skipped ? ".no" : "")),
+        tint(symbol),
         words(title, skipped ? off : text),
         h(
           "span.r",
           null,
+          skipped && h("span.st.no"),
           h("span.btn.sec.sm", null, tr(state === "help" ? "Help" : "Turn on")),
         ),
       );
@@ -1029,6 +1037,7 @@ const screens = {
         null,
         row(
           "ctl",
+          ["pointer", "blue"],
           tr("Click and type"),
           tr("Only when you ask for something"),
           input,
@@ -1036,6 +1045,7 @@ const screens = {
         ),
         row(
           "scr",
+          ["screen", "violet"],
           tr("See your screen"),
           tr("To find the right button, and to check its work"),
           screen,
@@ -1186,15 +1196,15 @@ async function demo(text, orb, canvas, mark, stop) {
   const mine = token;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   wave = new Wave(canvas);
-  const ridge = wave;
+  const shape = wave;
   const set = (state) => {
     canvas.hidden = state !== "talk";
     mark.hidden = state !== "done";
     mark.className = "st ok";
     stop.hidden = state === "done";
     orb.classList.toggle("busy", state === "work");
-    if (state === "talk") ridge.start();
-    else ridge.stop();
+    if (state === "talk") shape.start();
+    else shape.stop();
   };
   const list = [
     ["Put my screenshots in a folder", "Moved 9 screenshots"],
@@ -1209,7 +1219,7 @@ async function demo(text, orb, canvas, mark, stop) {
     for (let n = 1; n <= parts.length; n++) {
       if (mine !== token) return;
       text.textContent = still ? ask : parts.slice(0, n).join(glue);
-      ridge.set(0.35 + 0.5 * Math.abs(Math.sin(n * 2.1)));
+      shape.set(0.35 + 0.5 * Math.abs(Math.sin(n * 2.1)));
       if (!still) await pause(glue ? 190 : 80);
     }
     for (const [state, words, ms] of [
@@ -1218,7 +1228,7 @@ async function demo(text, orb, canvas, mark, stop) {
       ["done", answer, 1800],
     ]) {
       if (mine !== token) return;
-      ridge.set(0.1);
+      shape.set(0.1);
       set(state);
       text.textContent = words;
       await pause(ms);

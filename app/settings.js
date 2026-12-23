@@ -184,56 +184,72 @@ const pages = {
     const places =
       prefs.platform === "darwin" ? ["Menu bar", "Dock"] : ["Tray", "Taskbar"];
     return [
-      section("ai", tr("Your AI"), aiLine()),
-      section(
-        "voice",
-        tr("Voice"),
-        !prefs.voice
-          ? tr("Off")
-          : prefs.hears === "ai"
-            ? tr("Heard by {service}", {
-                service: tr(serviceName(prefs.provider)),
-              })
-            : tr("Turned into text on {computer}", { computer: here() }),
+      group(
+        section("ai", tr("Your AI"), aiLine(), { symbol: ["spark", "violet"] }),
+        section(
+          "voice",
+          tr("Voice"),
+          !prefs.voice
+            ? tr("Off")
+            : prefs.hears === "ai"
+              ? tr("Heard by {service}", {
+                  service: tr(serviceName(prefs.provider)),
+                })
+              : tr("Turned into text on {computer}", { computer: here() }),
+          { symbol: ["mic", "pink"] },
+        ),
+        section("ask", tr("Ask before"), tr(askNames[prefs.reviewMode]), {
+          symbol: ["hand", "orange"],
+        }),
+        section(
+          "access",
+          tr("Access"),
+          tr(off ? "Something is off" : "Everything is on"),
+          { warn: off, symbol: ["pointer", "blue"] },
+        ),
       ),
-      section("ask", tr("Ask before"), tr(askNames[prefs.reviewMode])),
-      section(
-        "access",
-        tr("Access"),
-        tr(off ? "Something is off" : "Everything is on"),
-        { warn: off },
-      ),
-      section(
-        "shortcut",
-        tr("Shortcut"),
-        prefs.shortcutKeys.join(" ") || tr("Not set"),
-        { warn: !prefs.shortcutKeys.length && !prefs.shortcutFixed },
-      ),
-      prefs.platform !== "linux" &&
-        row(
-          tr("Show Opensky in"),
-          "",
-          segments(
+      group(
+        section(
+          "shortcut",
+          tr("Shortcut"),
+          prefs.shortcutKeys.join(" ") || tr("Not set"),
+          {
+            warn: !prefs.shortcutKeys.length && !prefs.shortcutFixed,
+            symbol: ["keyboard", "gray"],
+          },
+        ),
+        prefs.platform !== "linux" &&
+          row(
             tr("Show Opensky in"),
-            [
-              ["bar", tr(places[0])],
-              ["dock", tr(places[1])],
-              ["both", tr("Both")],
-            ],
-            prefs.show,
-            attempt((value) => set("show", value)),
+            "",
+            segments(
+              tr("Show Opensky in"),
+              [
+                ["bar", tr(places[0])],
+                ["dock", tr(places[1])],
+                ["both", tr("Both")],
+              ],
+              prefs.show,
+              attempt((value) => set("show", value)),
+            ),
+            "",
+            ["dock", "blue"],
           ),
-        ),
-      prefs.startAtLoginAvailable &&
-        toggles(
-          tr("Open at login"),
-          "",
-          prefs.startAtLogin,
-          attempt((on) => sky.invoke("startAtLogin", on).then(applyPrefs)),
-        ),
-      section("more", tr("More"), "", {
-        value: tr("Version {version}", { version: prefs.version }),
-      }),
+        prefs.startAtLoginAvailable &&
+          toggles(
+            tr("Open at login"),
+            "",
+            prefs.startAtLogin,
+            attempt((on) => sky.invoke("startAtLogin", on).then(applyPrefs)),
+            { symbol: ["power", "green"] },
+          ),
+      ),
+      group(
+        section("more", tr("More"), "", {
+          value: tr("Version {version}", { version: prefs.version }),
+          symbol: ["more", "gray"],
+        }),
+      ),
     ];
   },
   ai() {
@@ -832,6 +848,18 @@ async function recordShortcut() {
   window.addEventListener("keydown", onShortcutKey, true);
 }
 
+// Rows next to each other share a card.
+function grouped(nodes) {
+  const list = [];
+  let card;
+  for (const node of nodes) {
+    if (node.className !== "ln") card = null;
+    else if (!card) list.push((card = group()));
+    if (card) card.append(node);
+    else list.push(node);
+  }
+  return list;
+}
 // Draw a page under its title. The main page keeps the bar on top instead.
 function draw1(title, back, ...nodes) {
   const main = !title;
@@ -852,7 +880,7 @@ function draw1(title, back, ...nodes) {
             round("", tr("Close"), "close", closeSettings),
           ),
         ]),
-    ...nodes.flat().filter(Boolean),
+    ...grouped(nodes.flat().filter(Boolean)),
   );
 }
 const positions = new Map();
