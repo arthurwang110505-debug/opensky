@@ -2,7 +2,6 @@
 // Every “no” and every failure has a way back.
 const $ = (id) => document.getElementById(id);
 const view = $("view");
-const scene = new Sky($("sky"));
 $("close").append(draw("close"));
 
 let prefs,
@@ -27,20 +26,6 @@ const here = () =>
         ? "this PC"
         : "this computer",
   );
-const heights = {
-  welcome: 0,
-  mic: 0.12,
-  voice: 0.12,
-  ai: 0.24,
-  chatgpt: 0.24,
-  local: 0.24,
-  key: 0.24,
-  server: 0.24,
-  access: 0.36,
-  shortcut: 0.47,
-  practice: 0.56,
-  ready: 1,
-};
 const path = () => [
   "welcome",
   "mic",
@@ -59,25 +44,12 @@ const place = {
 };
 const at = (name) => path().indexOf(place[name] || name);
 
-function rail() {
-  const last = path().length - 1;
-  const now = at(step) / last;
-  const ticks = [];
-  for (let i = 0; i <= last * 4; i++) {
-    const part = i / (last * 4);
-    const classes = [i % 4 ? "" : "tall", part <= now ? "done" : ""];
-    ticks.push(
-      h("i", {
-        class: classes.join(" ").trim() || null,
-        style: `top:${(1 - part) * 368}px`,
-      }),
-    );
-  }
-  const before = $("needle")?.style.top || "368px";
-  const needle = h("i", { id: "needle", style: "top:" + before });
-  $("rail").replaceChildren(...ticks, needle);
-  needle.getBoundingClientRect();
-  needle.style.top = (1 - now) * 368 - 0.7 + "px";
+// Dots at the top show how far along this is. Screen readers hear it in words.
+function steps() {
+  $("steps").hidden = single;
+  $("steps").replaceChildren(
+    ...path().map((_, i) => h(i === at(step) ? "i.now" : "i")),
+  );
 }
 const announce = (text) => ($("live").textContent = text);
 function copy(title, text, top) {
@@ -102,7 +74,6 @@ const foot = (...right) =>
     null,
     !(step === "welcome" || (single && step === start)) &&
       round("back", tr("Back"), "back", goBack),
-    h("span.gap"),
     ...right,
   );
 // Nodes for one screen. A canvas left on the last one must stop drawing.
@@ -125,6 +96,7 @@ const line = (state, title, detail, right) => {
   };
   return node;
 };
+const picture = () => h("img.logo.in", { src: "../assets/orb.svg", alt: "" });
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let start;
@@ -133,9 +105,8 @@ function go(next, problem = "") {
   trouble = problem;
   step = next;
   if (next !== "access" || problem) accessChecked = false;
-  scene.climb(heights[next]);
-  $("win").classList.toggle("bright", next === "ready");
-  rail();
+  $("win").dataset.step = next;
+  steps();
   sky.send("step", next);
   screens[next]();
   // Keyboard and screen reader start at the heading, then the main button.
@@ -176,18 +147,21 @@ const screens = {
     const text = h("span");
     const mark = h("i.st");
     const canvas = h("canvas");
+    const orb = h(
+      ".orb",
+      null,
+      h("img", { src: "../assets/orb.svg", alt: "" }),
+      canvas,
+    );
     const stop = h("i.rnd.stop", { "aria-hidden": "true" }, draw("stop"));
     const bar = h(
-      ".sample.surface",
+      ".sample",
       { "aria-hidden": "true" },
-      h("img", { src: "../assets/icon.svg", alt: "" }),
-      text,
-      canvas,
-      mark,
-      stop,
+      orb,
+      h(".pill.surface", null, text, mark, stop),
     );
     show(
-      h(".stage.in", null, bar),
+      h(".stage.desk.in", null, bar),
       copy(
         tr("Your computer, by voice"),
         tr(
@@ -196,7 +170,7 @@ const screens = {
       ),
       foot(primary(tr("Set up Opensky"), after)),
     );
-    demo(text, canvas, mark, stop);
+    demo(text, orb, canvas, mark, stop);
   },
   mic(ready = false) {
     if (prefs.platform === "linux" && !prefs.packagedVoice && !ready) {
@@ -1093,6 +1067,7 @@ const screens = {
     const keys = prefs.shortcutKeys;
     if (!keys.length) {
       show(
+        picture(),
         copy(
           tr(mac() ? "Open it from the menu bar" : "Open it from the tray"),
           tr(
@@ -1123,6 +1098,7 @@ const screens = {
   },
   practice() {
     show(
+      picture(),
       copy(tr("Try it for real"), tr("Follow the panel on your desktop.")),
       foot(primary(tr("Continue"), () => go("ready"))),
     );
@@ -1164,7 +1140,22 @@ const screens = {
     };
     const keys = prefs.shortcutKeys;
     show(
-      h("img.logo", { src: "../assets/icon.svg", alt: "" }),
+      picture(),
+      copy(
+        tr("Opensky is ready"),
+        keys.length
+          ? tr(
+              mac()
+                ? "Press {keys} whenever you need it. It’s also in your menu bar and Dock."
+                : "Press {keys} whenever you need it. It’s also in your tray and taskbar.",
+              { keys: spelled(keys) },
+            )
+          : tr(
+              mac()
+                ? "Open it from the menu bar whenever you need it."
+                : "Open it from the tray whenever you need it.",
+            ),
+      ),
       h(
         ".sum.in.d3",
         null,
@@ -1182,21 +1173,6 @@ const screens = {
             : off(tr("Screen access is off."), "access")),
         keys.length > 0 && on(keys.join(mac() ? " " : " + ")),
       ),
-      copy(
-        tr("Opensky is ready"),
-        keys.length
-          ? tr(
-              mac()
-                ? "Press {keys} whenever you need it. It’s also in your menu bar and Dock."
-                : "Press {keys} whenever you need it. It’s also in your tray and taskbar.",
-              { keys: spelled(keys) },
-            )
-          : tr(
-              mac()
-                ? "Open it from the menu bar whenever you need it."
-                : "Open it from the tray whenever you need it.",
-            ),
-      ),
       foot(
         prefs.startAtLoginAvailable && toggle,
         primary(tr("Start using Opensky"), () => sky.invoke("setup", "finish")),
@@ -1206,16 +1182,17 @@ const screens = {
 };
 
 /* The three requests on the first screen. They stop when it is left. */
-async function demo(text, canvas, mark, stop) {
+async function demo(text, orb, canvas, mark, stop) {
   const mine = token;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   wave = new Wave(canvas);
   const ridge = wave;
   const set = (state) => {
     canvas.hidden = state !== "talk";
-    mark.hidden = state === "talk";
-    stop.hidden = state !== "work";
-    mark.className = "st " + (state === "done" ? "ok" : "go");
+    mark.hidden = state !== "done";
+    mark.className = "st ok";
+    stop.hidden = state === "done";
+    orb.classList.toggle("busy", state === "work");
     if (state === "talk") ridge.start();
     else ridge.stop();
   };

@@ -170,15 +170,15 @@ I edited together several real Linux runs, shortened the waits and added a voice
 ## Inside Opensky
 
 <table>
-<tr><td width="50%"><img src="docs/screenshots/bar-typing.png" alt="The small bar with a typed question about a budget"></td><td width="50%"><img src="docs/screenshots/bar-reply.png" alt="The bar with a short answer below it"></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/bar-typing.png" alt="The bar below its round logo, with a typed question about a budget"></td><td width="50%"><img src="docs/screenshots/bar-reply.png" alt="The bar with a short answer in a black bubble below it"></td></tr>
 <tr><td align="center">Type or say what you want</td><td align="center">Read the answer and ask more</td></tr>
-<tr><td><img src="docs/screenshots/setup-welcome.png" alt="Setup opens on a night sky over mountains"></td><td><img src="docs/screenshots/setup-access.png" alt="Setup shows what Opensky is allowed to do"></td></tr>
+<tr><td><img src="docs/screenshots/setup-welcome.png" alt="Setup opens with an example request in the bar"></td><td><img src="docs/screenshots/setup-access.png" alt="Setup shows what Opensky is allowed to do"></td></tr>
 <tr><td align="center">Set up by voice</td><td align="center">Stay in control of what it can do</td></tr>
 <tr><td><img src="docs/screenshots/settings-main.png" alt="Settings inside the bar, with your AI, voice, when to ask, access and the shortcut"></td><td><img src="docs/screenshots/settings-ask.png" alt="Choose when Opensky asks: only when it matters, every click and keystroke, or never"></td></tr>
 <tr><td align="center">Change one thing at a time</td><td align="center">Decide when it asks first</td></tr>
 </table>
 
-These screenshots show Opensky on macOS with sample data. [See every screen](design/SCREENS.md).
+These pictures show Opensky’s own windows with sample data, in light mode. [See every screen](design/SCREENS.md).
 
 ## How fast is it?
 

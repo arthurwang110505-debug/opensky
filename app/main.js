@@ -3354,6 +3354,15 @@ ipcMain.on("resize", (event, width, height) => {
     return;
   position({ width, height });
 });
+// The pointer is over a clear part of the bar's window. Let its clicks through,
+// and keep hearing its moves to notice when it's back on something drawn. Linux
+// can't forward moves, so the window stays solid there.
+ipcMain.on("solid", (event, solid) => {
+  if (linux || !bar || bar.isDestroyed() || event.sender !== bar.webContents)
+    return;
+  if (solid === false) bar.setIgnoreMouseEvents(true, { forward: true });
+  else bar.setIgnoreMouseEvents(false);
+});
 ipcMain.on("stop", (event, reason) => {
   if (setup?.trial) return setup.failedTrial();
   if (event.sender === bar?.webContents && reason === "microphone")

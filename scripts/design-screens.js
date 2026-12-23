@@ -49,7 +49,7 @@ async function photograph() {
       errors.push(`${screen.id}: ${error.message}`);
       continue;
     }
-    // The sky eases to its new height, so give it time to arrive.
+    // Give the screen time to finish arriving.
     await wait(1700);
     const box = await run(
       "(()=>{const r=document.querySelector('#stage').getBoundingClientRect();return{x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height)}})()",

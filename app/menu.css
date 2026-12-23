@@ -11,7 +11,6 @@
   padding: 8px 9px 11px;
 }
 #menu header img {
-  border-radius: var(--radius-control);
   height: 32px;
   width: 32px;
 }
@@ -35,7 +34,7 @@
   width: 7px;
 }
 #menu header .busy::before {
-  background: var(--color-ice);
+  background: var(--color-accent);
 }
 #menu header .warn::before {
   background: var(--color-warn);
@@ -51,7 +50,7 @@
 }
 #menu button:hover,
 #menu button:focus-visible {
-  background: var(--color-accent);
+  background: var(--color-fill-hover);
   outline: 0;
 }
 #menu button span {
@@ -61,7 +60,7 @@
 }
 #menu button:hover span,
 #menu button:focus-visible span {
-  color: var(--color-text);
+  color: var(--color-text-2);
 }
 #menu .fix {
   background: color-mix(in srgb, var(--color-warn) 15%, transparent);
@@ -70,6 +69,7 @@
 }
 #menu .fix:hover,
 #menu .fix:focus-visible {
+  background: color-mix(in srgb, var(--color-warn) 28%, transparent);
   color: var(--color-text);
 }
 #menu hr {

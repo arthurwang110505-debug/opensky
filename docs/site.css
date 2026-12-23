@@ -1,19 +1,23 @@
-/* The names and values follow design/tokens.json, so the site and app match. */
+/* The bars, notes and marks follow design/tokens.json, in its light colors. The
+   view around them belongs to this page. */
 :root {
   --night: #050a1c;
   --text: #fff;
   --text-2: #c3d2ea;
   --ink: #0a2350;
   --ink-2: #2b4a76;
-  --surface: linear-gradient(#22365f, #101c3a);
   --line: #ffffff1f;
   --fill: #ffffff1c;
   --fill-hover: #ffffff30;
-  --accent: #1763e6;
+  --accent: #136af0;
+  --paper: #fff;
+  --words: #17181c;
+  --words-2: #535862;
+  --bubble: #0c0d0f;
   --sky: #268bff;
   --ice: #66d7ff;
   --indigo: #3844df;
-  --ok: #4fe0b0;
+  --ok: #0a7a50;
   --daylight: #ecf7ff;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --gap: clamp(88px, 11vw, 168px);
@@ -190,29 +194,66 @@ footer a.brand:hover {
   padding: 24px;
   place-items: center;
 }
+/* The orb and the bar below it, as in the app */
 .bar {
-  background: var(--surface);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    0 24px 60px #020715a6;
+  align-items: center;
+  color: var(--words);
+  display: flex;
+  flex-direction: column;
+}
+.orb {
+  background: radial-gradient(
+    circle at 36% 14%,
+    #c9f7ff,
+    var(--ice) 25%,
+    var(--sky) 62%,
+    var(--indigo)
+  );
+  border-radius: 50%;
+  flex: none;
+  height: 3.2em;
+  overflow: hidden;
+  position: relative;
+  width: 3.2em;
+  z-index: 1;
+}
+.orb > * {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+.orb::after {
+  border-radius: 50%;
+  box-shadow: inset 0 0 6px 1px #ffffffbf;
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+.orb img {
+  transition: opacity 200ms;
+}
+.talking .orb img,
+.orb canvas {
+  opacity: 0;
+}
+.talking .orb canvas {
+  opacity: 1;
+}
+.pill {
+  align-items: center;
+  background: var(--paper);
+  border-radius: 999px;
+  box-shadow: 0 14px 40px #02071580;
+  display: flex;
+  gap: 0.6em;
+  height: 2.55em;
+  margin-top: -0.4em;
+  max-width: 100%;
+  padding: 0 0.3em 0 1.1em;
 }
 .hero .bar {
-  align-items: center;
-  border-radius: 999px;
-  display: flex;
   font-size: clamp(18px, 1.9vw, 25px);
-  gap: 0.6em;
-  padding: 0.42em 0.55em;
-  transition: width 400ms var(--ease);
-  width: min(100%, 21em);
-}
-.bar img {
-  border-radius: 24%;
-  flex: none;
-}
-.hero .bar img {
-  height: 1.75em;
-  width: 1.75em;
 }
 .words {
   flex: 1;
@@ -222,31 +263,39 @@ footer a.brand:hover {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.wave {
+.stop {
+  background: var(--words);
+  border-radius: 50%;
+  display: grid;
   flex: none;
-  height: 26px;
-  width: 62px;
+  height: 2em;
+  place-items: center;
+  width: 2em;
 }
-.hero .wave {
-  height: 1.25em;
-  width: 3.4em;
+.stop::after {
+  background: var(--paper);
+  border-radius: 25%;
+  content: "";
+  height: 0.6em;
+  width: 0.6em;
 }
 .done {
   animation: arrive 400ms var(--ease);
   background: var(--ok);
   border-radius: 50%;
-  color: #06281d;
+  color: #fff;
   display: none;
   flex: none;
-  height: 24px;
+  height: 1.35em;
+  margin-right: 0.5em;
   stroke-width: 2.4;
-  width: 24px;
+  width: 1.35em;
 }
 .finished .done {
   display: block;
 }
-.finished .wave,
-.resting .wave {
+.finished .stop,
+.resting .stop {
   display: none;
 }
 @keyframes arrive {
@@ -387,29 +436,23 @@ h1 {
   position: relative;
 }
 #desk-bar {
-  border-radius: 22px;
   font-size: 15px;
   left: 50%;
-  overflow: hidden;
   position: absolute;
-  top: 22px;
+  top: 18px;
   transform: translateX(-50%);
   width: min(100% - 32px, 352px);
   z-index: 2;
 }
-.top {
-  align-items: center;
-  display: flex;
-  gap: 10px;
-  height: 44px;
-  padding: 0 10px 0 8px;
-}
 .resting .words {
-  color: #c9dcf8b8;
+  color: var(--words-2);
+  padding-right: 3em;
 }
 .sheet {
   display: grid;
   grid-template-rows: 0fr;
+  margin-top: 8px;
+  max-width: 100%;
   transition: grid-template-rows 400ms var(--ease);
 }
 .sheet > div {
@@ -423,12 +466,21 @@ h1 {
 .open .sheet > div {
   visibility: visible;
 }
+/* An answer is a black bubble. A question is a white card. */
 .answer,
 .approve {
-  padding: 4px 16px 16px;
+  border-radius: 22px;
 }
-.sheet p,
-.sheet li {
+.answer {
+  background: var(--bubble);
+  padding: 13px 20px 14px;
+}
+.approve {
+  background: var(--paper);
+  padding: 14px 16px 16px;
+}
+.answer p,
+.answer li {
   color: #fff;
 }
 .sheet ul {
@@ -439,7 +491,7 @@ h1 {
   font-size: 17px;
 }
 .approve p {
-  color: var(--text-2);
+  color: var(--words-2);
   margin: 4px 0 14px;
 }
 .two {
@@ -448,24 +500,24 @@ h1 {
   grid-template-columns: 1fr 1fr;
 }
 .two button {
-  background: var(--fill);
+  background: #0f121a0f;
   border: 0;
   border-radius: 999px;
-  color: #fff;
+  color: inherit;
   cursor: pointer;
   font: inherit;
   font-weight: 600;
   min-height: 38px;
 }
 .two button:hover {
-  background: var(--fill-hover);
+  background: #0f121a1f;
 }
 .two [data-say="yes"] {
-  background: #fff;
-  color: var(--ink);
+  background: var(--accent);
+  color: #fff;
 }
 .two [data-say="yes"]:hover {
-  background: #d7e7fa;
+  background: #0b58d0;
 }
 .window {
   background: #fbfdff;
@@ -539,9 +591,12 @@ thead th,
   position: absolute;
 }
 .mark span {
-  background: var(--accent);
-  border-radius: 999px;
-  color: #fff;
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px #0f121a1f,
+    0 10px 26px -6px #02071580;
+  color: var(--words);
   font-size: 15px;
   font-weight: 620;
   left: -3px;

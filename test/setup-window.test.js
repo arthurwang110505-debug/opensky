@@ -19,6 +19,7 @@ function renderSetup(prefs, invoke) {
     replaceChildren() {},
     querySelector() {},
     classList: { toggle() {} },
+    dataset: {},
     style: {},
   };
   const context = {
@@ -28,9 +29,6 @@ function renderSetup(prefs, invoke) {
       addEventListener(event, fn) {
         this[event] = fn;
       },
-    },
-    Sky: class {
-      climb() {}
     },
     draw() {},
     tr: (s) => s,

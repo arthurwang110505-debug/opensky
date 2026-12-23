@@ -1,14 +1,12 @@
 /* Parts shared by every Opensky window. See design/COMPONENTS.md. */
 :root {
-  color-scheme: dark;
+  /* Light and dark follow the system. */
+  color-scheme: light dark;
   --ui:
     -apple-system, BlinkMacSystemFont, "SF Pro Display",
     "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", Consolas, monospace;
-  --surface: linear-gradient(
-    var(--color-surface-top),
-    var(--color-surface-bottom)
-  );
+  --surface: var(--color-surface);
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root {
@@ -53,7 +51,7 @@ img {
   display: none !important;
 }
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 svg.i {
@@ -88,11 +86,11 @@ button svg {
   transform: scale(0.97);
 }
 .btn.pri {
-  background: var(--color-primary);
-  color: var(--color-on-light);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 .btn.pri:hover {
-  background: var(--color-key-face);
+  background: var(--color-accent-hover);
 }
 .btn.sec {
   background: var(--color-fill);
@@ -143,17 +141,65 @@ button svg {
 .rnd svg {
   width: 16px;
 }
-.rnd.mic {
-  background: linear-gradient(
-    160deg,
-    var(--color-ice),
-    var(--color-sky) 60%,
+.rnd.stop {
+  background: var(--color-strong);
+  color: var(--color-on-strong);
+}
+
+/* The orb: Opensky’s logo without its tile. The peak gives way to a ridge that
+   follows the voice, and the rim glows while Opensky works. */
+.orb {
+  background: radial-gradient(
+    circle at 36% 14%,
+    color-mix(in srgb, var(--color-ice) 45%, var(--color-snow)),
+    var(--color-ice) 25%,
+    var(--color-sky) 62%,
     var(--color-indigo)
   );
+  border-radius: 50%;
+  flex: none;
+  height: 48px;
+  overflow: hidden;
+  position: relative;
+  width: 48px;
 }
-.rnd.stop {
-  background: var(--color-primary);
-  color: var(--color-on-light);
+.orb > * {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+.orb canvas:not([hidden]) {
+  animation: appear var(--motion-quick);
+}
+/* The peak fades out for the ridge, but comes back at once. */
+.orb:has(canvas:not([hidden])) img {
+  opacity: 0;
+  transition: opacity var(--motion-quick);
+}
+.orb::after {
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 0.5px color-mix(in srgb, var(--color-sky) 45%, transparent),
+    inset 0 0 6px 1px color-mix(in srgb, var(--color-snow) 75%, transparent);
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+.orb.busy::after {
+  animation: breathe 1.6s ease-in-out infinite alternate;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes breathe {
+  to {
+    box-shadow:
+      inset 0 0 0 0.5px color-mix(in srgb, var(--color-sky) 45%, transparent),
+      inset 0 0 14px 6px var(--color-snow);
+  }
 }
 
 /* Status circle. The shape carries the meaning, not only the color. */
@@ -168,7 +214,7 @@ button svg {
 }
 .st.go {
   animation: turn 0.9s linear infinite;
-  background: conic-gradient(var(--color-primary), transparent);
+  background: conic-gradient(var(--color-text), transparent);
   box-shadow: none;
   mask: radial-gradient(farthest-side, transparent 66%, black 69%);
 }
@@ -177,7 +223,7 @@ button svg {
   box-shadow: none;
 }
 .st.ok::after {
-  border: solid var(--color-on-light);
+  border: solid var(--color-on-ok);
   border-width: 0 0 2.2px 2.2px;
   content: "";
   height: 5px;
@@ -189,7 +235,7 @@ button svg {
   box-shadow: none;
 }
 .st.no::after {
-  background: var(--color-on-light);
+  background: var(--color-on-warn);
   content: "";
   height: 2.4px;
   width: 9px;
@@ -278,7 +324,7 @@ button.ln:disabled {
   width: 36px;
 }
 .sw::after {
-  background: var(--color-primary);
+  background: var(--color-paper);
   border-radius: 50%;
   content: "";
   height: 17px;
@@ -352,7 +398,7 @@ button.ln:disabled {
   width: 20px;
 }
 .md[aria-checked="true"] > i {
-  box-shadow: inset 0 0 0 6px var(--color-primary);
+  box-shadow: inset 0 0 0 6px var(--color-accent);
 }
 .md em {
   background: var(--color-fill);
@@ -388,7 +434,7 @@ button.ln:disabled {
 .field:focus,
 .area:focus,
 .find:focus {
-  box-shadow: inset 0 0 0 2px var(--color-ice);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 .field::placeholder,
 .area::placeholder,
@@ -492,7 +538,7 @@ button.ln:disabled {
   overflow: hidden;
 }
 .prog i {
-  background: var(--color-primary);
+  background: var(--color-accent);
   display: block;
   height: 100%;
   transition: width var(--motion-quick) linear;
@@ -522,13 +568,14 @@ button.ln:disabled {
   margin: 4px 0 10px;
 }
 .caps.rec {
-  box-shadow: inset 0 0 0 2px var(--color-ice);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 .caps b {
-  background: linear-gradient(var(--color-primary), var(--color-key-face));
+  background: var(--color-surface-solid);
   border-radius: var(--radius-control);
-  box-shadow: 0 4px 0 var(--color-key-side);
-  color: var(--color-on-light);
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 2px 0 1px var(--color-line);
   display: grid;
   font-size: var(--size-body);
   font-weight: 600;
@@ -554,6 +601,9 @@ button.ln:disabled {
     /* Even a tiny duration starts a transition on every property, leaving
        the previous layout in place when Settings restores its scroll. */
     transition: none !important;
+  }
+  .orb.busy::after {
+    box-shadow: inset 0 0 14px 6px var(--color-snow);
   }
   /* A still spinner would look broken. Let it step slowly instead. */
   .st.go {

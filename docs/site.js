@@ -1,4 +1,4 @@
-// The view and the voice shape follow app/sky.js and app/wave.js, at any width.
+// The view belongs to this page. The voice shape follows app/wave.js.
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const $ = (query, from = document) => from.querySelector(query);
 const $$ = (query, from = document) => [...from.querySelectorAll(query)];
@@ -176,22 +176,19 @@ function drawWave(canvas, level, time) {
   const c = canvas.getContext("2d");
   c.setTransform(ratio, 0, 0, ratio, 0, 0);
   c.clearRect(0, 0, width, height);
-  const base = height - 1.5;
   for (const [color, alpha, pace, stretch] of [
-    ["#66d7ff", 0.35, 1.7, 1.12],
-    ["#ffffff", 0.95, 1, 0.85],
+    ["#66d7ff", 0.75, 1.7, 1.2],
+    ["#ffffff", 0.96, 1, 0.9],
   ]) {
     c.beginPath();
-    c.moveTo(0, base);
-    for (let x = 0; x <= width; x += 2) {
-      const edge = Math.sin((Math.PI * x) / width);
-      const rise = ridge((x / width) * 4.5 + time / (900 * pace), 5 + pace * 9);
-      c.lineTo(
-        x,
-        base - edge * (2 + rise * (4 + level * 19) * (height / 26)) * stretch,
-      );
+    c.moveTo(0, height);
+    for (let x = 0; x <= width; x++) {
+      const middle = 0.4 + 0.6 * Math.sin((Math.PI * x) / width);
+      const peak = ridge((x / width) * 2.4 + time / (900 * pace), 5 + pace * 9);
+      const tall = 0.14 + peak * middle * (0.18 + level * 0.72) * stretch;
+      c.lineTo(x, height * (1 - Math.min(0.92, tall)));
     }
-    c.lineTo(width, base);
+    c.lineTo(width, height);
     c.closePath();
     c.globalAlpha = alpha;
     c.fillStyle = color;

@@ -304,7 +304,8 @@ function approve(
       frame: false,
       transparent: true,
       resizable: false,
-      hasShadow: mac,
+      // The clear room beside the orb must not get a shadow of its own.
+      hasShadow: false,
       show: false,
       skipTaskbar: true,
       alwaysOnTop: true,

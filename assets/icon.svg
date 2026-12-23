@@ -1,6 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs><linearGradient id="sky" x2=".8" y2="1"><stop stop-color="#66d7ff"/><stop offset=".55" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></linearGradient></defs>
-<rect width="128" height="128" rx="32" fill="url(#sky)"/>
-<path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/>
-<path fill="#b8ebff" d="m38 95 33-24 23 17-24-6z"/>
+<defs><radialGradient id="sky" cx=".36" cy=".14" r="1.04"><stop stop-color="#c9f7ff"/><stop offset=".25" stop-color="#66d7ff"/><stop offset=".62" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></radialGradient>
+<radialGradient id="rim" cy=".53" r=".53"><stop offset=".84" stop-color="#fff" stop-opacity="0"/><stop offset=".96" stop-color="#e2fbff" stop-opacity=".7"/><stop offset="1" stop-color="#fff"/></radialGradient>
+<linearGradient id="far" x2="0" y2="1"><stop stop-color="#a6e3ff"/><stop offset="1" stop-color="#58b0ff"/></linearGradient>
+<clipPath id="ball"><circle cx="64" cy="64" r="60"/></clipPath>
+<linearGradient id="tile" x2="0" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#d6e4f9"/></linearGradient>
+<radialGradient id="fall"><stop offset=".55" stop-color="#1c5fd0" stop-opacity=".42"/><stop offset="1" stop-color="#1c5fd0" stop-opacity="0"/></radialGradient></defs>
+<rect width="128" height="128" rx="32" fill="url(#tile)"/>
+<circle cx="64" cy="73" r="54" fill="url(#fall)"/>
+<g transform="translate(14.080 14.080) scale(.78)">
+<circle cx="64" cy="64" r="60" fill="url(#sky)"/>
+<g clip-path="url(#ball)">
+<path fill="#8fd6ff" d="M80 128 101 79q3-6 7 0l28 49z"/>
+<path fill="#fff" d="M-2 128 56 41q6-8 12 0l48 87z"/>
+<path fill="url(#far)" d="M62 37q3 0 6 4l48 87H74l-8-27 9-17-13-15z"/>
+</g>
+<circle cx="64" cy="64" r="60" fill="url(#rim)"/>
+<circle cx="64" cy="64" r="60" fill="none" stroke="#2f7df0" stroke-opacity=".35" stroke-width="1.500"/>
+</g>
 </svg>

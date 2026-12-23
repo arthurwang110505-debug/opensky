@@ -459,7 +459,7 @@ test("a typed draft survives a voice session and submits as typed", async () => 
   assert.equal(get("words").textContent, "click save");
   // A preview can turn out to be nothing.
   await ui("partial", "");
-  assert.equal(get("words").hidden, true);
+  assert.equal(get("words").textContent, "Listening");
   await ui("reset");
   assert.equal(get("prompt").value, "my draft");
   await submit();

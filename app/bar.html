@@ -12,56 +12,60 @@
     <link rel="stylesheet" href="bar.css" />
   </head>
   <body>
-    <main id="bar" class="surface">
+    <main id="bar">
       <form id="command">
-        <img src="../assets/icon.svg" alt="" title="Drag to move Opensky" />
-        <canvas id="wave" hidden></canvas>
-        <i id="rec" hidden></i>
-        <input
-          id="prompt"
-          dir="auto"
-          placeholder="Ask Opensky…"
-          autocomplete="off"
-          spellcheck="false"
-          aria-label="Ask Opensky"
-        />
-        <span id="words" dir="auto" hidden></span>
-        <i id="mark" class="st" hidden></i>
-        <button id="carry" type="button" class="btn pri sm" hidden>
-          Carry on
-        </button>
-        <button
-          id="gear"
-          type="button"
-          class="rnd"
-          title="Settings"
-          aria-label="Settings"
-        ></button>
-        <button
-          id="close-reply"
-          type="button"
-          class="rnd"
-          title="Close"
-          aria-label="Close"
-          hidden
-        ></button>
-        <button
-          id="go"
-          class="rnd mic"
-          title="Start listening"
-          aria-label="Start listening"
-        ></button>
-        <button
-          id="stop"
-          type="button"
-          class="rnd stop"
-          title="Stop"
-          aria-label="Stop"
-          hidden
-        ></button>
+        <div id="orb" class="orb" title="Drag to move Opensky">
+          <img src="../assets/orb.svg" alt="" />
+          <canvas id="wave" hidden></canvas>
+        </div>
+        <div id="pill" class="surface">
+          <i id="rec" hidden></i>
+          <input
+            id="prompt"
+            dir="auto"
+            placeholder="Ask Opensky…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Ask Opensky"
+          />
+          <span id="words" dir="auto" hidden></span>
+          <i id="mark" class="st ok" hidden></i>
+          <button id="carry" type="button" class="btn pri sm" hidden>
+            Carry on
+          </button>
+          <button
+            id="gear"
+            type="button"
+            class="rnd"
+            title="Settings"
+            aria-label="Settings"
+          ></button>
+          <button
+            id="close-reply"
+            type="button"
+            class="rnd"
+            title="Close"
+            aria-label="Close"
+            hidden
+          ></button>
+          <button
+            id="go"
+            class="rnd mic"
+            title="Start listening"
+            aria-label="Start listening"
+          ></button>
+          <button
+            id="stop"
+            type="button"
+            class="rnd stop"
+            title="Stop"
+            aria-label="Stop"
+            hidden
+          ></button>
+        </div>
       </form>
-      <section id="sheet" hidden></section>
-      <section id="settings" hidden></section>
+      <section id="sheet" class="surface" hidden></section>
+      <section id="settings" class="surface" hidden></section>
     </main>
     <div id="live" class="sr" role="status"></div>
     <script src="i18n.js"></script>

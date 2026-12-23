@@ -372,7 +372,7 @@ app
       `);
       await check("innerWidth === 352 && Math.abs(innerHeight - 296) <= 1");
       await check(
-        '$("settings").offsetHeight === 254 && getComputedStyle($("sheet")).maxHeight === "254px"',
+        '$("settings").offsetHeight === 206 && getComputedStyle($("sheet")).maxHeight === "206px"',
       );
       assert.deepEqual(
         await run(`[1416, 876, 320].map(height => {
@@ -381,9 +381,9 @@ app
           return ["settings", "sheet"].map(id => getComputedStyle($(id)).maxHeight);
         })`),
         [
-          ["1350px", "1350px"],
-          ["810px", "810px"],
-          ["254px", "254px"],
+          ["1302px", "1302px"],
+          ["762px", "762px"],
+          ["206px", "206px"],
         ],
       );
       // Restoring a page can read layout before the next resize callback.
@@ -402,7 +402,7 @@ app
         })()`),
         [
           [0, 296, "296px"],
-          [42, 254, "254px"],
+          [82, 206, "206px"],
         ],
       );
       const layout = () =>
@@ -427,7 +427,7 @@ app
       );
       // Each Back step returns to the row that opened that page.
       const before = await layout();
-      assert.equal(before.command, 42);
+      assert.equal(before.command, 82);
       assert.equal(Math.round(before.top), before.content - before.height);
       assert(before.bottom <= 0);
       await run(row("More") + ".click()");
@@ -469,8 +469,8 @@ app
       await run('$("settings").querySelector(".head button").click()');
       assert(await run("document.activeElement === " + row("More")));
       const shorter = await layout();
-      assert.equal(shorter.height, 194);
-      assert.equal(shorter.command, 42);
+      assert.equal(shorter.height, 146);
+      assert.equal(shorter.command, 82);
       assert(shorter.top > before.top && shorter.bottom <= 0);
       // Back can grow the page before the native window has caught up.
       await run(row("More") + ".click()");
@@ -481,7 +481,7 @@ app
           $("settings").querySelector(".head button").click();
           [$("command").getBoundingClientRect().top, $("settings").offsetHeight];
         `),
-        [0, 254],
+        [0, 206],
       );
       await check("Math.abs(innerHeight - 296) <= 1");
       assert.deepEqual(await layout(), before);
@@ -1155,13 +1155,13 @@ app
     // The renderer and the frameless native window must agree on the size.
     // An invisible larger window could still intercept desktop clicks.
     await run('over = false; closeSheet(); show("idle")');
-    await check("innerWidth === 240 && innerHeight === 42");
+    await check("innerWidth === 240 && innerHeight === 82");
     assert.deepEqual(
       [bar.getBounds().width, bar.getBounds().height],
-      [240, 42],
+      [240, 82],
     );
     await run('finish({ kind: "reply", text: "مرحبا ".repeat(200) })');
-    await check("innerHeight > 200 && innerHeight < 340 && innerWidth === 352");
+    await check("innerHeight > 200 && innerHeight < 390 && innerWidth === 352");
     const reply = 'document.querySelector(".reply")';
     await check(
       `panel.scrollWidth <= panel.clientWidth && ${reply}.scrollHeight > ${reply}.clientHeight`,
@@ -1214,7 +1214,7 @@ app
     );
     await until(() => !bar.isVisible(), "Esc to close the reply, then hide");
     secondLaunch([], false);
-    await check('$("sheet").hidden && innerHeight === 42');
+    await check('$("sheet").hidden && innerHeight === 82');
     await run('finish({ kind: "reply", text: "Over budget. ".repeat(200) })');
     await check(`${reply}.scrollHeight > ${reply}.clientHeight`);
     await run(`${reply}.scrollTop = ${reply}.scrollHeight`);
@@ -1225,13 +1225,13 @@ app
     await until(() => !bar.isVisible(), "Close to hide the reply and bar");
     secondLaunch([], false);
     await check(
-      '$("sheet").hidden && innerWidth === 240 && innerHeight === 42',
+      '$("sheet").hidden && innerWidth === 240 && innerHeight === 82',
     );
     await run('$("gear").click()');
     await check('innerWidth === 352 && page === "main"');
     await run('$("gear").click()');
     await check(
-      "innerWidth === 240 && innerHeight === 42 && document.activeElement === input",
+      "innerWidth === 240 && innerHeight === 82 && document.activeElement === input",
     );
     console.log("Compact bar, long reply and settings round trip passed");
     await send("label مرحبًا");
@@ -1269,7 +1269,7 @@ app
         await check('$("gear").offsetWidth === 30');
         assert.equal(bar.getBounds().width, 240);
         await check(
-          `!$("go").hidden && $("go").contains(document.elementFromPoint(${micCenter}, 21))`,
+          `!$("go").hidden && $("go").contains(document.elementFromPoint(${micCenter}, 63))`,
         );
         // The bar can change while the button is down. That draws the icon
         // again, and Chromium drops a click whose first element is gone.
@@ -1284,7 +1284,7 @@ app
           bar.webContents.sendInputEvent({
             type,
             x: Math.round(micCenter),
-            y: 21,
+            y: 63,
             button: "left",
             clickCount: 1,
           });
@@ -1668,11 +1668,11 @@ app
     await check('voice && audioReady && mode === "listening"');
     // Listening is visible and Stop is always in reach.
     await check(
-      'innerHeight === 42 && !$("wave").hidden && !$("stop").hidden && $("stop").getBoundingClientRect().right <= innerWidth',
+      'innerHeight === 82 && !$("wave").hidden && !$("stop").hidden && $("stop").getBoundingClientRect().right <= innerWidth',
     );
     bar.webContents.send("ui", "partial", "where did I go over budget");
     await check(
-      '$("words").offsetWidth > 0 && innerWidth > 240 && $("stop").getBoundingClientRect().right <= innerWidth',
+      '$("words").offsetWidth > 0 && $("words").scrollWidth <= $("words").clientWidth && $("stop").getBoundingClientRect().right <= innerWidth',
     );
     const idle = "!voice && !stream && !context";
     await run('$("stop").click()');

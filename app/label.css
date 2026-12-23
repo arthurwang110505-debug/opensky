@@ -19,23 +19,30 @@
 .mark span {
   background: var(--color-accent);
   box-shadow:
-    0 0 0 2px var(--color-primary),
+    0 0 0 2px var(--color-paper),
     0 5px 14px -3px var(--color-shadow);
-  color: var(--color-text);
+  color: var(--color-on-accent);
   font-family: system-ui, sans-serif;
   font-size: var(--size-label);
 }
+/* A note is a white card with large words, on any page and in dark mode too. */
 .mark span {
+  background: var(--color-paper);
   border-radius: var(--radius-tile);
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 8px 24px -4px var(--color-shadow);
   box-sizing: border-box;
-  font-weight: 600;
+  color: var(--color-ink);
+  font-size: var(--size-body);
+  font-weight: 560;
   left: 0;
   line-height: 1.35;
   max-height: calc(100vh - 16px);
   max-width: 280px;
   overflow: hidden;
   overflow-wrap: anywhere;
-  padding: 7px 13px;
+  padding: 9px 15px;
   position: absolute;
   top: 0;
   width: max-content;
@@ -62,8 +69,8 @@
   transform: none;
 }
 .label path {
-  fill: var(--color-accent);
-  stroke: var(--color-primary);
+  fill: var(--color-ink);
+  stroke: var(--color-paper);
   stroke-linejoin: round;
   stroke-width: 8;
 }
@@ -71,14 +78,14 @@
   border: 3px solid var(--color-accent);
   border-radius: var(--radius-control);
   box-shadow:
-    0 0 0 2px var(--color-primary),
+    0 0 0 2px var(--color-paper),
     0 0 24px var(--color-glow);
 }
 /* A level line is thinner than its stroke. */
 .line svg {
   display: block;
-  filter: drop-shadow(0 0 1px var(--color-primary))
-    drop-shadow(0 0 1px var(--color-primary));
+  filter: drop-shadow(0 0 1px var(--color-paper))
+    drop-shadow(0 0 1px var(--color-paper));
   overflow: visible;
 }
 .line line {
@@ -136,9 +143,8 @@
   animation: tap var(--motion-quick);
 }
 .pointer path {
-  fill: var(--color-accent);
-  fill-opacity: 0.82;
-  stroke: var(--color-primary);
+  fill: var(--color-ink);
+  stroke: var(--color-paper);
   stroke-linejoin: round;
   stroke-width: 7;
 }

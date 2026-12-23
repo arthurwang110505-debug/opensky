@@ -1,4 +1,4 @@
-// The voice shape: a mountain ridge that rises with the real microphone level.
+// The voice shape: mountains in the orb that rise with the real microphone level.
 const hash = (n) => {
   const s = Math.sin(n * 127.1) * 43758.5453;
   return s - Math.floor(s);
@@ -33,22 +33,20 @@ function drawWave(canvas, level, time) {
   const style = getComputedStyle(canvas);
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
   context.clearRect(0, 0, width, height);
-  const base = height - 1.5;
+  // Silence still shows low hills, so the orb never looks broken.
   for (const [name, alpha, pace, stretch] of [
-    ["--color-ice", 0.35, 1.7, 1.12],
-    ["--color-text", 0.95, 1, 0.85],
+    ["--color-ice", 0.75, 1.7, 1.2],
+    ["--color-snow", 0.96, 1, 0.9],
   ]) {
     context.beginPath();
-    context.moveTo(0, base);
-    for (let x = 0; x <= width; x += 2) {
-      const edge = Math.sin((Math.PI * x) / width);
-      const peak = ridge((x / width) * 4.5 + time / (900 * pace), 5 + pace * 9);
-      context.lineTo(
-        x,
-        base - edge * (2 + peak * (4 + level * 19) * (height / 26)) * stretch,
-      );
+    context.moveTo(0, height);
+    for (let x = 0; x <= width; x++) {
+      const middle = 0.4 + 0.6 * Math.sin((Math.PI * x) / width);
+      const peak = ridge((x / width) * 2.4 + time / (900 * pace), 5 + pace * 9);
+      const tall = 0.14 + peak * middle * (0.18 + level * 0.72) * stretch;
+      context.lineTo(x, height * (1 - Math.min(0.92, tall)));
     }
-    context.lineTo(width, base);
+    context.lineTo(width, height);
     context.closePath();
     context.globalAlpha = alpha;
     context.fillStyle = style.getPropertyValue(name);
