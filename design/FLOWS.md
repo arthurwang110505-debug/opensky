@@ -77,7 +77,7 @@ Four ways in. All of them end with a model already chosen. People can press back
 | Chooses it | Names the services it works with, and says where the key is kept | `key` |
 | Pastes a Google key | Recognizes it, selects Gemini 4 Live and says the voice goes to Google | `key-google` |
 | Pastes another key | Recognizes it and selects the default for that service | `key-openrouter` |
-| Pastes a key that could be from two services | Asks which one. One click | `key-which` |
+| Pastes a key that could be from several services | Asks which one. One click | `key-which` |
 | Pastes something else | Lists the services again | `key-unknown` |
 | Presses **Continue** | Encrypts the key, makes one small request to prove it works, then continues | `access` |
 

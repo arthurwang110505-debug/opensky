@@ -4605,6 +4605,12 @@
           "DeepSeek",
           [["DeepSeek Flash", "Sees your screen, and answers quickly."]],
         ],
+        [
+          /^gsk_/,
+          "Groq",
+          [["Qwen3.8 27B", "Sees your screen, and answers quickly."]],
+        ],
+        [/^$/, "Agnes AI", [["Agnes 3.0 Flash", "Agnes AI’s quick model."]]],
       ];
       let mlist = [];
       function models(l) {
@@ -4640,8 +4646,8 @@
         }
         $("#kb").innerHTML =
           v.startsWith("sk-") && v.length > 8
-            ? `<div class="from">A few services use keys like this. Which one is yours from?<div class="chips">${["OpenAI", "DeepSeek"].map((n) => `<button data-from="${n}">${n}</button>`).join("")}</div></div>`
-            : `<div class="from">${v.length > 8 ? "Opensky doesn’t recognize this key. It works with keys from" : "Works with keys from"}<div class="chips">${["OpenAI", "Google", "OpenRouter", "Vercel", "DeepSeek", "TrustedRouter"].map((n) => `<span>${n}</span>`).join("")}</div></div>`;
+            ? `<div class="from">A few services use keys like this. Which one is yours from?<div class="chips">${["OpenAI", "DeepSeek", "Agnes AI"].map((n) => `<button data-from="${n}">${n}</button>`).join("")}</div></div>`
+            : `<div class="from">${v.length > 8 ? "Opensky doesn’t recognize this key. It works with keys from" : "Works with keys from"}<div class="chips">${["OpenAI", "Google", "OpenRouter", "Vercel", "DeepSeek", "TrustedRouter", "Groq", "Agnes AI"].map((n) => `<span>${n}</span>`).join("")}</div></div>`;
       }
       function addr() {
         const u = $("#u").value.trim(),
@@ -5536,7 +5542,7 @@
             [
               "key-which",
               "API key: which service?",
-              "Asks only when the key could be from two places.",
+              "Asks only when the key could be from several places.",
               () => {
                 at("ai");
                 A.key();

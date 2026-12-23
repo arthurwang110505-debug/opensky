@@ -123,7 +123,7 @@ Essayez aussi ces commandes en anglais. [`open downloads` · `next tab` · `zoom
 | --- | --- |
 | **Use ChatGPT** | Utilise votre abonnement ChatGPT. |
 | **Keep it on this Mac** / **this PC** | Privé et gratuit après un seul téléchargement de 1.9 GB. |
-| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
+| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter · Groq · Agnes AI |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
 
 | **Use an API key** | **Model** | **Live conversation** |
@@ -134,8 +134,10 @@ Essayez aussi ces commandes en anglais. [`open downloads` · `next tab` · `zoom
 | [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | `openai/gpt-6.1-terra` | – |
 | [DeepSeek API](https://platform.deepseek.com/api_keys) | `deepseek-flash` | – |
 | [TrustedRouter API](https://trustedrouter.com/console/api-keys) | `anthropic/claude-haiku-5.5` | – |
+| [Groq API](https://console.groq.com/keys) | `qwen/qwen3.8-27b` | – |
+| [Agnes AI API](https://platform.agnes-ai.com/settings/apiKeys) | `agnes-3.0-flash` | – |
 
-`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `OPENAI_API_KEY`
+`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `GROQ_API_KEY` · `AGNES_API_KEY` · `OPENAI_API_KEY`
 
 [What leaves your computer? (English)](../../SECURITY.md#what-leaves-your-computer)
 

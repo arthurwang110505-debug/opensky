@@ -14,7 +14,12 @@ test("a key is recognized without sending it, and shared beginnings are asked ab
   assert.equal(recognize("sk-or-v1-abc").service, "OpenRouter");
   assert.equal(recognize("vck_abc").service, "Vercel");
   assert.equal(recognize("sk-tr-v1-abc").service, "TrustedRouter");
-  assert.deepEqual(recognize("sk-0123456789").ask, ["OpenAI", "DeepSeek"]);
+  assert.equal(recognize("gsk_abc").service, "Groq");
+  assert.deepEqual(recognize("sk-0123456789").ask, [
+    "OpenAI",
+    "DeepSeek",
+    "Agnes AI",
+  ]);
   assert.deepEqual(recognize("hello"), { unknown: false });
   assert.deepEqual(recognize("not a key at all"), { unknown: true });
 });
@@ -46,6 +51,8 @@ test("checking a key sends it to its own service and never repeats it in errors"
     vercel: "ai-gateway.vercel.sh",
     deepseek: "api.deepseek.com",
     trustedrouter: "api.trustedrouter.com",
+    groq: "api.groq.com",
+    agnes: "apihub.agnes-ai.com",
   };
   for (const [id, host] of Object.entries(hosts)) {
     const answer = (status) => async (url, init) => {
@@ -68,6 +75,37 @@ test("checking a key sends it to its own service and never repeats it in errors"
       /^Error: Couldn’t reach/,
     );
   }
+});
+
+test("only services that can't show it otherwise get a tiny request to check a key", async () => {
+  const sent = async (id) => {
+    let body;
+    await checkKey(id, defaults[id], "synthetic-key", async (url, init) => {
+      body = init.body && JSON.parse(init.body);
+      return Response.json({});
+    });
+    return body;
+  };
+  for (const id of ["groq", "deepseek", "openrouter", "vercel"])
+    assert.equal(await sent(id), undefined, id);
+  for (const id of ["agnes", "trustedrouter"])
+    assert.deepEqual(await sent(id), {
+      model: defaults[id],
+      max_tokens: 1,
+      messages: [{ role: "user", content: "Hi" }],
+    });
+});
+
+test("a good Agnes key without access to a model isn't called a wrong key", async () => {
+  const check = (id, status) =>
+    checkKey(id, defaults[id], "synthetic-key", async () =>
+      Response.json({}, { status }),
+    );
+  await assert.rejects(check("agnes", 403), /can’t use that model/);
+  await assert.rejects(check("agnes", 401), /Agnes AI didn’t accept this key/);
+  await assert.rejects(check("agnes", 402), /Agnes AI accepted the key/);
+  for (const status of [401, 403])
+    await assert.rejects(check("groq", status), /Groq didn’t accept this key/);
 });
 
 test("the Google key check recognizes only an explicit location rejection", async () => {

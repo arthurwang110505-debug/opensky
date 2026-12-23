@@ -28,7 +28,9 @@ body:
         - Gemini Live · OpenRouter
         - OpenAI API · Realtime
         - Custom OpenAI-compatible API
+        - Agnes AI API
         - DeepSeek API
+        - Groq API
         - OpenRouter API
         - TrustedRouter API
         - Vercel AI Gateway

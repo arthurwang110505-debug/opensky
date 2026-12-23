@@ -84,6 +84,8 @@ For standard OpenRouter chat I used the [model catalog](https://openrouter.ai/ap
 - **DeepSeek.** I used the off-peak cache-miss rate for `deepseek-flash`. Peak hours (01:00–04:00 and 06:00–10:00 UTC on weekdays, except Chinese public holidays) cost twice as much. A cache hit costs $0.003 per million input tokens, but I assumed none. I counted 1,100 tokens per screenshot like the gateway. DeepSeek caps an image at 1,024 tokens, so this slightly overestimates. Thinking is off, so there are no reasoning tokens. Whisper transcribes speech locally.
 - **OpenRouter chat.** With each tool result, Opensky resends the voice clip, the latest screenshot and up to four earlier exchanges. The calculator assumes no cache discount. The first regular request sends two frames and about 424 audio tokens across two responses.
 - **TrustedRouter.** Charges vary by model. Check the [TrustedRouter model catalog](https://trustedrouter.com/models) for pricing. Whisper runs locally. Model requests can include transcripts, screenshots and tool results.
+- **Groq.** On December 23, 2026, [`qwen/qwen3.8-27b`](https://console.groq.com/docs/model/qwen/qwen3.8-27b) cost $0.80 per million input tokens and $4.00 per million output tokens. One screenshot is up to 2,048 tokens. Whisper runs locally.
+- **Agnes AI.** On December 23, 2026, [`agnes-3.0-flash`](https://agnes-ai.com/en/docs/agnes-30-flash) had a trial price of $0. Its list price is $0.05 per million input tokens and $0.15 per million output tokens. Whisper runs locally.
 
 ## Estimate your own bill
 

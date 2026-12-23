@@ -131,7 +131,7 @@
 
 ### API key: which service?
 
-`key-which` · Asks only when the key could be from two places.
+`key-which` · Asks only when the key could be from several places.
 
 <img src="screens/key-which.jpg" width="500" alt="API key: which service?" />
 

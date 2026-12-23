@@ -33,6 +33,8 @@ const services = [
     name: "Google",
     key: /^(?:AIza|AQ\.)/,
     keyPage: "gemini",
+    // On its free plan, it may use what people send to improve its products.
+    learns: true,
     models: [
       {
         connection: "gemini",
@@ -138,9 +140,42 @@ const services = [
       },
     ],
   },
+  {
+    name: "Groq",
+    key: /^gsk_/,
+    keyPage: "groq",
+    models: [
+      {
+        connection: "groq",
+        id: "qwen/qwen3.8-27b",
+        name: "Qwen3.8 27B",
+        detail: "Sees your screen, and answers quickly.",
+      },
+    ],
+  },
+  {
+    name: "Agnes AI",
+    keyPage: "agnes",
+    learns: true,
+    models: [
+      {
+        connection: "agnes",
+        id: "agnes-3.0-flash",
+        name: "Agnes 3.0 Flash",
+        detail: "Agnes AI’s quick model.",
+      },
+    ],
+  },
 ];
 // Services whose whole catalogue can be browsed one level down.
-const browsable = ["openrouter", "vercel", "deepseek", "trustedrouter"];
+const browsable = [
+  "openrouter",
+  "vercel",
+  "deepseek",
+  "trustedrouter",
+  "groq",
+  "agnes",
+];
 const chatModels = [
   {
     id: "gpt-6.1-terra",
@@ -159,13 +194,13 @@ const chatModels = [
   },
 ];
 
-// Happens on this computer. A key that two services share needs an answer.
+// Happens on this computer. A key that several services share needs an answer.
 function recognize(value) {
   const key = value.trim();
   const found = services.find((s) => s.key?.test(key));
   if (found) return { service: found.name };
   if (key.startsWith("sk-") && key.length > 8)
-    return { ask: ["OpenAI", "DeepSeek"] };
+    return { ask: ["OpenAI", "DeepSeek", "Agnes AI"] };
   return { unknown: key.length > 8 };
 }
 const serviceFor = (connection) =>

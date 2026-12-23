@@ -111,7 +111,7 @@ Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的�
 | --- | --- |
 | **使用 ChatGPT**（Use ChatGPT） | 使用你的 ChatGPT 套餐。开启[本地转写](../local.md#using-whisper-with-a-chatgpt-subscription)后，声音留在电脑上。需要 ChatGPT 处理的请求会发送文字和截图。 |
 | **Keep it on this Mac** / **this PC** | 只需下载一次 1.9 GB，之后免费使用，数据留在本机。 |
-| **使用 API 密钥**（Use an API key） | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
+| **使用 API 密钥**（Use an API key） | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter · Groq · Agnes AI |
 | **连接你自己的服务器**（Connect your own server） | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
 
 | **Use an API key** | **Model** | **Live conversation** |
@@ -122,8 +122,10 @@ Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的�
 | [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | `openai/gpt-6.1-terra` | – |
 | [DeepSeek API](https://platform.deepseek.com/api_keys) | `deepseek-flash` | – |
 | [TrustedRouter API](https://trustedrouter.com/console/api-keys) | `anthropic/claude-haiku-5.5` | – |
+| [Groq API](https://console.groq.com/keys) | `qwen/qwen3.8-27b` | – |
+| [Agnes AI API](https://platform.agnes-ai.com/settings/apiKeys) | `agnes-3.0-flash` | – |
 
-`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `OPENAI_API_KEY`
+`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `GROQ_API_KEY` · `AGNES_API_KEY` · `OPENAI_API_KEY`
 
 **连接自己的服务器。** 填入服务器地址，例如 `http://127.0.0.1:8080/v1` 或 `https://gateway.example.com/v1`，再选择它提供的模型。列表中没有时，可以直接输入模型名称。请选择支持图片输入和工具调用的模型。服务器允许匿名访问时，密钥可留空。在可信的局域网中，可使用私有 IP（如 `http://192.168.1.20:8080/v1`）或 `.local` 设备名（如 `http://studio.local:1234/v1`）。HTTP 不加密，Opensky 会先提醒你。公网地址和其他域名必须使用 HTTPS，即使域名解析到私有 IP 也是如此。只连接你信任的服务器，它会收到请求内容和必要的截图。
 

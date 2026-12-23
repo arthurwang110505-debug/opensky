@@ -683,10 +683,10 @@ const screens = {
     function privacy() {
       note.replaceChildren(
         safe(
-          service?.name === "Google"
+          service?.learns
             ? tr(
-                "Encrypted on {computer}. Only ever sent to Google. On its free plan, Google may use what you send to improve its products.",
-                { computer: here() },
+                "Encrypted on {computer}. Only ever sent to {service}. On its free plan, {service} may use what you send to improve its products.",
+                { computer: here(), service: service.name },
               )
             : service
               ? tr(

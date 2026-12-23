@@ -256,6 +256,8 @@ test("request failures use fixed messages without the key or upstream text", asy
   const { OpenRouter } = require("../app/openrouter");
   const { Vercel } = require("../app/vercel");
   const { DeepSeek } = require("../app/deepseek");
+  const { Groq } = require("../app/groq");
+  const { Agnes } = require("../app/agnes");
   const options = (errors, tr) => ({
     model: "vision/model",
     preferences: "",
@@ -284,6 +286,8 @@ test("request failures use fixed messages without the key or upstream text", asy
   for (const [Client, label] of [
     [Vercel, "Vercel AI Gateway"],
     [DeepSeek, "DeepSeek"],
+    [Groq, "Groq"],
+    [Agnes, "Agnes AI"],
   ]) {
     for (const [error, message] of [
       [

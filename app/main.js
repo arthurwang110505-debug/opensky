@@ -60,6 +60,8 @@ const LocalVision = require("./local-vision");
 const MiniCPM = require("./minicpm");
 const { Vercel, CustomGateway, gatewayModels } = require("./vercel");
 const { DeepSeek, deepseekModels } = require("./deepseek");
+const { Groq, groqModels } = require("./groq");
+const { Agnes, agnesModels } = require("./agnes");
 const {
   ready,
   whisperReady,
@@ -1183,6 +1185,10 @@ handle("models", async () => {
     vercel: gatewayModels,
     deepseek: async () =>
       deepseekModels(readKey("deepseek", config, safeStorage, providerEnv)),
+    groq: async () =>
+      groqModels(readKey("groq", config, safeStorage, providerEnv)),
+    agnes: async () =>
+      agnesModels(readKey("agnes", config, safeStorage, providerEnv)),
     chatgpt: () => account(false),
     ollama: async () =>
       (await discover("ollama", fetch, false)).models.map((id) => ({ id })),
@@ -3087,6 +3093,8 @@ function connect() {
     trustedrouter: TrustedRouter,
     vercel: Vercel,
     deepseek: DeepSeek,
+    groq: Groq,
+    agnes: Agnes,
     custom: CustomGateway,
   }[mode];
   let settled;
@@ -3327,6 +3335,8 @@ const links = {
     "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys&title=AI+Gateway+API+Keys",
   deepseek: "https://platform.deepseek.com/api_keys",
   trustedrouter: "https://trustedrouter.com/console/api-keys",
+  groq: "https://console.groq.com/keys",
+  agnes: "https://platform.agnes-ai.com/settings/apiKeys",
   voiceGuide:
     "https://github.com/saadkamal/opensky/blob/main/docs/local.md#add-voice-with-whisper",
 };

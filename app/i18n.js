@@ -58,8 +58,8 @@ const korean = {
     "중지할 때까지 음성과 활성 창이 있는 화면이 {service}에 전송됩니다. 요금이 부과될 수 있습니다.",
   "Your voice and screen go to {service} until you stop. This can cost money.":
     "중지할 때까지 음성과 화면이 {service}(으)로 전송됩니다. 요금이 발생할 수 있습니다.",
-  "Encrypted on {computer}. Only ever sent to Google. On its free plan, Google may use what you send to improve its products.":
-    "{computer}에 암호화되어 저장됩니다. Google로만 전송됩니다. 무료 요금제에서는 Google이 전송된 내용을 제품 개선에 사용할 수 있습니다.",
+  "Encrypted on {computer}. Only ever sent to {service}. On its free plan, {service} may use what you send to improve its products.":
+    "{computer}에 암호화되어 저장됩니다. {service}(으)로만 전송됩니다. 무료 요금제에서는 {service}이(가) 전송된 내용을 제품 개선에 사용할 수 있습니다.",
   "Checking for updates…": "업데이트 확인 중…",
   "Opensky is up to date": "Opensky가 최신 버전입니다",
   "You’re running {version}. No newer compatible download is available.":
@@ -299,6 +299,9 @@ const korean = {
   "Your voice stays on this computer.": "음성은 이 컴퓨터에만 남습니다.",
   "Anthropic’s small, quick model.": "Anthropic의 작고 빠른 모델입니다.",
   "Google’s quick model.": "Google의 빠른 모델입니다.",
+  "Agnes AI’s quick model.": "Agnes AI의 빠른 모델입니다.",
+  "Sees your screen, and answers quickly.":
+    "화면을 볼 수 있고 빠르게 답합니다.",
   "Your voice and screen go to OpenRouter and Google.":
     "음성과 화면이 OpenRouter와 Google로 전송됩니다.",
   "Quick, and sees your screen well.": "빠르고 화면을 잘 봅니다.",
@@ -772,6 +775,9 @@ const korean = {
     "음성 인식을 시작하지 못했습니다. 다시 시도하거나 Opensky를 다시 여세요. 텍스트 입력은 계속 사용할 수 있습니다.",
   "Voice stopped unexpectedly. Try again.":
     "음성 인식이 예기치 않게 중단되었습니다. 다시 시도하세요.",
+  "Choose Groq for this key.": "이 키를 사용하려면 Groq을 선택하세요.",
+  "Use a Groq key beginning with gsk_.":
+    "gsk_로 시작하는 Groq 키를 사용하세요.",
   "Choose TrustedRouter for this key.":
     "이 키를 사용하려면 TrustedRouter를 선택하세요.",
 
@@ -976,8 +982,8 @@ const simplifiedChinese = {
     "在你停止前，语音和活动窗口所在的屏幕会发送给 {service}。这可能会产生费用。",
   "Your voice and screen go to {service} until you stop. This can cost money.":
     "在你停止之前，声音和屏幕会持续发送给 {service}。可能会产生费用。",
-  "Encrypted on {computer}. Only ever sent to Google. On its free plan, Google may use what you send to improve its products.":
-    "在{computer}上加密保存。只会发送给 Google。使用免费版时，Google 可能会用你发送的内容改进其产品。",
+  "Encrypted on {computer}. Only ever sent to {service}. On its free plan, {service} may use what you send to improve its products.":
+    "在{computer}上加密保存。只会发送给 {service}。使用免费版时，{service} 可能会用你发送的内容改进其产品。",
   "Stop what Opensky is doing, then check for updates again to restart.":
     "请先停止 Opensky 的操作，然后再次检查更新以重新启动。",
   "ChatGPT isn’t connected yet": "ChatGPT 尚未连接",
@@ -1184,6 +1190,8 @@ const simplifiedChinese = {
   "Your voice stays on this computer.": "你的声音保留在这台电脑上。",
   "Anthropic’s small, quick model.": "Anthropic 的小型快速模型。",
   "Google’s quick model.": "Google 的快速模型。",
+  "Agnes AI’s quick model.": "Agnes AI 的快速模型。",
+  "Sees your screen, and answers quickly.": "能看懂屏幕，回答也快。",
   "Your voice and screen go to OpenRouter and Google.":
     "你的声音和屏幕会发送给 OpenRouter 和 Google。",
   "Quick, and sees your screen well.": "速度快，能很好地查看屏幕。",
@@ -1631,6 +1639,8 @@ const simplifiedChinese = {
   "Voice couldn’t start. Try again, or reopen Opensky. You can still type.":
     "无法启动语音识别。请重试或重新打开 Opensky。仍可输入文字。",
   "Voice stopped unexpectedly. Try again.": "语音识别意外停止。请重试。",
+  "Choose Groq for this key.": "要使用此密钥，请选择 Groq。",
+  "Use a Groq key beginning with gsk_.": "请使用以 gsk_ 开头的 Groq 密钥。",
   "Choose TrustedRouter for this key.": "要使用此密钥，请选择 TrustedRouter。",
 
   "Try scroll, screenshot, open or label.":
@@ -1895,8 +1905,8 @@ const traditionalChinese = {
     "在你停止前，語音和使用中視窗所在的螢幕會傳送給 {service}。這可能會產生費用。",
   "Your voice and screen go to {service} until you stop. This can cost money.":
     "在你停止之前，聲音和螢幕會持續傳送給 {service}。可能會產生費用。",
-  "Encrypted on {computer}. Only ever sent to Google. On its free plan, Google may use what you send to improve its products.":
-    "在{computer}上加密儲存。只會傳送給 Google。使用免費版時，Google 可能會用你傳送的內容改進其產品。",
+  "Encrypted on {computer}. Only ever sent to {service}. On its free plan, {service} may use what you send to improve its products.":
+    "在{computer}上加密儲存。只會傳送給 {service}。使用免費版時，{service} 可能會用你傳送的內容改進其產品。",
   "Stop what Opensky is doing, then check for updates again to restart.":
     "請先停止 Opensky 的操作，然後再次檢查更新以重新啟動。",
   "ChatGPT isn’t connected yet": "ChatGPT 尚未連接",
@@ -2103,6 +2113,8 @@ const traditionalChinese = {
   "Your voice stays on this computer.": "你的聲音保留在這台電腦上。",
   "Anthropic’s small, quick model.": "Anthropic 的小型快速模型。",
   "Google’s quick model.": "Google 的快速模型。",
+  "Agnes AI’s quick model.": "Agnes AI 的快速模型。",
+  "Sees your screen, and answers quickly.": "能看懂螢幕，回答也快。",
   "Your voice and screen go to OpenRouter and Google.":
     "你的聲音和螢幕會傳送給 OpenRouter 和 Google。",
   "Quick, and sees your screen well.": "速度快，能清楚地查看螢幕。",
@@ -2551,6 +2563,8 @@ const traditionalChinese = {
   "Voice couldn’t start. Try again, or reopen Opensky. You can still type.":
     "無法啟動語音辨識。請再試一次或重新開啟 Opensky。仍可輸入文字。",
   "Voice stopped unexpectedly. Try again.": "語音辨識意外停止。請再試一次。",
+  "Choose Groq for this key.": "要使用此金鑰，請選擇 Groq。",
+  "Use a Groq key beginning with gsk_.": "請使用以 gsk_ 開頭的 Groq 金鑰。",
   "Choose TrustedRouter for this key.": "要使用此金鑰，請選擇 TrustedRouter。",
 
   "Try scroll, screenshot, open or label.":
