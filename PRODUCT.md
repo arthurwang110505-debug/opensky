@@ -356,9 +356,9 @@ Opensky can only see and click if your computer allows it. Each system does this
 
 ## The bar
 
-The bar is Opensky, most of the time. It’s a small glass orb at the top of the screen with a rounded strip below it, 240 by 82 together. It’s light in light mode and dark in dark mode. It gets bigger only when it has something to show, and it shrinks back. An answer opens below it in a black bubble. A question, a problem or Settings opens in a card.
+The bar is Opensky, most of the time. It’s a small glass cloud at the top of the screen with a rounded strip below it, 240 by 82 together. It’s light in light mode and dark in dark mode. It gets bigger only when it has something to show, and it shrinks back. An answer opens below it in a black bubble. A question, a problem or Settings opens in a card.
 
-Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (<kbd>⌃</kbd> <kbd>Space</kbd> on a Mac) and it opens and starts listening. Talk, or just type and it stops listening. Drag the orb to move the bar, including on GNOME with Wayland.
+Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (<kbd>⌃</kbd> <kbd>Space</kbd> on a Mac) and it opens and starts listening. Talk, or just type and it stops listening. Drag the cloud to move the bar, including on GNOME with Wayland.
 
 | The bar is | When | Until |
 | --- | --- | --- |
@@ -558,7 +558,7 @@ On Windows, the first command after choosing a screen or pressing **Carry on** c
 
 ## Clicking and typing
 
-On a Mac and on Windows, Opensky has its own blue pointer, so you can see where it’s about to act and keep using your mouse. It appears near the first target, then moves between targets. If it knows the button, it can often press it without a mouse at all. Otherwise it borrows your mouse for a few hundredths of a second, clicks and puts it back.
+On a Mac and on Windows, Opensky has its own dark blue pointer, so you can see where it’s about to act and keep using your mouse. It appears near the first target, then moves between targets. If it knows the button, it can often press it without a mouse at all. Otherwise it borrows your mouse for a few hundredths of a second, clicks and puts it back.
 
 On Windows, the pointer tip, label and click use the same physical pixel, even at 150% scaling. A change of display interrupts the action. Arrow keys include scan codes so browser apps can identify each key on press and release.
 

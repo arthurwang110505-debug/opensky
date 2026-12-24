@@ -213,8 +213,8 @@ h1 {
   flex-direction: column;
 }
 .sample .orb {
-  height: 96px;
-  width: 96px;
+  height: 100px;
+  width: 136px;
   z-index: 1;
 }
 .sample .pill {

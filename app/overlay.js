@@ -1,8 +1,6 @@
 // Corner shapes follow the system, as in Opensky's other windows.
 if (!/Mac/.test(navigator.platform))
   document.documentElement.classList.add("win");
-if (navigator.platform.startsWith("Win"))
-  document.documentElement.classList.add("windows");
 // The full-screen window can be a fraction of a DIP wider than the monitor.
 // Position its marks from the native pixel offset when supplied.
 function overlayPoint({ x, y }, pixel) {
@@ -40,40 +38,40 @@ function drawLine(el, x, y, w, h) {
   svg.innerHTML = '<line x2="100%" y2="100%"/>';
   el.append(svg);
 }
-// Opensky's own pointer, the peak of its logo. The tip is the exact place. It
+// Opensky's own pointer, the one in its logo. The tip is the exact place. It
 // glides there from where it last was, leaning into the way it goes, and dips
 // as it presses. It only ever turns around its tip.
-let peak, from;
+let arrow, from;
 function movePointer(step, pixel) {
   const { x, y } = overlayPoint(step, pixel);
   const at = `translate(${x}px, ${y}px)`;
-  if (!peak?.isConnected) {
-    peak = document.createElement("div");
-    peak.innerHTML = `<svg viewBox="12 20 102 80">${glass}<path d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>`;
-    peak.className = "pointer";
-    document.body.append(peak);
+  if (!arrow?.isConnected) {
+    arrow = document.createElement("div");
+    arrow.replaceChildren(pointer());
+    arrow.className = "pointer";
+    document.body.append(arrow);
     // The first time, it comes up from a little below.
-    peak.style.transform = at + " translate(40px, 60px)";
+    arrow.style.transform = at + " translate(40px, 60px)";
     from = { x: x + 40, y: y + 60 };
-    void peak.offsetWidth;
+    void arrow.offsetWidth;
   }
-  peak.className = step.slow ? "pointer slow" : "pointer";
-  peak.style.transform = at;
+  arrow.className = step.slow ? "pointer slow" : "pointer";
+  arrow.style.transform = at;
   const far = Math.hypot(x - from.x, y - from.y);
   // Its tail trails behind, so a move across its own direction turns it most.
   const turn = (x - from.x - (y - from.y)) / (far || 1);
-  peak.style.setProperty("--lean", Math.min(1, far / 400) * turn * 12 + "deg");
+  arrow.style.setProperty("--lean", Math.min(1, far / 400) * turn * 12 + "deg");
   if (far > 2) {
-    void peak.offsetWidth;
-    peak.classList.add("glide");
+    void arrow.offsetWidth;
+    arrow.classList.add("glide");
   }
   from = { x, y };
 }
 function tapPointer() {
-  if (!peak) return;
-  peak.classList.remove("glide", "tap");
-  void peak.offsetWidth;
-  peak.classList.add("tap");
+  if (!arrow) return;
+  arrow.classList.remove("glide", "tap");
+  void arrow.offsetWidth;
+  arrow.classList.add("tap");
 }
 sky.on("clear", () => document.body.replaceChildren());
 sky.on("mark", (s, pixel) => {

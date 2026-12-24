@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs><linearGradient id="snow" x2="0" y2="1"><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#d3ecff"/></linearGradient></defs>
-<path transform="translate(64 63) scale(.64) translate(-64 -57)" fill="url(#snow)" stroke="url(#snow)" stroke-width="4" stroke-linejoin="round" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/>
-</svg>

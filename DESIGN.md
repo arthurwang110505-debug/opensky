@@ -17,9 +17,9 @@ This is how Opensky looks, reads and behaves, and why. Follow it for anything a 
 
 Opensky is for people who don’t want to learn another app. They say what they want, see it happen and stay in charge.
 
-Opensky is one drop of glass at the top of the screen, with the white peak of its logo inside. A rounded strip below it says what’s happening. Anything longer opens under that. The surfaces are plain, light gray with white cards in light mode and near black in dark mode, so the words and the glass stand out. While Opensky listens, the glass moves with your voice. While it works, the peak leans over and becomes the pointer you see on your screen.
+Opensky is a small glass cloud at the top of the screen, with its pointer inside. It’s the logo itself. A rounded strip below it says what’s happening. Anything longer opens under that. The surfaces are plain, light gray with white cards in light mode and near black in dark mode, so the words and the cloud stand out. While Opensky listens, the cloud puffs up with your voice. While it works, the pointer moves about in it, and you see the same pointer on your screen.
 
-The layout follows [OpenAI Skydive](https://openai.com/index/meet-skydive/), so people who know one can use the other: an orb on top, a strip, a black answer, white notes. The rest feels like macOS: cards of rows in Settings, small colored symbols, calm motion. The logo and the pointer are Opensky’s own.
+The layout follows [OpenAI Skydive](https://openai.com/index/meet-skydive/), so people who know one can use the other: an orb on top, a strip, a black answer, white notes. The rest feels like macOS: cards of rows in Settings, small colored symbols, calm motion. The logo is made the way Skydive’s is, soft and round with a pointer inside, but the cloud and the drawing are Opensky’s own.
 
 ## Rules
 
@@ -87,7 +87,7 @@ Opensky follows the system: white surfaces with dark words in light mode, near b
 | It needs you | `warn` with a dash |
 | Recording or destroying | `stop`, always with words |
 
-`sky`, `ice`, `indigo`, `violet` and `snow` belong to the logo, the orb and the pointer. `dawn` is the first light on the first setup screen. Never put words on them. A symbol’s tile is a decoration too: its color never carries a meaning, and the words are beside it.
+`sky`, `ice`, `indigo`, `violet` and `snow` belong to the logo and the orb. `tip`, `navy` and `dusk` are the pointer. `dawn` is the first light on the first setup screen. Never put words on them. A symbol’s tile is a decoration too: its color never carries a meaning, and the words are beside it.
 
 Red is rare on purpose. If something is merely off, it’s amber and there’s a way to turn it on.
 
@@ -125,7 +125,7 @@ Opensky’s surfaces have a 1 px `line` edge, a `shine` along the top and one so
 
 Everything uses `ease-out`: it starts fast and settles slowly, as windows do on a Mac. Nothing bounces, spins for decoration or delays a click. Motion always explains something: where the bar went, that Opensky is busy, what it pressed.
 
-With Reduce Motion on, things appear in place, the peak leans over but stays in its place, and the voice shape shows level without travelling.
+With Reduce Motion on, things appear in place, the pointer in the cloud stays in its place, and the voice shape shows level without travelling.
 
 ### Icons
 
@@ -209,7 +209,7 @@ Checked in December 2026 against the earlier app and the first version of this p
 | --- | --- |
 | The look follows Skydive, in light and dark mode | Night blue in both modes looked out of place on a light desktop. People who have seen Skydive know where to look |
 | The logo and the pointer stay Opensky’s own | Nobody should think OpenAI made this |
-| The pointer is the peak of the logo, everywhere | The same shape in the app icon, in the orb and on the screen tells people who is clicking |
+| The pointer of the logo, everywhere | The same short, round shape in the app icon, in the orb and on the screen tells people who is clicking. The one before it had thin, sharp corners and looked unfriendly |
 | Settings looks like System Settings | People already know how to read cards of rows with a symbol beside each |
 | Setup is plain, with one picture per step | The moving landscape took attention away from the one thing to do |
 | ChatGPT is the recommended AI | Most people already have an account, and there’s no key to find |

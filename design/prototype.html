@@ -35,6 +35,9 @@
         --color-indigo: #3844df;
         --color-snow: #ffffff;
         --color-violet: #6a5cff;
+        --color-tip: #0b6f92;
+        --color-navy: #0a3a96;
+        --color-dusk: #170b70;
         --color-dawn: #ffc7a1;
         --color-ok: light-dark(#1b7437, #30d158);
         --color-on-ok: light-dark(#ffffff, #04240e);
@@ -501,7 +504,7 @@
         flex: none;
         height: 56px;
         position: relative;
-        width: 56px;
+        width: 76px;
       }
       .orb > * {
         height: 100%;
@@ -509,48 +512,15 @@
         position: absolute;
         width: 100%;
       }
-      .orb::before,
-      .orb::after {
-        border-radius: 50%;
+      .orb::before {
+        background: var(--cloud) center / contain no-repeat;
         content: "";
-        inset: 3.6%;
+        inset: 0;
         position: absolute;
       }
-      .orb::before {
-        background:
-          radial-gradient(
-            circle at 50% 108%,
-            var(--color-violet),
-            transparent 48%
-          ),
-          radial-gradient(
-            circle at 30% 16%,
-            color-mix(in srgb, var(--color-ice) 55%, var(--color-snow)),
-            transparent 56%
-          ),
-          linear-gradient(
-            var(--color-ice),
-            var(--color-sky) 56%,
-            var(--color-indigo)
-          );
-        box-shadow:
-          0 0 0 0.5px color-mix(in srgb, var(--color-sky) 55%, transparent),
-          0 1px 3px color-mix(in srgb, var(--color-indigo) 45%, transparent);
-      }
-      /* The light caught in the rim */
-      .orb::after {
-        box-shadow:
-          inset 0 0 1px 0.8px
-            color-mix(in srgb, var(--color-snow) 85%, transparent),
-          inset 0 0 8px 2px
-            color-mix(in srgb, var(--color-ice) 25%, var(--color-snow)),
-          inset 0 3px 6px color-mix(in srgb, var(--color-snow) 55%, transparent);
-        opacity: 0.92;
-      }
-      /* The canvas draws the glass while Opensky listens. It fades in over the still
+      /* The canvas draws the cloud while Opensky listens. It fades in over the still
          one, which then goes, and comes back at once. */
-      .orb:has(canvas)::before,
-      .orb:has(canvas)::after {
+      .orb:has(canvas)::before {
         opacity: 0;
         transition: opacity 0s var(--motion-quick);
       }
@@ -558,19 +528,14 @@
         animation: appear var(--motion-quick);
       }
       .orb img {
-        filter: drop-shadow(
-          0 1px 1.5px color-mix(in srgb, var(--color-indigo) 60%, transparent)
-        );
         scale: calc(1 + var(--level) * 0.14);
-        transition: rotate var(--motion-arrive) var(--ease-out);
         translate: 0 calc(var(--level) * -4%);
         z-index: 1;
       }
       .bar.work .orb img {
         animation: roam 3.2s var(--ease-out) infinite;
-        rotate: -38deg;
       }
-      .bar.work .orb::after {
+      .bar.work .orb::before {
         animation: breathe 1.6s ease-in-out infinite alternate;
       }
       @keyframes appear {
@@ -579,11 +544,8 @@
         }
       }
       @keyframes breathe {
-        from {
-          opacity: 0.7;
-        }
         to {
-          opacity: 1;
+          filter: brightness(1.09);
         }
       }
       /* To a place, a press, and on to the next one */
@@ -596,30 +558,30 @@
         26%,
         30% {
           scale: 1;
-          translate: 9% -7%;
+          translate: 8% -6%;
         }
         35% {
           scale: 0.82;
-          translate: 9% -7%;
+          translate: 8% -6%;
         }
         42%,
         46% {
           scale: 1;
-          translate: 9% -7%;
+          translate: 8% -6%;
         }
         66%,
         70% {
           scale: 1;
-          translate: -9% 5%;
+          translate: -8% 4%;
         }
         75% {
           scale: 0.82;
-          translate: -9% 5%;
+          translate: -8% 4%;
         }
         82%,
         86% {
           scale: 1;
-          translate: -9% 5%;
+          translate: -8% 4%;
         }
         100% {
           scale: 1;
@@ -649,8 +611,8 @@
         height: 30px;
       }
       .desk .orb {
-        width: 96px;
-        height: 96px;
+        width: 136px;
+        height: 100px;
       }
       .desk .pill {
         height: 46px;
@@ -1657,8 +1619,9 @@
         left: 0;
         top: 0;
         z-index: 19;
-        width: 34px;
-        height: 34px;
+        width: 40px;
+        height: 40px;
+        margin: -4px 0 0 -4px;
         pointer-events: none;
         filter: drop-shadow(0 0.5px 1.2px var(--color-shadow))
           drop-shadow(0 5px 9px var(--color-glow));
@@ -1677,10 +1640,11 @@
       #cur::after {
         content: "";
         position: absolute;
-        left: -2px;
+        left: -16px;
         top: -16px;
-        width: 36px;
-        height: 36px;
+        width: 40px;
+        height: 40px;
+        box-sizing: border-box;
         border: 2px solid var(--color-accent);
         border-radius: 50%;
         box-shadow: 0 0 0 1px var(--color-paper);
@@ -1691,7 +1655,7 @@
       }
       @keyframes lean {
         35% {
-          transform: rotate(calc(-38deg + var(--lean, 0deg)));
+          transform: rotate(var(--lean, 0deg));
         }
       }
       @keyframes press {
@@ -1702,13 +1666,13 @@
       }
       @keyframes tap {
         50% {
-          transform: rotate(-38deg) scale(0.78);
+          transform: scale(0.8);
         }
       }
       #cur svg {
-        transform: rotate(-38deg);
-        width: 34px;
-        transform-origin: 50% 20%;
+        display: block;
+        overflow: visible;
+        transform-origin: 4px 4px;
       }
       .ring {
         position: absolute;
@@ -2912,22 +2876,18 @@
           0 0 0 1px #0f121a1f,
           0 12px 24px -8px #02103080;
       }
+      /* The pointer turns around its tip to point down at the place. */
       .mk.pt::before {
         content: "";
         position: absolute;
-        left: -13px;
-        top: 2px;
-        width: 26px;
-        height: 26px;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 18 106 84'%3E%3ClinearGradient id='g' x2='.35' y2='1'%3E%3Cstop stop-color='%2366d7ff'/%3E%3Cstop offset='.5' stop-color='%23268bff'/%3E%3Cstop offset='1' stop-color='%233844df'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' stroke='%23fff' stroke-width='8' stroke-linejoin='round' d='M18 87 65 29q4-5 7 1l37 57-38-24z'/%3E%3C/svg%3E")
-          center/contain no-repeat;
-      }
-      .mk.pt.up::before {
-        transform: rotate(180deg);
-        top: -38px;
-        left: -20px;
+        left: -4px;
+        top: -4px;
         width: 40px;
         height: 40px;
+        background: var(--cursor) center / contain no-repeat;
+        filter: drop-shadow(0 0.5px 1.2px var(--color-shadow));
+        transform: rotate(-137.7deg);
+        transform-origin: 4px 4px;
       }
       .mk.bx {
         border: 3px solid var(--color-accent);
@@ -3125,15 +3085,29 @@
       const $ = (s) => document.querySelector(s),
         $$ = (s) => [...document.querySelectorAll(s)];
       const svg = (text) => "data:image/svg+xml," + encodeURIComponent(text);
-      // assets/icon.svg and assets/peak.svg
+      // assets/icon.svg, assets/tray.svg, assets/cloud.svg and assets/pointer.svg
       const ICON = svg(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="sky" x2=".8" y2="1"><stop stop-color="#66d7ff"/><stop offset=".55" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></linearGradient></defs><rect width="128" height="128" rx="32" fill="url(#sky)"/><path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/><path fill="#b8ebff" d="m38 95 33-24 23 17-24-6z"/></svg>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><linearGradient id="tile" x2="0" y2="1"><stop stop-color="#f4faff"/><stop offset="1" stop-color="#d5e0f4"/></linearGradient><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="108"><stop stop-color="#00566f"/><stop offset=".55" stop-color="#062a72"/><stop offset="1" stop-color="#0a0450"/></linearGradient><linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="463" y1="235" x2="583" y2="748"><stop stop-color="#5fe6fb"/><stop offset=".42" stop-color="#48c4ff"/><stop offset=".78" stop-color="#2f83ff"/><stop offset="1" stop-color="#4a62f5"/></linearGradient><radialGradient id="violet" gradientUnits="userSpaceOnUse" cx="593" cy="688" r="230"><stop stop-color="#7a5cff" stop-opacity=".85"/><stop offset="1" stop-color="#7a5cff" stop-opacity="0"/></radialGradient><radialGradient id="light" gradientUnits="userSpaceOnUse" cx="403" cy="365" r="260"><stop stop-color="#c9fbff" stop-opacity=".75"/><stop offset="1" stop-color="#c9fbff" stop-opacity="0"/></radialGradient><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="25"/></filter><filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter><filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter><path id="cloud" d="M627.2,234.8c17.6,1.6 35,5.6 51.5,12.1c17.5,6.8 34,16.1 48.8,27.8c10.4,8.2 20,17.5 28.5,27.7c17.6,21.3 30.7,46.3 37.7,73c4.5,17.1 6.7,34.8 6.3,52.4c-0.1,5.5-0.4,11.1-1.1,16.6c-0.1,0.9-0.3,2.3-0.4,3.3c-0.2,1.7-0.5,3.5-0.6,5.3c-0.1,3 0.6,5.9 1.8,8.6c1.2,2.7 3.1,5.2 5.4,7.1c1.8,1.5 3.9,2.8 5.8,4.2c3.6,2.6 7,5.3 10.4,8.2c11.4,9.8 21.3,21.4 29.3,34.1c14.7,23.2 22.7,50.3 23.3,77.7c0.6,25.1-5.3,50.4-16.8,72.7c-8,15.4-18.5,29.4-31.1,41.3c-18,17-40.3,29.3-64.2,35.9c-13.1,3.6-26.6,5.3-40.1,5.3c-134.5,0-269,0-403.5,0c-14.3,0-28.6-2.1-42.4-6.2c-17.9-5.4-34.7-14.3-49.3-26c-11.9-9.6-22.2-21-30.6-33.8c-7.7-11.7-13.6-24.5-17.6-37.8c-4.5-15.1-6.6-30.9-6.2-46.7c1-31.8 12.6-63.1 32.8-87.7c10.7-13.1 23.7-24.4 38.3-33.1c4.4-2.6 8.9-5 13.5-7.1c1.2-0.6 2.5-1.1 3.8-1.7c1.3-0.6 2.6-1.1 3.9-1.8c1.9-1.1 3.6-2.4 5-4c2.3-2.6 3.9-5.8 4.7-9.2c0.3-1.4 0.4-2.9 0.5-4.4c0.2-2.3 0.5-4.5 0.8-6.8c1-7.3 2.5-14.5 4.6-21.5c6.8-23.2 19.1-44.5 35.8-62c23.8-24.9 56.3-41.1 90.5-45.1c9.2-1.1 18.4-1.3 27.6-0.7c2.1,0.1 4.2,0.3 6.3,0.6c1.6,0.2 3.2,0.4 4.7,0.5c2.7,0.1 5.3-0.4 7.8-1.3c2.6-1 5-2.6 7-4.6c1.6-1.6 2.9-3.4 4.3-5.1c1.6-2 3.3-3.9 5.1-5.8c8-8.7 16.7-16.7 26.1-23.9c23.8-18.1 51.9-30.2 81.3-35.6c12-2.2 45.1-2.7 50.6-2.2z"/><clipPath id="inside"><use href="#cloud"/></clipPath></defs><rect width="1024" height="1024" rx="230" fill="url(#tile)"/><rect x="3" y="3" width="1018" height="1018" rx="227" fill="none" stroke="#fff" stroke-width="6" stroke-opacity=".8"/><g transform="translate(512 512) scale(1.0826) translate(-523 -491.3)"><use href="#cloud" transform="translate(0 16)" fill="#1c3f9c" fill-opacity=".42" filter="url(#shadow)"/><g clip-path="url(#inside)"><use href="#cloud" fill="url(#glass)"/><use href="#cloud" fill="url(#violet)"/><use href="#cloud" fill="url(#light)"/><use href="#cloud" fill="none" stroke="#dcfbff" stroke-width="82" filter="url(#glow)"/><use href="#cloud" fill="none" stroke="#f6ffff" stroke-width="24" stroke-opacity=".95" filter="url(#edge)"/></g><use href="#cloud" fill="none" stroke="#3f6fd8" stroke-width="4" stroke-opacity=".75"/><path transform="translate(528 556) scale(1.04)" fill="url(#ink)" stroke="url(#ink)" stroke-width="84" stroke-linejoin="round" d="M-52-60 66-12 10 10-14 66Z"/></g></svg>',
       );
-      const PEAK = svg(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="snow" x2="0" y2="1"><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#d3ecff"/></linearGradient></defs><path transform="translate(64 63) scale(.64) translate(-64 -57)" fill="url(#snow)" stroke="url(#snow)" stroke-width="4" stroke-linejoin="round" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>',
+      const TRAY = svg(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="153 121 740 740"><defs><linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="463" y1="235" x2="583" y2="748"><stop stop-color="#7cecfd"/><stop offset=".42" stop-color="#4fc6ff"/><stop offset=".78" stop-color="#2f83ff"/><stop offset="1" stop-color="#4a62f5"/></linearGradient><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="-20" y1="-100" x2="20" y2="100"><stop stop-color="#00465c"/><stop offset=".55" stop-color="#04205c"/><stop offset="1" stop-color="#0a0450"/></linearGradient></defs><path fill="url(#glass)" stroke="#fff" stroke-opacity=".7" stroke-width="26" d="M627.2,234.8c17.6,1.6 35,5.6 51.5,12.1c17.5,6.8 34,16.1 48.8,27.8c10.4,8.2 20,17.5 28.5,27.7c17.6,21.3 30.7,46.3 37.7,73c4.5,17.1 6.7,34.8 6.3,52.4c-0.1,5.5-0.4,11.1-1.1,16.6c-0.1,0.9-0.3,2.3-0.4,3.3c-0.2,1.7-0.5,3.5-0.6,5.3c-0.1,3 0.6,5.9 1.8,8.6c1.2,2.7 3.1,5.2 5.4,7.1c1.8,1.5 3.9,2.8 5.8,4.2c3.6,2.6 7,5.3 10.4,8.2c11.4,9.8 21.3,21.4 29.3,34.1c14.7,23.2 22.7,50.3 23.3,77.7c0.6,25.1-5.3,50.4-16.8,72.7c-8,15.4-18.5,29.4-31.1,41.3c-18,17-40.3,29.3-64.2,35.9c-13.1,3.6-26.6,5.3-40.1,5.3c-134.5,0-269,0-403.5,0c-14.3,0-28.6-2.1-42.4-6.2c-17.9-5.4-34.7-14.3-49.3-26c-11.9-9.6-22.2-21-30.6-33.8c-7.7-11.7-13.6-24.5-17.6-37.8c-4.5-15.1-6.6-30.9-6.2-46.7c1-31.8 12.6-63.1 32.8-87.7c10.7-13.1 23.7-24.4 38.3-33.1c4.4-2.6 8.9-5 13.5-7.1c1.2-0.6 2.5-1.1 3.8-1.7c1.3-0.6 2.6-1.1 3.9-1.8c1.9-1.1 3.6-2.4 5-4c2.3-2.6 3.9-5.8 4.7-9.2c0.3-1.4 0.4-2.9 0.5-4.4c0.2-2.3 0.5-4.5 0.8-6.8c1-7.3 2.5-14.5 4.6-21.5c6.8-23.2 19.1-44.5 35.8-62c23.8-24.9 56.3-41.1 90.5-45.1c9.2-1.1 18.4-1.3 27.6-0.7c2.1,0.1 4.2,0.3 6.3,0.6c1.6,0.2 3.2,0.4 4.7,0.5c2.7,0.1 5.3-0.4 7.8-1.3c2.6-1 5-2.6 7-4.6c1.6-1.6 2.9-3.4 4.3-5.1c1.6-2 3.3-3.9 5.1-5.8c8-8.7 16.7-16.7 26.1-23.9c23.8-18.1 51.9-30.2 81.3-35.6c12-2.2 45.1-2.7 50.6-2.2z"/><path transform="translate(520 530) scale(1.5)" fill="url(#ink)" stroke="url(#ink)" stroke-width="56" stroke-linejoin="round" d="M-52-60 66-12 10 10-14 66Z"/></svg>',
       );
+      const CLOUD = svg(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="131 202 784 578"><defs><linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="463" y1="235" x2="583" y2="748"><stop stop-color="#5fe6fb"/><stop offset=".42" stop-color="#48c4ff"/><stop offset=".78" stop-color="#2f83ff"/><stop offset="1" stop-color="#4a62f5"/></linearGradient><radialGradient id="violet" gradientUnits="userSpaceOnUse" cx="593" cy="688" r="230"><stop stop-color="#7a5cff" stop-opacity=".85"/><stop offset="1" stop-color="#7a5cff" stop-opacity="0"/></radialGradient><radialGradient id="light" gradientUnits="userSpaceOnUse" cx="403" cy="365" r="260"><stop stop-color="#c9fbff" stop-opacity=".75"/><stop offset="1" stop-color="#c9fbff" stop-opacity="0"/></radialGradient><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="25"/></filter><filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter><filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter><path id="cloud" d="M627.2,234.8c17.6,1.6 35,5.6 51.5,12.1c17.5,6.8 34,16.1 48.8,27.8c10.4,8.2 20,17.5 28.5,27.7c17.6,21.3 30.7,46.3 37.7,73c4.5,17.1 6.7,34.8 6.3,52.4c-0.1,5.5-0.4,11.1-1.1,16.6c-0.1,0.9-0.3,2.3-0.4,3.3c-0.2,1.7-0.5,3.5-0.6,5.3c-0.1,3 0.6,5.9 1.8,8.6c1.2,2.7 3.1,5.2 5.4,7.1c1.8,1.5 3.9,2.8 5.8,4.2c3.6,2.6 7,5.3 10.4,8.2c11.4,9.8 21.3,21.4 29.3,34.1c14.7,23.2 22.7,50.3 23.3,77.7c0.6,25.1-5.3,50.4-16.8,72.7c-8,15.4-18.5,29.4-31.1,41.3c-18,17-40.3,29.3-64.2,35.9c-13.1,3.6-26.6,5.3-40.1,5.3c-134.5,0-269,0-403.5,0c-14.3,0-28.6-2.1-42.4-6.2c-17.9-5.4-34.7-14.3-49.3-26c-11.9-9.6-22.2-21-30.6-33.8c-7.7-11.7-13.6-24.5-17.6-37.8c-4.5-15.1-6.6-30.9-6.2-46.7c1-31.8 12.6-63.1 32.8-87.7c10.7-13.1 23.7-24.4 38.3-33.1c4.4-2.6 8.9-5 13.5-7.1c1.2-0.6 2.5-1.1 3.8-1.7c1.3-0.6 2.6-1.1 3.9-1.8c1.9-1.1 3.6-2.4 5-4c2.3-2.6 3.9-5.8 4.7-9.2c0.3-1.4 0.4-2.9 0.5-4.4c0.2-2.3 0.5-4.5 0.8-6.8c1-7.3 2.5-14.5 4.6-21.5c6.8-23.2 19.1-44.5 35.8-62c23.8-24.9 56.3-41.1 90.5-45.1c9.2-1.1 18.4-1.3 27.6-0.7c2.1,0.1 4.2,0.3 6.3,0.6c1.6,0.2 3.2,0.4 4.7,0.5c2.7,0.1 5.3-0.4 7.8-1.3c2.6-1 5-2.6 7-4.6c1.6-1.6 2.9-3.4 4.3-5.1c1.6-2 3.3-3.9 5.1-5.8c8-8.7 16.7-16.7 26.1-23.9c23.8-18.1 51.9-30.2 81.3-35.6c12-2.2 45.1-2.7 50.6-2.2z"/><clipPath id="inside"><use href="#cloud"/></clipPath></defs><use href="#cloud" transform="translate(0 16)" fill="#1c3f9c" fill-opacity=".42" filter="url(#shadow)"/><g clip-path="url(#inside)"><use href="#cloud" fill="url(#glass)"/><use href="#cloud" fill="url(#violet)"/><use href="#cloud" fill="url(#light)"/><use href="#cloud" fill="none" stroke="#dcfbff" stroke-width="82" filter="url(#glow)"/><use href="#cloud" fill="none" stroke="#f6ffff" stroke-width="24" stroke-opacity=".95" filter="url(#edge)"/></g><use href="#cloud" fill="none" stroke="#3f6fd8" stroke-width="4" stroke-opacity=".75"/></svg>',
+      );
+      const POINTER = svg(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="131 202 784 578"><defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="-20" y1="-100" x2="20" y2="100"><stop stop-color="#0b6f92"/><stop offset=".55" stop-color="#0a3a96"/><stop offset="1" stop-color="#170b70"/></linearGradient></defs><path transform="translate(526 552) scale(1.12)" fill="url(#ink)" stroke="url(#ink)" stroke-width="72" stroke-linejoin="round" d="M-52-60 66-12 10 10-14 66Z"/></svg>',
+      );
+      // The pointer on the screen, as in app/label.js
+      const CURSOR =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><linearGradient id="nib" x2=".3" y2="1"><stop stop-color="#0b6f92"/><stop offset=".55" stop-color="#0a3a96"/><stop offset="1" stop-color="#170b70"/></linearGradient><path fill="url(#nib)" stroke="#fff" stroke-width="2.600" stroke-linejoin="round" d="M10.23 4.01 27.93 11.21A5.1 5.1 0 0 1 27.87 20.68L24.07 22.17Q21.46 23.2 20.35 25.78L18.7 29.64A5.1 5.1 0 0 1 9.13 29.1L3.43 10.2A5.1 5.1 0 0 1 10.23 4.01z"/></svg>';
+      for (const [name, value] of [
+        ["--cloud", CLOUD],
+        ["--cursor", svg(CURSOR)],
+      ])
+        document.documentElement.style.setProperty(name, `url("${value}")`);
       const img = `<img src="${ICON}" alt="">`;
-      const peak = `<img src="${PEAK}" alt="">`;
+      const nib = `<img src="${POINTER}" alt="">`;
       const I = {
         go: '<svg class="i" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></svg>',
         mic: '<svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
@@ -3164,11 +3138,11 @@
         screen:
           '<svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="12.500" rx="2.500"/><path d="M9 20.500h6M12 17v3.500"/></svg>',
         pointer:
-          '<svg class="i" viewBox="0 0 24 24"><path transform="rotate(-38 12 12) translate(12 12.500) scale(.19) translate(-64 -57)" fill="currentColor" stroke-width="7" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>',
-        cur: '<svg viewBox="12 20 102 80"><linearGradient id="glass" x2=".35" y2="1"><stop stop-color="#66d7ff"/><stop offset=".5" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></linearGradient><path fill="url(#glass)" stroke="#fff" stroke-width="7" stroke-linejoin="round" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>',
+          '<svg class="i" viewBox="0 0 24 24"><path transform="translate(1.6 1.6) scale(.68)" fill="currentColor" d="M10.23 4.01 27.93 11.21A5.1 5.1 0 0 1 27.87 20.68L24.07 22.17Q21.46 23.2 20.35 25.78L18.7 29.64A5.1 5.1 0 0 1 9.13 29.1L3.43 10.2A5.1 5.1 0 0 1 10.23 4.01z"/></svg>',
+        cur: CURSOR,
       };
       $("#tb").innerHTML = img;
-      $("#tray").innerHTML = img;
+      $("#tray").innerHTML = `<img src="${TRAY}" alt="">`;
       const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
       const STEPS = [
         ["welcome", "Welcome"],
@@ -3421,19 +3395,42 @@
           cx.fillRect(0, 400, 720, 200);
         }
       }
-      // The glass that moves with the voice, as in app/wave.js.
-      const outline = (angle, time, level) =>
-        1 +
-        (0.008 + level * 0.06) *
-          (0.5 * Math.sin(3 * angle + time * 1.7) +
-            0.35 * Math.sin(2 * angle - time * 1.1) +
-            0.15 * Math.sin(5 * angle + time * 2.6));
+      // The cloud that puffs up with the voice, as in app/wave.js.
+      // The cloud of the logo: where each puff is and how big, from the middle of the
+      // orb. One unit is an eighth of its width. The flat bottom rests on the bar.
+      const puffs = [
+        [-2.05, 1.11, 1.46],
+        [-0.99, -0.29, 1.5],
+        [0.87, -0.67, 1.9],
+        [1.99, 1.05, 1.52],
+      ];
+      const ground = 2.57;
+      // How far the edge is in one direction. Neighboring puffs melt together.
+      function outline(angle, time, level) {
+        const [x, y] = [Math.cos(angle), Math.sin(angle)];
+        let sum = 0;
+        const add = (distance) => (sum += Math.exp(12 * distance));
+        for (const [i, [left, top, size]] of puffs.entries()) {
+          const breath = Math.sin(time * (1.5 + i * 0.37) + i * 2.1);
+          const r =
+            size * (1 + 0.006 * breath + level * (0.09 + 0.05 * breath));
+          const along = left * x + top * y;
+          const aside = left * y - top * x;
+          if (Math.abs(aside) < r)
+            add(along + Math.sqrt(r * r - aside * aside));
+        }
+        const floor = y > 0 ? ground / y : Infinity;
+        if (floor * x > puffs[0][0] && floor * x < puffs[3][0]) add(floor);
+        return Math.min(floor, Math.log(sum) / 12);
+      }
       function wave(canvas, time) {
         const ratio = Math.min(2, devicePixelRatio * scale) || 1;
-        const { clientWidth: size } = canvas;
-        if (!size) return;
-        if (canvas.width !== Math.round(size * ratio))
-          canvas.width = canvas.height = Math.round(size * ratio);
+        const { clientWidth: width, clientHeight: height } = canvas;
+        if (!width) return;
+        if (canvas.width !== Math.round(width * ratio)) {
+          canvas.width = Math.round(width * ratio);
+          canvas.height = Math.round(height * ratio);
+        }
         const context = canvas.getContext("2d");
         const style = getComputedStyle(canvas);
         const [ice, sky, indigo, violet, snow] = [
@@ -3443,10 +3440,8 @@
           "violet",
           "snow",
         ].map((name) => style.getPropertyValue("--color-" + name).trim());
-        const radius = size * 0.464;
         const now = time / 1000;
-        // One unit is the radius of the orb at rest.
-        const unit = ratio * radius;
+        const unit = canvas.width / 7.84;
         context.setTransform(
           unit,
           0,
@@ -3455,73 +3450,61 @@
           canvas.width / 2,
           canvas.height / 2,
         );
-        context.clearRect(-2, -2, 4, 4);
+        context.clearRect(-4, -3, 8, 6);
         context.beginPath();
-        for (let i = 0; i < 72; i++) {
-          const angle = (i / 72) * 2 * Math.PI;
+        for (let i = 0; i < 120; i++) {
+          const angle = (i / 120) * 2 * Math.PI;
           const r = outline(angle, now, level);
           context.lineTo(r * Math.cos(angle), r * Math.sin(angle));
         }
         context.closePath();
-        const glass = context.createLinearGradient(0, -1, 0, 1);
+        const glass = context.createLinearGradient(-0.5, -2.6, 0.5, 3.4);
         glass.addColorStop(0, ice);
-        glass.addColorStop(0.56, sky);
+        glass.addColorStop(0.62, sky);
         glass.addColorStop(1, indigo);
         context.fillStyle = glass;
         context.fill();
         context.save();
         context.clip();
+        const light = (color, x, y, r, alpha) => {
+          const glow = context.createRadialGradient(x, y, 0, x, y, r);
+          glow.addColorStop(0, color);
+          // The same color, clear. Plain “transparent” would add gray.
+          glow.addColorStop(1, color + "00");
+          context.globalAlpha = alpha;
+          context.fillStyle = glow;
+          context.fillRect(-4, -3, 8, 6);
+        };
         // Lights that drift inside. Silence leaves them dim, so the orb never looks
         // broken, and a voice makes them bright.
-        for (const [color, x, y, r, alpha] of [
-          [violet, 0.25 * Math.sin(now * 0.7), 1.05, 0.95, 0.9],
-          [ice, -0.4 + 0.2 * Math.sin(now * 0.9), -0.6, 0.95, 0.75],
-          [
-            snow,
-            0.5 * Math.cos(now * 1.3),
-            0.45 * Math.sin(now * 1.7),
-            0.7,
-            0.55 * level,
-          ],
-          [
-            ice,
-            -0.5 * Math.cos(now * 1.1),
-            0.5 * Math.sin(now * 0.8),
-            0.7,
-            0.6 * level,
-          ],
-        ]) {
-          const light = context.createRadialGradient(x, y, 0, x, y, r);
-          light.addColorStop(0, color);
-          // The same color, clear. Plain “transparent” would add gray.
-          light.addColorStop(1, color + "00");
-          context.globalAlpha = alpha;
-          context.fillStyle = light;
-          context.fillRect(-1.2, -1.2, 2.4, 2.4);
-        }
-        // The light caught in the rim spreads inward with the voice.
-        const rim = context.createRadialGradient(
-          0,
-          0,
-          0.5 - level * 0.14,
-          0,
-          0,
-          1.04,
+        light(violet, 0.7 + 0.5 * Math.sin(now * 0.7), 2, 2.3, 0.85);
+        light(snow, -1.2 + 0.4 * Math.sin(now * 0.9), -1.3, 2.7, 0.62);
+        light(
+          snow,
+          1.6 * Math.cos(now * 1.3),
+          0.9 * Math.sin(now * 1.7),
+          1.9,
+          0.55 * level,
         );
-        rim.addColorStop(0, snow + "00");
-        rim.addColorStop(0.55, snow + "26");
-        rim.addColorStop(1, snow + "d0");
-        context.globalAlpha = 0.78 + 0.22 * level;
-        context.fillStyle = rim;
-        context.fillRect(-1.2, -1.2, 2.4, 2.4);
-        context.globalAlpha = 0.8;
-        context.lineWidth = 2.6 / radius;
+        light(
+          ice,
+          -1.6 * Math.cos(now * 1.1),
+          Math.sin(now * 0.8),
+          1.9,
+          0.6 * level,
+        );
+        // The light caught in the rim spreads inward with the voice.
         context.strokeStyle = snow;
-        context.stroke();
+        context.lineJoin = "round";
+        context.globalAlpha = 0.13;
+        for (let i = 1; i <= 16; i++) {
+          context.lineWidth = (i / 16) ** 1.6 * (1.25 + 0.6 * level);
+          context.stroke();
+        }
         context.restore();
-        context.globalAlpha = 0.55;
-        context.lineWidth = 0.5 / radius;
-        context.strokeStyle = sky;
+        context.globalAlpha = 0.5;
+        context.lineWidth = 0.05;
+        context.strokeStyle = indigo;
         context.stroke();
         context.globalAlpha = 1;
         canvas.parentNode?.style?.setProperty("--level", level.toFixed(3));
@@ -3565,7 +3548,7 @@
       const bar = (st, txt = "", o = {}) => {
         const hears =
           ["listen", "talk"].includes(st) || (st === "wait" && S.voice);
-        return `<div class="bar ${st}"${o.w ? ` style="--w:${o.w}"` : ""}><div class="orb">${hears ? '<canvas class="rw" data-wave></canvas>' : ""}${peak}</div><div class="pill glass">${(inPill[st] || inPill.idle)(txt, o)}</div></div>`;
+        return `<div class="bar ${st}"${o.w ? ` style="--w:${o.w}"` : ""}><div class="orb">${hears ? '<canvas class="rw" data-wave></canvas>' : ""}${nib}</div><div class="pill glass">${(inPill[st] || inPill.idle)(txt, o)}</div></div>`;
       };
       const dock = (h) => {
         const d = $("#dock");
@@ -3598,8 +3581,8 @@
         c.innerHTML = c.innerHTML || I.cur;
         c.style.opacity = 1;
         // The tip is the exact place, and the tail trails behind.
-        const x = (r.left - w.left + r.width * dx) / scale - 16;
-        const y = (r.top - w.top + r.height * dy) / scale - 2;
+        const x = (r.left - w.left + r.width * dx) / scale;
+        const y = (r.top - w.top + r.height * dy) / scale;
         const far = Math.hypot(x - tip.x, y - tip.y) || 1;
         const turn = (x - tip.x - (y - tip.y)) / far;
         c.style.setProperty(
@@ -4460,8 +4443,7 @@
           e.className = "mk " + k;
           if (k === "pt") {
             e.style.cssText = `left:${x + w * fx}px;top:${y - 5}px`;
-            e.classList.add("up");
-            e.innerHTML = `<span style="bottom:36px;left:0;transform:translateX(-50%)">${t}</span>`;
+            e.innerHTML = `<span style="bottom:38px;left:0;transform:translateX(-50%)">${t}</span>`;
           }
           if (k === "bx") {
             e.style.cssText = `left:${x - 10}px;top:${y - 3}px;width:${w + 20}px;height:${h + 6}px`;

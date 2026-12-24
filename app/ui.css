@@ -148,15 +148,15 @@ button svg {
   color: var(--color-on-strong);
 }
 
-/* The orb: a drop of glass with Opensky’s pointer in it, the peak of its logo.
-   Its light follows the voice while Opensky listens. While it works, the
-   peak leans over into a pointer and moves about. */
+/* The orb: the cloud of Opensky’s logo with its pointer inside. The cloud puffs
+   up with the voice while Opensky listens. While it works, the pointer moves
+   about in it. */
 .orb {
   --level: 0;
   flex: none;
   height: 56px;
   position: relative;
-  width: 56px;
+  width: 76px;
 }
 .orb > * {
   height: 100%;
@@ -164,39 +164,15 @@ button svg {
   position: absolute;
   width: 100%;
 }
-.orb::before,
-.orb::after {
-  border-radius: 50%;
+.orb::before {
+  background: url("../assets/cloud.svg") center / contain no-repeat;
   content: "";
-  inset: 3.6%;
+  inset: 0;
   position: absolute;
 }
-.orb::before {
-  background:
-    radial-gradient(circle at 50% 108%, var(--color-violet), transparent 48%),
-    radial-gradient(
-      circle at 30% 16%,
-      color-mix(in srgb, var(--color-ice) 55%, var(--color-snow)),
-      transparent 56%
-    ),
-    linear-gradient(var(--color-ice), var(--color-sky) 56%, var(--color-indigo));
-  box-shadow:
-    0 0 0 0.5px color-mix(in srgb, var(--color-sky) 55%, transparent),
-    0 1px 3px color-mix(in srgb, var(--color-indigo) 45%, transparent);
-}
-/* The light caught in the rim */
-.orb::after {
-  box-shadow:
-    inset 0 0 1px 0.8px color-mix(in srgb, var(--color-snow) 85%, transparent),
-    inset 0 0 8px 2px
-      color-mix(in srgb, var(--color-ice) 25%, var(--color-snow)),
-    inset 0 3px 6px color-mix(in srgb, var(--color-snow) 55%, transparent);
-  opacity: 0.92;
-}
-/* The canvas draws the glass while Opensky listens. It fades in over the still
+/* The canvas draws the cloud while Opensky listens. It fades in over the still
    one, which then goes, and comes back at once. */
-.orb:has(canvas:not([hidden]))::before,
-.orb:has(canvas:not([hidden]))::after {
+.orb:has(canvas:not([hidden]))::before {
   opacity: 0;
   transition: opacity 0s var(--motion-quick);
 }
@@ -204,19 +180,14 @@ button svg {
   animation: appear var(--motion-quick);
 }
 .orb img {
-  filter: drop-shadow(
-    0 1px 1.5px color-mix(in srgb, var(--color-indigo) 60%, transparent)
-  );
   scale: calc(1 + var(--level) * 0.14);
-  transition: rotate var(--motion-arrive) var(--ease-out);
   translate: 0 calc(var(--level) * -4%);
   z-index: 1;
 }
 .orb.busy img {
   animation: roam 3.2s var(--ease-out) infinite;
-  rotate: -38deg;
 }
-.orb.busy::after {
+.orb.busy::before {
   animation: breathe 1.6s ease-in-out infinite alternate;
 }
 @keyframes appear {
@@ -225,11 +196,8 @@ button svg {
   }
 }
 @keyframes breathe {
-  from {
-    opacity: 0.7;
-  }
   to {
-    opacity: 1;
+    filter: brightness(1.09);
   }
 }
 /* To a place, a press, and on to the next one */
@@ -242,30 +210,30 @@ button svg {
   26%,
   30% {
     scale: 1;
-    translate: 9% -7%;
+    translate: 8% -6%;
   }
   35% {
     scale: 0.82;
-    translate: 9% -7%;
+    translate: 8% -6%;
   }
   42%,
   46% {
     scale: 1;
-    translate: 9% -7%;
+    translate: 8% -6%;
   }
   66%,
   70% {
     scale: 1;
-    translate: -9% 5%;
+    translate: -8% 4%;
   }
   75% {
     scale: 0.82;
-    translate: -9% 5%;
+    translate: -8% 4%;
   }
   82%,
   86% {
     scale: 1;
-    translate: -9% 5%;
+    translate: -8% 4%;
   }
   100% {
     scale: 1;
@@ -729,9 +697,8 @@ button.ln:disabled {
   .orb.busy img {
     animation: none;
   }
-  .orb.busy::after {
+  .orb.busy::before {
     animation: none;
-    opacity: 1;
   }
   /* A still spinner would look broken. Let it step slowly instead. */
   .st.go {

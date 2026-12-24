@@ -4,13 +4,12 @@ const { readFileSync, writeFileSync } = require("node:fs");
 const { join } = require("node:path");
 
 const docs = join(__dirname, "../docs");
-// The peaks from the icon, without its tile.
-const logo = `<svg viewBox="18 26 92 70">${readFileSync(
-  join(docs, "icon.svg"),
-  "utf8",
-)
-  .match(/<path[^>]+>/g)
-  .join("")}</svg>`;
+// The cloud of the logo and its pointer, without the tile of the icon.
+const part = (file) => readFileSync(join(docs, file), "utf8").trim();
+const logo = part("cloud.svg").replace(
+  "</svg>",
+  part("pointer.svg").slice(part("pointer.svg").indexOf(">") + 1),
+);
 const covers = [
   {
     file: "social.png",

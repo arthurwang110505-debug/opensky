@@ -32,9 +32,9 @@ const icons = {
   more: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/>',
   screen:
     '<rect x="3" y="4.500" width="18" height="12.500" rx="2.500"/><path d="M9 20.500h6M12 17v3.500"/>',
-  // The peak of the logo, leaning like a pointer
+  // The pointer of the logo
   pointer:
-    '<path transform="rotate(-38 12 12) translate(12 12.500) scale(.19) translate(-64 -57)" fill="currentColor" stroke-width="7" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/>',
+    '<path transform="translate(1.6 1.6) scale(.68)" fill="currentColor" d="M10.23 4.01 27.93 11.21A5.1 5.1 0 0 1 27.87 20.68L24.07 22.17Q21.46 23.2 20.35 25.78L18.7 29.64A5.1 5.1 0 0 1 9.13 29.1L3.43 10.2A5.1 5.1 0 0 1 10.23 4.01z"/>',
 };
 const draw = (name) => icon(icons[name]);
 

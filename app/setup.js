@@ -150,7 +150,7 @@ const screens = {
     const orb = h(
       ".orb",
       null,
-      h("img", { src: "../assets/peak.svg", alt: "" }),
+      h("img", { src: "../assets/pointer.svg", alt: "" }),
       canvas,
     );
     const stop = h("i.rnd.stop", { "aria-hidden": "true" }, draw("stop"));

@@ -42,7 +42,7 @@ Opensky’s home. Everything in daily use grows out of it and returns to it.
 | Idle | “Ask Opensky…” in `text-3` | Microphone |
 | Pointed at or typing | Their words | Settings, then the microphone, or Send once there are words |
 | Listening | “Listening”. The orb shows the voice shape | Stop |
-| Working | What it’s doing, such as “Reading your budget”, or “Working”. The peak in the orb becomes a pointer | Stop |
+| Working | What it’s doing, such as “Reading your budget”, or “Working”. The pointer moves about in the orb | Stop |
 | Waiting | “Waiting for you”, with the voice shape if it can hear an answer | Stop |
 | Recording | Red dot, “Recording, 0:04 of 0:10” | Stop |
 | Paused | “Paused. You took over.” | **Carry on** |
@@ -58,11 +58,11 @@ Opensky’s home. Everything in daily use grows out of it and returns to it.
 
 `.orb` · see `bar`, `bar-working`, `ready`
 
-A drop of glass with the white peak of Opensky’s logo in it. The glass goes from `ice` through `sky` to `indigo`, with `violet` light at the bottom and a bright rim. 56 in the bar and 96 on the first setup step. The menu and the last setup step show the app icon, at 32 and 116.
+The cloud of Opensky’s logo, made of glass, with its pointer inside. The glass goes from `ice` through `sky` to `indigo`, with `violet` light at the bottom and a bright rim. Its flat bottom rests on the strip. 76 by 56 in the bar and 136 by 100 on the first setup step. The menu and the last setup step show the app icon, at 32 and 116.
 
-The peak points up when Opensky is idle. When it listens, the glass becomes the [voice shape](#voice-shape). When it works, the peak leans over by 38 degrees, the angle of the [cursor](#cursor), and goes from place to place with a small press at each, 3.2 seconds a round. Meanwhile the rim glows, 1.6 seconds each way. Reduce Motion: it leans but stays where it is. Drag it to move the bar. It’s decorative to a screen reader, because the words below it say the same thing.
+The pointer rests in the cloud when Opensky is idle. When it listens, the cloud becomes the [voice shape](#voice-shape). When it works, the pointer goes from place to place in the cloud with a small press at each, 3.2 seconds a round. Meanwhile the cloud brightens a little, 1.6 seconds each way. Reduce Motion: both stay as they are. Drag it to move the bar. It’s decorative to a screen reader, because the words below it say the same thing.
 
-**In the app.** `.orb` in `app/ui.css` draws the glass and `assets/peak.svg` is the peak. The app icon is `assets/icon.svg`, and `scripts/assets.js` makes the other icons and the tray picture from it.
+**In the app.** `.orb` in `app/ui.css` shows `assets/cloud.svg` with `assets/pointer.svg` over it. The app icon is `assets/icon.svg` and the tray picture is `assets/tray.svg`, the cloud without its tile. `scripts/assets.js` makes the PNG files from them.
 
 ## Sheet
 
@@ -84,9 +84,9 @@ Opens in `move`. Escape closes it. Only one is ever open. If it would leave the 
 
 `canvas[data-wave]` · see `bar-listening`
 
-The glass of the orb, moving with the voice. It proves the microphone works, so it must follow the real level. Never play a canned animation.
+The cloud of the orb, moving with the voice. It proves the microphone works, so it must follow the real level. Never play a canned animation.
 
-It takes the place of the still glass, in the same colors. A louder voice makes its edge swell and its light brighter, and lifts the peak a little. In silence the light still drifts slowly, so it’s never mistaken for broken. Reduce Motion: the light changes in place. It’s decorative to a screen reader, which hears “Listening”.
+It takes the place of the still cloud, in the same colors. A louder voice makes its four puffs swell, each at its own pace, and its light brighter, and lifts the pointer a little. The bottom stays flat on the strip. In silence the light still drifts slowly, so it’s never mistaken for broken. Reduce Motion: the light changes in place. It’s decorative to a screen reader, which hears “Listening”.
 
 ## Approval
 
@@ -308,7 +308,7 @@ They appear in 500 ms, take no clicks and are left out of Opensky’s own screen
 
 `#cur` · see `practice-1`, `bar-pointer`
 
-The peak of Opensky’s logo as a pointer, 34 across. Blue with a white edge and a soft shadow, so nobody mistakes it for their own. It fades in just below the first target and glides there before the click. On the way its tail trails behind by up to 12 degrees. As it presses it dips, and a thin ring spreads from its tip. The tip never leaves its place, so it always shows the exact spot.
+The pointer of Opensky’s logo, 28 across in a drawing of 40. Short, with three round corners, `tip` through `navy` to `dusk`, a white edge and a soft blue shadow, so nobody mistakes it for their own. It’s a little slimmer than in the app icon, so it still reads as a pointer when it’s small. It fades in just below the first target and glides there before the click. On the way its tail trails behind by up to 12 degrees. As it presses it dips, and a thin ring spreads from its tip. The tip never leaves its place, so it always shows the exact spot.
 
 People keep their own pointer and can use it while Opensky works. Moving the mouse never stops anything. The pointer stays between steps and leaves just after the last one. It’s left out of screenshots. With Reduce Motion it appears in place.
 
