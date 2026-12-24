@@ -172,7 +172,7 @@ const [ice, sky, indigo, violet, snow] = [
   "#6a5cff",
   "#ffffff",
 ];
-// The cloud that puffs up with the voice, as in app/wave.js
+// The cloud that puffs up with the voice, as in app/wave.js.
 // The cloud of the logo: where each puff is and how big, from the middle of the
 // orb. One unit is an eighth of its width. The flat bottom rests on the bar.
 const puffs = [
@@ -183,7 +183,7 @@ const puffs = [
 ];
 const ground = 2.57;
 // How far the edge is in one direction. Neighboring puffs melt together.
-function outline(angle, time, level) {
+function edge(angle, time, level) {
   const [x, y] = [Math.cos(angle), Math.sin(angle)];
   let sum = 0;
   const add = (distance) => (sum += Math.exp(12 * distance));
@@ -214,7 +214,7 @@ function drawWave(canvas, level, time) {
   context.beginPath();
   for (let i = 0; i < 120; i++) {
     const angle = (i / 120) * 2 * Math.PI;
-    const r = outline(angle, now, level);
+    const r = edge(angle, now, level);
     context.lineTo(r * Math.cos(angle), r * Math.sin(angle));
   }
   context.closePath();

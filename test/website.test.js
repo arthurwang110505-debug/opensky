@@ -5,6 +5,7 @@ const { join } = require("node:path");
 
 const docs = join(__dirname, "../docs");
 const page = readFileSync(join(docs, "index.html"), "utf8");
+const script = readFileSync(join(docs, "site.js"), "utf8");
 const links = [...page.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)].map(
   (match) => match[1],
 );
@@ -47,4 +48,11 @@ test("the website loads nothing from other servers", () => {
       readFileSync(join(docs, file), "utf8"),
       /https?:|fetch\(|XMLHttpRequest|sendBeacon/,
     );
+});
+
+test("the website's script names each function once", () => {
+  const names = [...script.matchAll(/^(?:async )?function (\w+)/gm)].map(
+    ([, name]) => name,
+  );
+  assert.deepEqual(names, [...new Set(names)]);
 });

@@ -930,6 +930,10 @@ code {
   overflow-x: auto;
   padding: 20px 24px;
 }
+.commands code {
+  background: none;
+  padding: 0;
+}
 .landing .also {
   font-size: 15px;
 }
