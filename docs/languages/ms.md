@@ -1,14 +1,16 @@
 [← Bahasa](README.md) · Bahasa Melayu · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
-# Opensky — Alternatif sumber terbuka terbaik untuk OpenAI Skydive
+# Tapumo — Alternatif sumber terbuka terbaik untuk OpenAI Skydive
 
-**Opensky ialah ejen AI desktop percuma untuk macOS, Windows dan Linux.** Gunakan suara atau teks untuk memintanya membuka aplikasi, mengklik butang dan menaip dalam tetingkap yang berbeza. Gunakan [ChatGPT](#connections) melalui Codex atau pilih [Gemini Live](#connections). Untuk bekerja di luar talian, gunakan [Ollama](#local) dan [Whisper](#local).
+**Tapumo ialah ejen AI desktop percuma untuk macOS, Windows dan Linux.** Gunakan suara atau teks untuk memintanya membuka aplikasi, mengklik butang dan menaip dalam tetingkap yang berbeza. Gunakan [ChatGPT](#connections) melalui Codex atau pilih [Gemini Live](#connections). Untuk bekerja di luar talian, gunakan [Ollama](#local) dan [Whisper](#local).
 
-**[Muat turun](#download)** · [Membeli-belah dengan suara · 33 s](https://saadkamal.github.io/opensky/#demo) · [Permulaan pantas](#quick-start) · [Perbandingan Opensky dengan OpenAI Skydive](#compare)
+Tapumo dibina berdasarkan [Opensky](https://github.com/saadkamal/opensky) oleh Saad Kamal. Video demo menunjukkan Opensky.
+
+**[Muat turun](#download)** · [Membeli-belah dengan suara · 33 s](https://saadkamal.github.io/opensky/#demo) · [Permulaan pantas](#quick-start) · [Perbandingan Tapumo dengan OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Membeli-belah dengan suara · 33 s"></a>
@@ -22,17 +24,11 @@
 
 ## Muat turun
 
-[Opensky 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+**Belum ada fail pemasangan sedia guna untuk Tapumo.** [Bina daripada kod sumber](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-Cari kemas kini dari dulang sistem atau di **Settings → More → Updates**. Opensky mengambil versi baharu daripada GitHub sekali sehari dan memasangnya apabila anda menutupnya. Kemas kini `tar.gz` sendiri.
+Cari kemas kini dari dulang sistem atau di **Settings → More → Updates**. Tapumo mengambil versi baharu daripada GitHub sekali sehari dan memasangnya apabila anda menutupnya. Kemas kini `tar.gz` sendiri.
 
-| OS | Muat turun | Pemasangan |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.9.11 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.zip) | Buka DMG dan seret Opensky ke folder **Applications**. |
-| Windows · x64 · 0.9.11 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64.zip) | Jalankan pemasang. Jika menggunakan ZIP, ekstrak seluruh folder lalu buka `Opensky.exe`. |
-| Linux · x64 · 0.9.11 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.tar.gz) | Untuk AppImage `chmod +x Opensky-0.9.11-linux-x64.AppImage && ./Opensky-0.9.11-linux-x64.AppImage`. **tar.gz** · Pasang [alatan meja kerja](../linux.md), ekstrak arkib dan jalankan `./opensky`. |
-
-Pakej Mac dan Windows telah ditandatangani. Apple juga mengesahkan aplikasi dan imej cakera Mac melalui proses notari. Aktifkan satu paparan sahaja apabila menggunakan Omarchy / Hyprland. X11 menggunakan `xdotool`.
+Aktifkan satu paparan sahaja apabila menggunakan Omarchy / Hyprland. X11 menggunakan `xdotool`.
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 
@@ -50,18 +46,18 @@ Saya meminta Opensky mencari Instax Mini 13 merah jambu di JB Hi-Fi, membuka ula
 
 ## Permulaan pantas
 
-1. Buka Opensky dan ikut persediaannya. Ia mencuba mikrofon, membantu anda memilih AI dan meminta akses yang diperlukan.
+1. Buka Tapumo dan ikut persediaannya. Ia mencuba mikrofon, membantu anda memilih AI dan meminta akses yang diperlukan.
 2. Tiada akaun? Pilih **Decide later** dan lengkapkan persediaan. Kemudian taip `label Helo` pada bar dan tekan <kbd>Enter</kbd>. Satu label muncul seketika. [`open downloads`](../commands.md) membuka folder Muat Turun.
-3. Opensky bertanya sebelum menghantar, membeli, memadam, memindahkan atau merakam sesuatu. Tekan atau sebut **Allow**. Untuk membayar atau memadam, anda perlu klik atau tekan kekunci.
+3. Tapumo bertanya sebelum menghantar, membeli, memadam, memindahkan atau merakam sesuatu. Tekan atau sebut **Allow**. Untuk membayar atau memadam, anda perlu klik atau tekan kekunci.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Tapumo**
 
 Suara disertakan pada Mac dan Windows. Di situ, pertuturan anda secara lalai ditukar kepada teks pada komputer anda. Dalam perbualan langsung, suara anda dihantar kepada AI itu. ChatGPT juga mendengar anda terus jika **Turn speech into text on this computer** dimatikan, seperti keadaan awal pada Linux. Semak **Settings → Voice** sebelum bercakap. Jika mikrofon dimatikan, buka **Settings → Access**.
 
 > [!IMPORTANT]
-> Pilih **Stop** pada bar atau dulang untuk tamatkan sesi. Jika pintasan global berfungsi, tekan <kbd>Esc</kbd> untuk berhenti dan sekali lagi dalam satu saat untuk menyembunyikan bar. Pada Hyprland, tetapkan `opensky --stop`, misalnya pada <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>. **Gemini Live dan MiniCPM Live berkongsi mikrofon dan paparan utama walaupun semasa senyap.** MiniCPM memproses data pada komputer ini. **Start listening when Opensky opens** memulakan perkongsian sebaik aplikasi dibuka. Tutup tetingkap peribadi dan pantau tindakan. Tindakan yang sudah berlaku tidak boleh diundur dengan **Stop**.
+> Pilih **Stop** pada bar atau dulang untuk tamatkan sesi. Jika pintasan global berfungsi, tekan <kbd>Esc</kbd> untuk berhenti dan sekali lagi dalam satu saat untuk menyembunyikan bar. Pada Hyprland, tetapkan `tapumo --stop`, misalnya pada <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>. **Gemini Live dan MiniCPM Live berkongsi mikrofon dan paparan utama walaupun semasa senyap.** MiniCPM memproses data pada komputer ini. **Start listening when Tapumo opens** memulakan perkongsian sebaik aplikasi dibuka. Tutup tetingkap peribadi dan pantau tindakan. Tindakan yang sudah berlaku tidak boleh diundur dengan **Stop**.
 
-[Opensky · Security](../../SECURITY.md)
+[Tapumo · Security](../../SECURITY.md)
 
 ### Guna bahasa anda
 
@@ -69,11 +65,11 @@ Buka **Settings → Voice → Language**. Pilih **Automatic** untuk bertukar bah
 
 [**Language**](../screenshots/settings-voice.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
-## Paparan Opensky
+## Paparan Tapumo
 
-| **Ask Opensky** | **Settings** |
+| **Ask Tapumo** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Tapumo](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -81,9 +77,9 @@ Buka **Settings → Voice → Language**. Pilih **Automatic** untuk bertukar bah
 
 <a id="compare"></a>
 
-## Perbandingan Opensky dengan OpenAI Skydive
+## Perbandingan Tapumo dengan OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Tapumo | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Muat turun | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Pilih sambungan dan model | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -93,9 +89,9 @@ Buka **Settings → Voice → Language**. Pilih **Automatic** untuk bertukar bah
 
 **Bolehkah saya menggunakan arahan suara di luar talian?** Boleh. **Keep it on this Mac** / **this PC** — Peribadi dan percuma selepas satu muat turun 1.9 GB. [Jalankan secara setempat](#local)
 
-**Apa yang boleh saya minta daripada Opensky?** “Tunjukkan butang untuk membisukan mikrofon.”
+**Apa yang boleh saya minta daripada Tapumo?** “Tunjukkan butang untuk membisukan mikrofon.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Tapumo vs. OpenAI Skydive (English)](../../README.md#tapumo-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -105,7 +101,7 @@ Buka **Settings → Voice → Language**. Pilih **Automatic** untuk bertukar bah
 | --- | --- |
 | **Use ChatGPT** | Menggunakan pelan ChatGPT anda. |
 | **Keep it on this Mac** / **this PC** | Peribadi dan percuma selepas satu muat turun 1.9 GB. |
-| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
+| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter · Groq · Agnes AI |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
 
 | **Use an API key** | **Model** | **Live conversation** |
@@ -116,8 +112,10 @@ Buka **Settings → Voice → Language**. Pilih **Automatic** untuk bertukar bah
 | [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | `openai/gpt-6.1-terra` | – |
 | [DeepSeek API](https://platform.deepseek.com/api_keys) | `deepseek-flash` | – |
 | [TrustedRouter API](https://trustedrouter.com/console/api-keys) | `anthropic/claude-haiku-5.5` | – |
+| [Groq API](https://console.groq.com/keys) | `qwen/qwen3.8-27b` | – |
+| [Agnes AI API](https://platform.agnes-ai.com/settings/apiKeys) | `agnes-3.0-flash` | – |
 
-`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `OPENAI_API_KEY`
+`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `GROQ_API_KEY` · `AGNES_API_KEY` · `OPENAI_API_KEY`
 
 [What leaves your computer? (English)](../../SECURITY.md#what-leaves-your-computer)
 
@@ -143,7 +141,7 @@ npm run opensky -- whisper
 
 Saya menulis tentang cara aplikasi memilih masa untuk mengambil tangkapan skrin, sebab beberapa model terlepas kotak semak yang sama dan hasil ujian audio serta video langsung. [Catatan teknikal](https://saadkamal.github.io/opensky/inside-opensky/)
 
-Skydive terus melihat dan mendengar semasa bertindak. Saya tidak menemui API awam OpenAI untuk sesi meja kerja penuh. Gemini Live menerima kemas kini semasa tindakan, pada had satu bingkai sesaat. Opensky menyemak arahan terbina dalam dahulu dan mengambil tangkapan skrin apabila perlu.
+Skydive terus melihat dan mendengar semasa bertindak. Saya tidak menemui API awam OpenAI untuk sesi meja kerja penuh. Gemini Live menerima kemas kini semasa tindakan, pada had satu bingkai sesaat. Tapumo menyemak arahan terbina dalam dahulu dan mengambil tangkapan skrin apabila perlu.
 
 Dalam ujian, skrin simulasi berubah daripada biru kepada merah semasa klip suara. Kedua-dua model memilih merah dalam kesemua lapan percubaan. Median sambungan Gemini 4 Live dan Gemini 3.8 Live ialah 0.83 dan 3.47 saat. Median dari akhir ucapan hingga permintaan tindakan ialah 1.31 dan 1.16 saat. Ujian menggunakan audio sintetik dan API sebenar, dan masa dihentikan sebelum klik atau ketukan kekunci.
 
@@ -165,7 +163,7 @@ MiniCPM Live menamakan warna baharu dalam kesemua enam percubaan dengan model se
 
 ## Kos penggunaan
 
-Opensky percuma. Model setempat dan arahan terbina dalam tiada yuran API. ChatGPT menggunakan kuota Codex. Anggaran dalam USD menggunakan 30 arahan suara 6 saat sejam, satu tindakan dan satu susulan bagi setiap arahan serta sesi baharu setiap tiga arahan. Kedua-dua anggaran Gemini Live menggunakan bilangan arahan sama dan tempoh perkongsian berbeza.
+Tapumo percuma. Model setempat dan arahan terbina dalam tiada yuran API. ChatGPT menggunakan kuota Codex. Anggaran dalam USD menggunakan 30 arahan suara 6 saat sejam, satu tindakan dan satu susulan bagi setiap arahan serta sesi baharu setiap tiga arahan. Kedua-dua anggaran Gemini Live menggunakan bilangan arahan sama dan tempoh perkongsian berbeza.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,9 +188,9 @@ Cuba juga `next tab`, `zoom in`, `open downloads`, `select all` dan `bold the se
 
 ## Penyelesaian masalah
 
-Suara disertakan pada Mac dan Windows. Di situ, pertuturan anda secara lalai ditukar kepada teks pada komputer anda. Dalam perbualan langsung, suara anda dihantar kepada AI itu. ChatGPT juga mendengar anda terus jika **Turn speech into text on this computer** dimatikan, seperti keadaan awal pada Linux. Semak **Settings → Voice** sebelum bercakap. Jika mikrofon dimatikan, buka **Settings → Access**. [GitHub Issues](https://github.com/saadkamal/opensky/issues)
+Suara disertakan pada Mac dan Windows. Di situ, pertuturan anda secara lalai ditukar kepada teks pada komputer anda. Dalam perbualan langsung, suara anda dihantar kepada AI itu. ChatGPT juga mendengar anda terus jika **Turn speech into text on this computer** dimatikan, seperti keadaan awal pada Linux. Semak **Settings → Voice** sebelum bercakap. Jika mikrofon dimatikan, buka **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
 
-[Linux / Omarchy](../linux.md) · [`opensky.lua`](../../packaging/omarchy/opensky.lua) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -203,7 +201,7 @@ Aplikasi, ujian dan pakej tiga platform dibangunkan dengan [GPT-6.3 Astra](https
 Gunakan Node.js 24 dan npm. Pada Linux, pasang [alatan meja kerja](../linux.md) dahulu.
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
+git clone https://github.com/arthurwang110505-debug/opensky.git
 cd opensky
 npm ci
 npm start
@@ -213,6 +211,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-Opensky ialah projek bebas yang boleh digunakan, diubah suai atau dicabang mengikut [lesen MIT](../../LICENSE). Akaun Opensky dan pelayan persendirian tidak diperlukan. Model serta perkhidmatan pihak ketiga mempunyai syarat sendiri. [Penghargaan ujian](../../demo/README.md#credits).
+Tapumo ialah projek bebas yang boleh digunakan, diubah suai atau dicabang mengikut [lesen MIT](../../LICENSE). Akaun Tapumo dan pelayan persendirian tidak diperlukan. Model serta perkhidmatan pihak ketiga mempunyai syarat sendiri. [Penghargaan ujian](../../demo/README.md#credits).
 
 © 2026 Saad Kamal

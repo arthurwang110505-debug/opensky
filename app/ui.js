@@ -1,4 +1,4 @@
-// Small builders shared by Opensky's windows. Text always goes in as text, so
+// Small builders shared by Tapumo's windows. Text always goes in as text, so
 // a page, a file name or an AI reply can't add markup to these windows.
 const icon = (body) => {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -22,6 +22,19 @@ const icons = {
     '<rect x="3.500" y="4" width="17" height="6.500" rx="2"/><rect x="3.500" y="13.500" width="17" height="6.500" rx="2"/><path d="M7 7.25h.01M7 16.750h.01M11 7.25h6M11 16.750h6"/>',
   lock: '<rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>',
   key: '<circle cx="8" cy="15" r="4.500"/><path d="m11.500 11.500 8-8M16 7l3 3"/>',
+  spark:
+    '<path d="M11 3.500c.7 5 2.500 6.800 7.500 7.500-5 .7-6.800 2.500-7.500 7.500-.7-5-2.500-6.800-7.500-7.500 5-.7 6.800-2.500 7.500-7.500zM18.500 16v4.500M16.250 18.250h4.500"/>',
+  hand: '<path d="M8 12.500V6.250a1.500 1.500 0 0 1 3 0V11V4.750a1.500 1.500 0 0 1 3 0V11V6.250a1.500 1.500 0 0 1 3 0v7.250c0 4-2.300 7-6 7-2.800 0-4.300-1.300-5.600-3.700L3.700 13.300a1.450 1.450 0 0 1 2.500-1.450z"/>',
+  keyboard:
+    '<rect x="2.500" y="6" width="19" height="12.500" rx="2.500"/><path d="M6.500 10h.01M10.200 10h.01M13.800 10h.01M17.500 10h.01M8 14.500h8"/>',
+  dock: '<rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="M7.500 15.750h9"/>',
+  power: '<path d="M12 3.500v8M7 6.700a7.500 7.500 0 1 0 10 0"/>',
+  more: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/>',
+  screen:
+    '<rect x="3" y="4.500" width="18" height="12.500" rx="2.500"/><path d="M9 20.500h6M12 17v3.500"/>',
+  // The pointer of the logo
+  pointer:
+    '<path transform="translate(1.6 1.6) scale(.68)" fill="currentColor" d="M10.23 4.01 27.93 11.21A5.1 5.1 0 0 1 27.87 20.68L24.07 22.17Q21.46 23.2 20.35 25.78L18.7 29.64A5.1 5.1 0 0 1 9.13 29.1L3.43 10.2A5.1 5.1 0 0 1 10.23 4.01z"/>',
 };
 const draw = (name) => icon(icons[name]);
 
@@ -63,27 +76,41 @@ const words = (title, detail, warn) =>
     title,
     detail && h("small" + (warn ? ".warn" : ""), null, detail),
   );
+// A symbol on a small colored tile, as beside a setting on a Mac.
+const tint = (symbol) =>
+  symbol &&
+  h("span.tint." + symbol[1], { "aria-hidden": "true" }, draw(symbol[0]));
+// Rows that belong together
+const group = (...nodes) => h(".group", null, ...nodes);
 // A row that opens something. It shows its current value.
-const opens = (title, detail, onclick, { value, warn, ...props } = {}) =>
+const opens = (
+  title,
+  detail,
+  onclick,
+  { value, warn, symbol, ...props } = {},
+) =>
   h(
     "button.ln",
     { onclick, ...props },
+    tint(symbol),
     words(title, detail, warn),
     h("span.r", null, value, draw("go")),
   );
-const row = (title, detail, right, status) =>
+const row = (title, detail, right, status, symbol) =>
   h(
     ".ln",
     null,
+    tint(symbol),
     status && h("span.st." + status),
     words(title, detail),
     right && h("span.r", null, right),
   );
 // The whole row flips the switch. If saving fails it flips back and says why.
-function toggles(title, detail, on, change, props) {
+function toggles(title, detail, on, change, { symbol, ...props } = {}) {
   const node = h(
     "button.ln",
     { role: "switch", "aria-checked": String(!!on), ...props },
+    tint(symbol),
     words(title, detail),
     h("span.r", null, h("span.sw")),
   );

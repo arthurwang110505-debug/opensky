@@ -13,7 +13,7 @@ const flag = args.indexOf("--boards");
 const boards = flag >= 0 ? path.resolve(args.splice(flag, 2)[1]) : "";
 const wanted = args.filter((arg) => !arg.startsWith("-"));
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-design-"));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), "tapumo-design-"));
 
 app.setPath("userData", profile);
 app.commandLine.appendSwitch("force-device-scale-factor", "2");
@@ -49,7 +49,7 @@ async function photograph() {
       errors.push(`${screen.id}: ${error.message}`);
       continue;
     }
-    // The sky eases to its new height, so give it time to arrive.
+    // Give the screen time to finish arriving.
     await wait(1700);
     const box = await run(
       "(()=>{const r=document.querySelector('#stage').getBoundingClientRect();return{x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height)}})()",

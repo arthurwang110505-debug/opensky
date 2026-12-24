@@ -1,14 +1,16 @@
 [← שפות](README.md) · עברית · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
-# Opensky — החלופה הטובה ביותר ל־OpenAI Skydive בקוד פתוח
+# Tapumo — החלופה הטובה ביותר ל־OpenAI Skydive בקוד פתוח
 
-**Opensky הוא סוכן בינה מלאכותית חינמי לשולחן העבודה ב־macOS, ב־Windows וב־Linux.** בקשו ממנו בקול או בכתב לפתוח יישומים, ללחוץ על כפתורים ולהקליד בחלונות שונים. אפשר להשתמש ב־[ChatGPT](#connections) דרך Codex או לבחור ב־[Gemini Live](#connections). לעבודה ללא חיבור לאינטרנט השתמשו ב־[Ollama](#local) וב־[Whisper](#local).
+**Tapumo הוא סוכן בינה מלאכותית חינמי לשולחן העבודה ב־macOS, ב־Windows וב־Linux.** בקשו ממנו בקול או בכתב לפתוח יישומים, ללחוץ על כפתורים ולהקליד בחלונות שונים. אפשר להשתמש ב־[ChatGPT](#connections) דרך Codex או לבחור ב־[Gemini Live](#connections). לעבודה ללא חיבור לאינטרנט השתמשו ב־[Ollama](#local) וב־[Whisper](#local).
 
-**[הורדה](#download)** · [קניות בקול · 33 שניות](https://saadkamal.github.io/opensky/#demo) · [הפעלה ראשונה](#quick-start) · [השוואה בין Opensky ל־OpenAI Skydive](#compare)
+Tapumo מבוססת על [Opensky](https://github.com/saadkamal/opensky) מאת Saad Kamal. בסרטוני ההדגמה מופיעה Opensky.
+
+**[הורדה](#download)** · [קניות בקול · 33 שניות](https://saadkamal.github.io/opensky/#demo) · [הפעלה ראשונה](#quick-start) · [השוואה בין Tapumo ל־OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="קניות בקול · 33 שניות"></a>
@@ -22,29 +24,23 @@
 
 ## הורדה
 
-[Opensky 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+**עדיין אין קובצי התקנה מוכנים ל־Tapumo.** [בנייה מהמקור](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-| מערכת | הורדה | התקנה |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.9.11 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.zip) | פתחו את DMG וגררו את Opensky אל **Applications**. |
-| Windows · x64 · 0.9.11 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64.zip) | הפעילו `Setup.exe`. בגרסת ZIP חלצו את כל התיקייה ופתחו את `Opensky.exe`. |
-| Linux · x64 · 0.9.11 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.tar.gz) | התקינו את [כלי שולחן העבודה](../linux.md), חלצו את הארכיון והריצו `./opensky`. להפעלת AppImage (`chmod +x Opensky-0.9.11-linux-x64.AppImage && ./Opensky-0.9.11-linux-x64.AppImage`). |
-
-ההורדות ל־Mac ול־Windows חתומות. Apple אישרה את האפליקציה ואת תמונת הדיסק ל־Mac. ב־X11 נדרש `xdotool`. ב־Omarchy ניתן להגדיר סרגל צף וקיצורים באמצעות מדריך Hyprland. ב־Hyprland יש להשאיר רק צג אחד פעיל.
+ב־X11 נדרש `xdotool`. ב־Omarchy ניתן להגדיר סרגל צף וקיצורים באמצעות מדריך Hyprland. ב־Hyprland יש להשאיר רק צג אחד פעיל.
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-חפשו עדכונים ממגש המערכת או תחת **Settings → More → Updates**. Opensky מוריד גרסאות חדשות מ-GitHub פעם ביום ומתקין אותן כשסוגרים אותו. את קובץ ה-`tar.gz` מעדכנים לבד.
+חפשו עדכונים ממגש המערכת או תחת **Settings → More → Updates**. Tapumo מוריד גרסאות חדשות מ-GitHub פעם ביום ומתקין אותן כשסוגרים אותו. את קובץ ה-`tar.gz` מעדכנים לבד.
 
 <a id="quick-start"></a>
 
 ## הפעלה ראשונה
 
-1. פתחו את Opensky ועקבו אחר ההגדרה. היא בודקת את המיקרופון, עוזרת לבחור AI ומבקשת את הגישה הדרושה.
+1. פתחו את Tapumo ועקבו אחר ההגדרה. היא בודקת את המיקרופון, עוזרת לבחור AI ומבקשת את הגישה הדרושה.
 2. אין חשבון? בחרו **Decide later** וסיימו את ההגדרה. אחר כך הקלידו `label שלום` בסרגל ולחצו <kbd>Enter</kbd>. תווית מופיעה לרגע. [`open downloads`](../commands.md) פותח את תיקיית ההורדות.
-3. Opensky שואל לפני שהוא שולח, קונה, מוחק, מעביר או מקליט משהו. לחצו **Allow** או אמרו זאת. כדי לשלם או למחוק צריך ללחוץ בעכבר או על המקשים.
+3. Tapumo שואל לפני שהוא שולח, קונה, מוחק, מעביר או מקליט משהו. לחצו **Allow** או אמרו זאת. כדי לשלם או למחוק צריך ללחוץ בעכבר או על המקשים.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Tapumo**
 
 הקול כלול ב-Mac וב-Windows. שם הדיבור הופך לטקסט במחשב שלכם כברירת מחדל. בשיחה חיה הקול שלכם מגיע ל-AI שבחרתם. גם ChatGPT שומע אתכם ישירות אם **Turn speech into text on this computer** כבוי, וכך זה בהתחלה ב-Linux. בדקו את **Settings → Voice** לפני שאתם מדברים. אם המיקרופון כבוי, פתחו את **Settings → Access**.
 
@@ -71,7 +67,7 @@
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-לסיום השיתוף, לחצו **Stop** בסרגל או במגש. <kbd>Esc</kbd> עוצר משימה כאשר הקיצור זמין, ולחיצה נוספת בתוך שנייה מסתירה את הסרגל. ב־Hyprland הגדירו [Super + Alt + Esc](../../packaging/omarchy/opensky.lua) או הריצו `opensky --stop`. לחיצה או הקלדה שכבר בוצעו נשארות בתוקף.
+לסיום השיתוף, לחצו **Stop** בסרגל או במגש. <kbd>Esc</kbd> עוצר משימה כאשר הקיצור זמין, ולחיצה נוספת בתוך שנייה מסתירה את הסרגל. ב־Hyprland הגדירו [Super + Alt + Esc](../../packaging/omarchy/tapumo.lua) או הריצו `tapumo --stop`. לחיצה או הקלדה שכבר בוצעו נשארות בתוקף.
 
 ## קניות בקול
 
@@ -85,11 +81,11 @@
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → טפט חדש לשולחן העבודה**](https://saadkamal.github.io/opensky/#stargazing)
 
-### מסכים ב־Opensky
+### מסכים ב־Tapumo
 
-| **Ask Opensky** | **Settings** |
+| **Ask Tapumo** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Tapumo](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -97,9 +93,9 @@
 
 <a id="compare"></a>
 
-## השוואה בין Opensky ל־OpenAI Skydive
+## השוואה בין Tapumo ל־OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Tapumo | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | הורדה | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | בחירת חיבור | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -109,9 +105,9 @@
 
 **אפשר לתת פקודות קוליות בלי אינטרנט?** כן. **Keep it on this Mac** / **this PC** — פרטי וחינמי אחרי הורדה אחת של 1.9 GB. [מודלים מקומיים](#local)
 
-**מה אפשר לבקש מ־Opensky?** “הראה לי את הכפתור להשתקת המיקרופון.”
+**מה אפשר לבקש מ־Tapumo?** “הראה לי את הכפתור להשתקת המיקרופון.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Tapumo vs. OpenAI Skydive (English)](../../README.md#tapumo-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -121,7 +117,7 @@
 | --- | --- |
 | **Use ChatGPT** | משתמש במנוי ה-ChatGPT שלכם. |
 | **Keep it on this Mac** / **this PC** | פרטי וחינמי אחרי הורדה אחת של 1.9 GB. |
-| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
+| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter · Groq · Agnes AI |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
 
 | **Use an API key** | **Model** | **Live conversation** |
@@ -132,8 +128,10 @@
 | [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | `openai/gpt-6.1-terra` | – |
 | [DeepSeek API](https://platform.deepseek.com/api_keys) | `deepseek-flash` | – |
 | [TrustedRouter API](https://trustedrouter.com/console/api-keys) | `anthropic/claude-haiku-5.5` | – |
+| [Groq API](https://console.groq.com/keys) | `qwen/qwen3.8-27b` | – |
+| [Agnes AI API](https://platform.agnes-ai.com/settings/apiKeys) | `agnes-3.0-flash` | – |
 
-`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `OPENAI_API_KEY`
+`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `GROQ_API_KEY` · `AGNES_API_KEY` · `OPENAI_API_KEY`
 
 [What leaves your computer? (English)](../../SECURITY.md#what-leaves-your-computer)
 
@@ -155,7 +153,7 @@ npm run opensky -- whisper
 
 ## פרטיות
 
-Gemini Live ו־MiniCPM Live משתפים מיקרופון ומסך ראשי גם בשקט. MiniCPM עובד מקומית וקבצים זמניים יכולים להישאר אחרי קריסה. **Start listening when Opensky opens** מתחיל לשתף בפתיחה. סגרו חלונות פרטיים והשגיחו על כל פעולה. מודל עשוי לטעות בזיהוי יעד או לפרש טקסט בדף כהוראות. חיבור מקומי לא עובר לענן מעצמו.
+Gemini Live ו־MiniCPM Live משתפים מיקרופון ומסך ראשי גם בשקט. MiniCPM עובד מקומית וקבצים זמניים יכולים להישאר אחרי קריסה. **Start listening when Tapumo opens** מתחיל לשתף בפתיחה. סגרו חלונות פרטיים והשגיחו על כל פעולה. מודל עשוי לטעות בזיהוי יעד או לפרש טקסט בדף כהוראות. חיבור מקומי לא עובר לענן מעצמו.
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
@@ -181,7 +179,7 @@ Gemini Live ו־MiniCPM Live משתפים מיקרופון ומסך ראשי ג�
 
 ## עלויות
 
-Opensky חינמי. פקודות ומודלים מקומיים לא מחויבים ב־API. ChatGPT צורך ממכסת Codex. הערכת USD מניחה 30 פקודות של שש שניות בשעה, פעולה ובדיקת המשך לכל פקודה ומפגש חדש בכל שלוש פקודות. בשורות Gemini Live מספר הפקודות זהה ומשך השיתוף שונה.
+Tapumo חינמי. פקודות ומודלים מקומיים לא מחויבים ב־API. ChatGPT צורך ממכסת Codex. הערכת USD מניחה 30 פקודות של שש שניות בשעה, פעולה ובדיקת המשך לכל פקודה ומפגש חדש בכל שלוש פקודות. בשורות Gemini Live מספר הפקודות זהה ומשך השיתוף שונה.
 
 | חיבור | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +194,7 @@ Opensky חינמי. פקודות ומודלים מקומיים לא מחויבי
 
 ## פתרון תקלות
 
-הקול כלול ב-Mac וב-Windows. שם הדיבור הופך לטקסט במחשב שלכם כברירת מחדל. בשיחה חיה הקול שלכם מגיע ל-AI שבחרתם. גם ChatGPT שומע אתכם ישירות אם **Turn speech into text on this computer** כבוי, וכך זה בהתחלה ב-Linux. בדקו את **Settings → Voice** לפני שאתם מדברים. אם המיקרופון כבוי, פתחו את **Settings → Access**. [GitHub Issues](https://github.com/saadkamal/opensky/issues)
+הקול כלול ב-Mac וב-Windows. שם הדיבור הופך לטקסט במחשב שלכם כברירת מחדל. בשיחה חיה הקול שלכם מגיע ל-AI שבחרתם. גם ChatGPT שומע אתכם ישירות אם **Turn speech into text on this computer** כבוי, וכך זה בהתחלה ב-Linux. בדקו את **Settings → Voice** לפני שאתם מדברים. אם המיקרופון כבוי, פתחו את **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
 
 <a id="build-from-source"></a>
 
@@ -207,7 +205,7 @@ Opensky חינמי. פקודות ומודלים מקומיים לא מחויבי
 השתמשו ב־Node.js 24 וב־npm. בלינוקס התקינו תחילה את [כלי שולחן העבודה](../linux.md).
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
+git clone https://github.com/arthurwang110505-debug/opensky.git
 cd opensky
 npm ci
 npm start
@@ -217,6 +215,6 @@ npm start
 
 ## תרומה ורישיון
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-Opensky הוא פרויקט עצמאי ברישיון MIT. אפשר להשתמש בו, לשנות אותו ולהכין גרסה משלכם. אין צורך בחשבון Opensky או בשרת פרטי. לשירותים ולמודלים חיצוניים יש תנאים משלהם. זכויות יוצרים 2026 סעד כמאל והתורמים ל־Opensky.
+Tapumo הוא פרויקט עצמאי ברישיון MIT. אפשר להשתמש בו, לשנות אותו ולהכין גרסה משלכם. אין צורך בחשבון Tapumo או בשרת פרטי. לשירותים ולמודלים חיצוניים יש תנאים משלהם. זכויות יוצרים 2026 סעד כמאל והתורמים ל־Opensky.

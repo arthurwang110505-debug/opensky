@@ -44,11 +44,20 @@ async function checkOverlayPixels(page) {
         });
         const arrow = document.querySelector(".pointer path");
         const label = document.querySelector(".label path");
-        // The curved peak of M18 87 65 29q4-5 7 1 is at t = 5/11.
-        const t = 5 / 11;
+        // The tip is where the white edge reaches farthest up and to the
+        // left, along the middle of the pointer.
+        const lean = 42.32 * Math.PI / 180;
+        const ahead = [-Math.sin(lean), -Math.cos(lean)];
         function tip(path) {
           const radius = parseFloat(getComputedStyle(path).strokeWidth) / 2;
-          const point = new DOMPoint(65 + 8*t - t*t, 29 - 10*t + 11*t*t - radius);
+          const reach = (p) => p.x * ahead[0] + p.y * ahead[1];
+          const length = path.getTotalLength();
+          let end = path.getPointAtLength(0);
+          for (let i = 1; i < 2000; i++) {
+            const p = path.getPointAtLength((i / 2000) * length);
+            if (reach(p) > reach(end)) end = p;
+          }
+          const point = new DOMPoint(end.x + radius * ahead[0], end.y + radius * ahead[1]);
           const at = point.matrixTransform(path.getScreenCTM());
           return [at.x * devicePixelRatio, at.y * devicePixelRatio];
         }

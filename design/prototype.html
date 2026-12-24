@@ -3,39 +3,59 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Opensky design prototype</title>
+    <title>Tapumo design prototype</title>
     <style>
       /* tokens:start */
       /* Generated from design/tokens.json by `npm run design`. Do not edit. */
       :root {
-        --color-text: #ffffff;
-        --color-text-2: #d3e3fad9;
-        --color-text-3: #c9dcf8b8;
-        --color-on-light: #0a2350;
-        --color-surface-top: #22365ff7;
-        --color-surface-bottom: #101c3afa;
-        --color-surface-solid: #1a2a4d;
-        --color-well: #04102c99;
-        --color-line: #ffffff1f;
-        --color-fill: #ffffff1c;
-        --color-fill-hover: #ffffff30;
-        --color-primary: #ffffff;
-        --color-accent: #1763e6;
+        --color-text: light-dark(#1d1d1f, #f5f5f7);
+        --color-text-2: light-dark(#58585d, #b4b4ba);
+        --color-text-3: light-dark(#68686e, #a1a1a7);
+        --color-surface: light-dark(#f6f6f8f5, #1f1f21f5);
+        --color-surface-solid: light-dark(#f6f6f8, #1f1f21);
+        --color-group: light-dark(#ffffff, #2c2c2f);
+        --color-raised: light-dark(#ffffff, #636366);
+        --color-shine: light-dark(#ffffff, #ffffff2e);
+        --color-well: light-dark(#0000000a, #ffffff0f);
+        --color-line: light-dark(#0000001a, #ffffff21);
+        --color-fill: light-dark(#0000000f, #ffffff1a);
+        --color-fill-hover: light-dark(#0000001c, #ffffff2b);
+        --color-accent: #0071e3;
+        --color-accent-hover: #0063c9;
+        --color-on-accent: #ffffff;
+        --color-strong: light-dark(#1d1d1f, #ffffff);
+        --color-on-strong: light-dark(#ffffff, #1d1d1f);
+        --color-bubble: #000000eb;
+        --color-on-bubble: #ffffff;
+        --color-link: #6cb8ff;
+        --color-paper: #ffffff;
+        --color-ink: #1d1d1f;
         --color-sky: #268bff;
         --color-ice: #66d7ff;
         --color-indigo: #3844df;
-        --color-ok: #4fe0b0;
-        --color-warn: #ffc861;
-        --color-stop: #ff8d85;
-        --color-shadow: #020715a6;
-        --color-glow: #7cc4ff80;
-        --color-outline: #ffffff80;
-        --color-off: #59637a;
-        --color-key-face: #d7e7fa;
-        --color-key-side: #7f9fc6;
-        --color-daylight: #eef6ff;
-        --color-on-light-2: #2b4a76;
-        --size-display: 36px;
+        --color-snow: #ffffff;
+        --color-violet: #6a5cff;
+        --color-tip: #0b6f92;
+        --color-navy: #0a3a96;
+        --color-dusk: #170b70;
+        --color-dawn: #ffc7a1;
+        --color-ok: light-dark(#1b7437, #30d158);
+        --color-on-ok: light-dark(#ffffff, #04240e);
+        --color-warn: light-dark(#a84b00, #ffb340);
+        --color-on-warn: light-dark(#ffffff, #2e1a00);
+        --color-stop: light-dark(#d70015, #ff7a72);
+        --color-shadow: light-dark(#0000003d, #00000099);
+        --color-glow: #2a8cff4d;
+        --color-outline: light-dark(#00000080, #ffffff85);
+        --color-off: light-dark(#85858b, #6e6e74);
+        --color-tint-blue: #1f8bff;
+        --color-tint-green: #32c05a;
+        --color-tint-orange: #ff9130;
+        --color-tint-pink: #ff4a75;
+        --color-tint-violet: #8b63f0;
+        --color-tint-gray: #8e8e95;
+        --color-light-close: #ff5f57;
+        --size-display: 30px;
         --size-title: 26px;
         --size-heading: 17px;
         --size-lead: 16px;
@@ -50,18 +70,17 @@
         --space-5: 20px;
         --space-6: 24px;
         --space-8: 40px;
-        --radius-window: 24px;
-        --radius-sheet: 22px;
+        --radius-window: 26px;
+        --radius-sheet: 24px;
         --radius-card: 20px;
-        --radius-tile: 14px;
+        --radius-tile: 12px;
         --radius-control: 10px;
         --radius-small: 6px;
         --radius-pill: 999px;
         --motion-quick: 200ms;
         --motion-move: 400ms;
         --motion-arrive: 700ms;
-        --motion-climb: 1400ms;
-        --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
       }
       .win {
         --radius-window: 8px;
@@ -70,14 +89,12 @@
         --radius-tile: 8px;
         --radius-control: 6px;
         --radius-small: 4px;
-        --radius-pill: 8px;
       }
       /* tokens:end */
-      /* Layout idea: one window, one continuous climb. The scene fills the window;
-   the left rail is an altimeter that shows progress. Copy sits low and left. */
+      /* Layout idea: an orb, a bar below it and a sheet that opens under both.
+   Setup is one centered column. Light and dark follow the system. */
       :root {
         color-scheme: light dark;
-        --ink: #071126;
         --ui:
           -apple-system, BlinkMacSystemFont, "SF Pro Display",
           "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
@@ -87,10 +104,7 @@
         --pn: var(--card, light-dark(#ffffff, #161d2b));
       }
       :root {
-        --surface: linear-gradient(
-          var(--color-surface-top),
-          var(--color-surface-bottom)
-        );
+        --surface: var(--color-surface);
       }
       @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
         :root {
@@ -136,7 +150,6 @@
         overflow: hidden;
         font: 15px/1.45 var(--ui);
         color: var(--color-text);
-        color-scheme: dark;
         user-select: none;
         -webkit-user-select: none;
         background:
@@ -145,7 +158,7 @@
           #2d4666;
       }
       #stage :focus-visible {
-        outline: 2px solid #fff;
+        outline: 2px solid var(--color-accent);
         outline-offset: 3px;
       }
       #menubar {
@@ -154,6 +167,7 @@
         height: 26px;
         background: #0b152a59;
         backdrop-filter: blur(20px);
+        color: #fff;
         display: flex;
         align-items: center;
         gap: 16px;
@@ -199,12 +213,12 @@
       #win {
         position: absolute;
         left: 40px;
-        top: 92px;
+        top: 112px;
         width: 720px;
         height: 596px;
         border-radius: var(--radius-window);
         overflow: hidden;
-        background: var(--ink);
+        background: var(--color-surface-solid);
         box-shadow:
           0 0 0 1px var(--color-line),
           0 40px 80px -20px #030814b0,
@@ -212,10 +226,11 @@
         transition:
           transform 0.7s var(--ease-out),
           opacity 0.5s,
+          visibility 0.5s,
           filter 0.5s;
       }
       .win #win {
-        top: 72px;
+        top: 84px;
       }
       #win.back {
         transform: scale(0.93) translateY(-6px);
@@ -224,22 +239,8 @@
       #win.gone {
         transform: translateY(-160px) scale(0.9);
         opacity: 0;
+        visibility: hidden;
         pointer-events: none;
-      }
-      #scene {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-      }
-      #scrim {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(#040a1c00 45%, #040a1cb8 88%);
-        transition: opacity 0.8s;
-      }
-      .bright #scrim {
-        opacity: 0;
       }
       #close {
         position: absolute;
@@ -248,7 +249,7 @@
         width: 13px;
         height: 13px;
         border-radius: 50%;
-        background: #ff5f57;
+        background: var(--color-light-close);
         box-shadow: inset 0 0 0 0.5px #0004;
         z-index: 5;
       }
@@ -273,56 +274,26 @@
           linear-gradient(
             45deg,
             transparent 46%,
-            #fff 46% 54%,
+            currentColor 46% 54%,
             transparent 54%
           ),
           linear-gradient(
             -45deg,
             transparent 46%,
-            #fff 46% 54%,
+            currentColor 46% 54%,
             transparent 54%
           );
       }
 
-      /* altimeter */
-      #rail {
+      /* where you are */
+      #steps {
         position: absolute;
-        left: 20px;
-        top: 112px;
-        height: 368px;
-        width: 130px;
+        left: 0;
+        right: 0;
+        top: 24px;
         z-index: 4;
+        justify-content: center;
         pointer-events: none;
-      }
-      #rail .tick {
-        position: absolute;
-        left: 0;
-        width: 7px;
-        height: 1.5px;
-        border-radius: var(--radius-small);
-        background: #fff;
-        opacity: 0.3;
-      }
-      #rail .tick.maj {
-        width: 13px;
-        opacity: 0.6;
-      }
-      #rail .tick.done {
-        opacity: 1;
-      }
-      #needle {
-        position: absolute;
-        left: 0;
-        width: 22px;
-        height: 3px;
-        border-radius: var(--radius-small);
-        background: #fff;
-        box-shadow: 0 0 14px #bfe6ff;
-        transition: top 1.4s var(--ease-out);
-      }
-      .bright #rail .tick,
-      .bright #needle {
-        background: #fff;
       }
 
       #view {
@@ -350,53 +321,51 @@
       }
       h1 {
         font-size: var(--size-display);
-        line-height: 1.08;
-        font-weight: 640;
-        letter-spacing: -0.026em;
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.022em;
         text-wrap: balance;
       }
       .sub {
         font-size: var(--size-lead);
         line-height: 1.45;
         color: var(--color-text-2);
-        margin-top: 10px;
-        max-width: 30em;
-        text-wrap: pretty;
+        margin: 10px auto 0;
+        max-width: 34em;
+        text-wrap: balance;
       }
       .copy {
         position: absolute;
-        left: 72px;
-        right: 40px;
-        bottom: 92px;
+        left: 60px;
+        right: 60px;
+        top: 372px;
+        text-align: center;
       }
       .copy.top {
-        bottom: auto;
-        top: 56px;
-      }
-      .bright .copy h1 {
-        color: #0a2350;
-      }
-      .bright .copy .sub {
-        color: #234673;
+        top: 54px;
       }
       .foot {
         position: absolute;
-        left: 20px;
-        right: 28px;
-        bottom: 24px;
+        left: 70px;
+        right: 70px;
+        bottom: 28px;
+        min-height: 42px;
         display: flex;
         align-items: center;
+        justify-content: center;
         gap: 12px;
       }
-      .foot .sp {
-        flex: 1;
+      .foot .btn {
+        min-width: 148px;
       }
       .back {
+        position: absolute;
+        left: -46px;
+        top: calc(50% - 19px);
         width: 38px;
         height: 38px;
         border-radius: 50%;
         background: var(--color-fill);
-        backdrop-filter: blur(16px);
         display: grid;
         place-items: center;
         transition: background 0.2s;
@@ -406,10 +375,6 @@
       }
       .back svg {
         width: 18px;
-      }
-      .bright .back {
-        background: #0a235018;
-        color: #0a2350;
       }
       .btn {
         height: 42px;
@@ -429,29 +394,20 @@
         transform: scale(0.97);
       }
       .btn.pri {
-        background: #fff;
-        color: var(--color-on-light);
-        box-shadow:
-          0 8px 24px -8px #7cc4ff99,
-          inset 0 -1px 0 #0a235022;
+        background: var(--color-accent);
+        color: var(--color-on-accent);
       }
       .btn.pri:hover {
-        background: #e6f4ff;
+        background: var(--color-accent-hover);
       }
       .btn.pri:disabled {
         background: var(--color-fill);
-        color: #ffffff80;
-        box-shadow: none;
+        color: color-mix(in srgb, var(--color-text) 50%, transparent);
         cursor: default;
       }
-      .bright .btn.pri {
-        background: #0f5fe0;
-        color: #fff;
-        box-shadow: 0 10px 24px -8px #0f5fe0aa;
-      }
+
       .btn.sec {
         background: var(--color-fill);
-        backdrop-filter: blur(16px);
       }
       .btn.sec:hover {
         background: var(--color-fill-hover);
@@ -460,11 +416,11 @@
         font-size: var(--size-label);
         color: var(--color-text-2);
         text-decoration: underline;
-        text-decoration-color: #ffffff50;
+        text-decoration-color: var(--color-outline);
         text-underline-offset: 3px;
       }
       .link:hover {
-        color: #fff;
+        color: var(--color-text);
       }
       /* prototype annotations: never part of the product */
       .proto {
@@ -487,50 +443,182 @@
       }
 
       .glass {
-        background: linear-gradient(#1b2f5cb3, #0d1a3ac7);
-        backdrop-filter: blur(28px) saturate(1.5);
+        background: var(--surface);
         box-shadow:
-          0 0 0 1px var(--color-fill),
-          inset 0 1px 0 #ffffff2e,
-          0 24px 50px -16px #02071599;
+          inset 0 1px 0 var(--color-shine),
+          0 0 0 1px var(--color-line),
+          0 24px 50px -16px var(--color-shadow);
       }
       .demo,
       .demo.paper {
         position: absolute;
-        left: 72px;
-        right: 40px;
-        top: 50px;
-        height: 332px;
+        left: 60px;
+        right: 60px;
+        top: 56px;
+        height: 292px;
+      }
+      .desk {
+        display: grid;
+        place-items: center;
+        /* A sky with the first light in it, like a wallpaper */
+        background:
+          radial-gradient(
+            ellipse 60% 90% at 88% 6%,
+            var(--color-dawn),
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 50% 80% at 62% 108%,
+            color-mix(in srgb, var(--color-violet) 60%, var(--color-snow)),
+            transparent 72%
+          ),
+          radial-gradient(
+            ellipse 60% 90% at 8% 96%,
+            var(--color-sky),
+            transparent
+          ),
+          linear-gradient(
+            115deg,
+            var(--color-ice),
+            color-mix(in srgb, var(--color-ice) 35%, var(--color-snow))
+          );
+        border-radius: var(--radius-sheet);
+        box-shadow: inset 0 0 0 1px var(--color-line);
       }
       .paper {
-        background: #fafcff;
-        color: #14233d;
-        border-radius: 16px;
-        box-shadow:
-          0 0 0 1px #0a235014,
-          0 30px 60px -20px #020715b0;
+        background: var(--color-group);
+        border-radius: var(--radius-sheet);
+        box-shadow: inset 0 0 0 1px var(--color-line);
         overflow: hidden;
       }
 
-      /* the bar */
+      /* The orb, and the bar that carries it */
       .bar {
         display: flex;
+        flex-direction: column;
         align-items: center;
-        gap: 11px;
-        height: 54px;
-        border-radius: var(--radius-window);
-        padding: 0 8px 0 9px;
-        font-size: var(--size-lead);
-        width: calc(var(--w) * 1px);
+        font-size: var(--size-label);
+      }
+      .orb {
+        --level: 0;
+        flex: none;
+        height: 56px;
+        position: relative;
+        width: 76px;
+      }
+      .orb > * {
+        height: 100%;
+        inset: 0;
+        position: absolute;
+        width: 100%;
+      }
+      .orb::before {
+        background: var(--cloud) center / contain no-repeat;
+        content: "";
+        inset: 0;
+        position: absolute;
+      }
+      /* The canvas draws the cloud while Tapumo listens. It fades in over the still
+         one, which then goes, and comes back at once. */
+      .orb:has(canvas)::before {
+        opacity: 0;
+        transition: opacity 0s var(--motion-quick);
+      }
+      .orb canvas {
+        animation: appear var(--motion-quick);
+      }
+      .orb img {
+        scale: calc(1 + var(--level) * 0.14);
+        translate: 0 calc(var(--level) * -4%);
+        z-index: 1;
+      }
+      .bar.work .orb img {
+        animation: roam 3.2s var(--ease-out) infinite;
+      }
+      .bar.work .orb::before {
+        animation: breathe 1.6s ease-in-out infinite alternate;
+      }
+      @keyframes appear {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes breathe {
+        to {
+          filter: brightness(1.09);
+        }
+      }
+      /* To a place, a press, and on to the next one */
+      @keyframes roam {
+        0%,
+        8% {
+          scale: 1;
+          translate: 0 0;
+        }
+        26%,
+        30% {
+          scale: 1;
+          translate: 8% -6%;
+        }
+        35% {
+          scale: 0.82;
+          translate: 8% -6%;
+        }
+        42%,
+        46% {
+          scale: 1;
+          translate: 8% -6%;
+        }
+        66%,
+        70% {
+          scale: 1;
+          translate: -8% 4%;
+        }
+        75% {
+          scale: 0.82;
+          translate: -8% 4%;
+        }
+        82%,
+        86% {
+          scale: 1;
+          translate: -8% 4%;
+        }
+        100% {
+          scale: 1;
+          translate: 0 0;
+        }
+      }
+      .pill {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 34px;
+        max-width: 400px;
+        margin-top: -8px;
+        padding: 0 4px 0 15px;
+        border-radius: var(--radius-pill);
         transition: width 0.4s var(--ease-out);
       }
-
-      .bar > img,
-      .mark {
-        width: 36px;
-        height: 36px;
-        border-radius: var(--radius-control);
-        flex: none;
+      .bar.idle .pill {
+        width: calc(var(--w, 300) * 0.8px);
+      }
+      .pill .rnd {
+        width: 26px;
+        height: 26px;
+      }
+      .desk .pill .rnd {
+        width: 30px;
+        height: 30px;
+      }
+      .desk .orb {
+        width: 136px;
+        height: 100px;
+      }
+      .desk .pill {
+        height: 46px;
+        margin-top: -13px;
+        padding: 0 8px 0 20px;
+        font-size: var(--size-lead);
       }
       .bar .t {
         flex: 1;
@@ -538,50 +626,40 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        letter-spacing: -0.01em;
+        font-weight: 500;
+      }
+      .bar .ask1 {
+        font-weight: 400;
       }
       .bar .ph {
         color: var(--color-text-3);
       }
-      .bar canvas {
-        width: 132px;
-        height: 34px;
-        flex: none;
-      }
       .rnd {
-        width: 38px;
-        height: 38px;
+        width: 30px;
+        height: 30px;
         border-radius: 50%;
         display: grid;
         place-items: center;
         flex: none;
-        background: var(--color-fill);
         transition: background 0.2s;
       }
       .rnd:hover {
         background: var(--color-fill-hover);
       }
       .rnd svg {
-        width: 19px;
+        width: 16px;
       }
-      .rnd.mic {
-        background: linear-gradient(
-          160deg,
-          var(--color-ice),
-          var(--color-sky) 60%,
-          var(--color-indigo)
-        );
-      }
+
       .rnd.stop {
-        background: #fff;
-        color: var(--color-on-light);
+        background: var(--color-strong);
+        color: var(--color-on-strong);
       }
       .caret::after {
         content: "";
         display: inline-block;
         width: 2px;
         height: 1.05em;
-        background: var(--color-ice);
+        background: var(--color-accent);
         margin-left: 2px;
         vertical-align: -0.16em;
         animation: bl 1s steps(2) infinite;
@@ -609,50 +687,15 @@
       .win #dock {
         top: 10px;
       }
-      #dock .glass {
-        background: var(--surface);
-      }
-      #dock .bar {
-        height: 42px;
-        border-radius: var(--radius-sheet);
-        gap: 9px;
-        padding: 0 6px 0 7px;
-        font-size: var(--size-label);
-        width: calc(var(--w) * 0.8px);
-      }
-      #dock .bar > img {
-        width: 28px;
-        height: 28px;
-        border-radius: var(--radius-small);
-      }
-      #dock .bar canvas {
-        height: 26px;
-        width: 104px;
-      }
-      #dock .bar.talk canvas,
-      #dock .bar.wait canvas {
-        width: 56px !important;
-      }
-      #dock .rnd {
-        width: 30px;
-        height: 30px;
-      }
-      #dock .rnd svg {
-        width: 16px;
-      }
       #dock .bar .st {
         width: 20px;
         height: 20px;
-      }
-      #dock .bar .st.go {
-        -webkit-mask: radial-gradient(circle, transparent 6.5px, #000 7px);
-        mask: radial-gradient(circle, transparent 6.5px, #000 7px);
       }
       .ask1 {
         background: none;
         border: 0;
         outline: 0 !important;
-        color: #fff;
+        color: var(--color-text);
         user-select: text;
         -webkit-user-select: text;
         width: 40px;
@@ -661,7 +704,7 @@
         color: var(--color-text-3);
       }
       #dock > .bar.idle:has(.ask1:not(:placeholder-shown)) {
-        --w: 320 !important;
+        --w: 400 !important;
       }
       .gearb {
         transition:
@@ -669,25 +712,36 @@
           margin 0.3s var(--ease-out),
           opacity 0.2s;
       }
-      #dock > .bar .gearb {
+      .bar .gearb {
         width: 0;
-        margin-left: -9px;
+        margin-left: -8px;
         opacity: 0;
         overflow: hidden;
       }
       #dock > .bar:hover .gearb,
       #dock > .bar:focus-within .gearb {
-        width: 30px;
+        width: 26px;
         margin-left: 0;
         opacity: 1;
       }
-      #dock .sheet {
-        border-radius: var(--radius-sheet);
-        overflow: hidden;
+      /* What opens below the bar is a card of its own. */
+      .sheet {
+        display: grid;
+        gap: 8px;
         width: 352px;
       }
-      #dock .sheet .bar {
-        width: auto;
+      .sheet > :not(.bar) {
+        border-radius: var(--radius-sheet);
+        overflow: hidden;
+      }
+      /* An answer is a black bubble, as wide as its words. */
+      .sheet .body:has(.long) {
+        width: fit-content;
+        margin: 0 auto;
+        padding: 11px 18px 12px !important;
+        background: var(--color-bubble);
+        color: var(--color-on-bubble);
+        font-size: var(--size-body) !important;
       }
       #dock .sheet .btn {
         height: 36px;
@@ -710,8 +764,9 @@
       .daily #tray.in1 {
         display: grid;
       }
-      #tray svg {
-        width: 17px;
+      #tray img {
+        display: block;
+        width: 18px;
       }
       #tray.open,
       #tray:hover {
@@ -800,9 +855,7 @@
         width: 250px;
         padding: 6px;
         border-radius: var(--radius-tile);
-        color: #fff;
         font-size: var(--size-label);
-        background: var(--surface) !important;
         animation: menu 0.22s var(--ease-out);
       }
       @keyframes menu {
@@ -815,16 +868,17 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 8px 9px 11px;
+        margin: 0 4px 6px;
+        padding: 6px 6px 11px;
+        border-bottom: 1px solid var(--color-line);
       }
       #menu .top img {
         width: 32px;
         height: 32px;
-        border-radius: var(--radius-control);
       }
       #menu .top b {
         display: block;
-        font-weight: 630;
+        font-weight: 600;
         line-height: 1.25;
       }
       #menu .top small {
@@ -846,13 +900,14 @@
         width: 100%;
         align-items: center;
         text-align: left;
-        height: 32px;
+        height: 28px;
         padding: 0 10px;
         border-radius: var(--radius-control);
       }
       #menu button:hover,
       #menu button:focus-visible {
         background: var(--color-accent);
+        color: var(--color-on-accent);
         outline: 0 !important;
       }
       #menu button span {
@@ -860,8 +915,9 @@
         color: var(--color-text-3);
         font-size: var(--size-caption);
       }
-      #menu button:hover span {
-        color: #fff;
+      #menu button:hover span,
+      #menu button:focus-visible span {
+        color: inherit;
       }
       #menu hr {
         border: 0;
@@ -870,9 +926,14 @@
         margin: 6px 10px;
       }
       #menu .fix {
-        background: #ffc86126;
-        color: #ffe2a6;
+        background: color-mix(in srgb, var(--color-warn) 15%, transparent);
+        color: var(--color-warn);
         margin-bottom: 4px;
+      }
+      #menu .fix:hover,
+      #menu .fix:focus-visible {
+        background: color-mix(in srgb, var(--color-warn) 28%, transparent);
+        color: var(--color-warn);
       }
       .where {
         display: flex;
@@ -882,23 +943,19 @@
       }
       .where button {
         height: 26px;
-        padding: 0 10px;
+        padding: 0 8px;
         border-radius: var(--radius-small);
         font-size: var(--size-caption);
         color: var(--color-text-2);
       }
       .where button[aria-pressed="true"] {
-        background: #ffffff2e;
-        color: #fff;
+        background: var(--color-raised);
+        box-shadow: 0 1px 2px var(--color-line);
+        color: var(--color-text);
         font-weight: 600;
       }
-      #dock .sheet .bar {
-        background: none;
-        box-shadow: none;
-        backdrop-filter: none;
-      }
       #dock .body {
-        padding: 4px 16px 16px;
+        padding: 14px 16px 16px;
         font-size: var(--size-label);
         line-height: 1.45;
       }
@@ -913,91 +970,142 @@
       /* ai */
       .ways {
         position: absolute;
-        left: 72px;
-        right: 40px;
-        top: 172px;
-        height: 322px;
+        left: 60px;
+        right: 60px;
+        top: 158px;
+        height: 340px;
         display: grid;
-        grid-template-columns: 1.12fr 1fr;
-        grid-template-rows: 1fr 1fr;
-        gap: 12px;
+        grid-template-rows: repeat(4, 1fr);
+        gap: 10px;
       }
       .way {
-        text-align: left;
-        border-radius: var(--radius-card);
-        padding: 20px;
         display: flex;
-        flex-direction: column;
-        transition:
-          transform 0.35s var(--ease-out),
-          box-shadow 0.3s;
-        position: relative;
-        overflow: hidden;
+        align-items: center;
+        gap: 16px;
+        padding: 10px 20px 10px 16px;
+        border-radius: var(--radius-card);
+        background-color: var(--color-group);
+        box-shadow: inset 0 0 0 1px var(--color-line);
+        text-align: left;
       }
-
       .way:hover {
-        transform: translateY(-3px);
-        box-shadow:
-          0 0 0 1.5px #bfe2ff,
-          inset 0 1px 0 #ffffff40,
-          0 30px 50px -16px #020715cc;
+        background-image: linear-gradient(var(--color-fill), var(--color-fill));
       }
       .way strong {
-        font-size: var(--size-heading);
-        font-weight: 630;
-        letter-spacing: -0.015em;
         display: block;
+        font-size: var(--size-heading);
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        line-height: 1.25;
       }
       .way p {
-        font-size: var(--size-label);
-        line-height: 1.42;
+        margin-top: 2px;
         color: var(--color-text-2);
-        margin-top: 4px;
+        font-size: var(--size-caption);
+        line-height: 1.4;
       }
-      .way svg.i {
-        width: 24px;
-        margin-bottom: auto;
-        color: var(--color-ice);
+      /* The symbol beside a setting. The words carry the meaning. */
+      .tint {
+        background: var(--tint, var(--color-tint-gray));
+        background-image: linear-gradient(
+          color-mix(in srgb, var(--color-snow) 22%, transparent),
+          transparent
+        );
+        border-radius: 27%;
+        color: var(--color-snow);
+        display: grid;
+        flex: none;
+        height: 28px;
+        place-items: center;
+        width: 28px;
       }
-      .way.big {
-        grid-row: 1/3;
-        padding: 26px;
-        background: linear-gradient(165deg, #3d9bff, #1e63e6 55%, #2b3fcb);
-        box-shadow:
-          0 0 0 1px #ffffff40,
-          inset 0 1px 0 #ffffff66,
-          0 30px 60px -18px #0b3fae;
+      .tint svg {
+        stroke-width: 2;
+        width: 66%;
       }
-      .way.big strong {
-        font-size: var(--size-title);
-        line-height: 1.2;
-        letter-spacing: -0.022em;
+      .tint.blue {
+        --tint: var(--color-tint-blue);
       }
-      .way.big p {
-        font-size: var(--size-body);
-        color: #eaf4ff;
+      .tint.green {
+        --tint: var(--color-tint-green);
       }
-      .way.big svg.i {
-        width: 34px;
-        color: #fff;
+      .tint.orange {
+        --tint: var(--color-tint-orange);
+      }
+      .tint.pink {
+        --tint: var(--color-tint-pink);
+      }
+      .tint.violet {
+        --tint: var(--color-tint-violet);
+      }
+      .way .tint,
+      .card .tint {
+        height: 46px;
+        width: 46px;
+      }
+      .way .tint svg,
+      .card .tint svg {
+        stroke-width: 1.8;
+        width: 60%;
       }
       .way .rec {
-        position: absolute;
-        right: 20px;
-        top: 24px;
+        order: 1;
+        flex: none;
+        margin-left: auto;
+        padding: 5px 12px;
+        border-radius: var(--radius-pill);
+        background: var(--color-accent);
+        color: var(--color-on-accent);
         font-size: var(--size-caption);
-        font-weight: 620;
-        background: #ffffff2b;
-        padding: 5px 11px;
-        border-radius: var(--radius-card);
+        font-weight: 600;
       }
       .card {
         position: absolute;
-        left: 72px;
-        right: 40px;
-        top: 176px;
+        left: 60px;
+        right: 60px;
+        top: 164px;
         border-radius: var(--radius-sheet);
         padding: 10px 24px;
+        max-height: 336px;
+        overflow: auto;
+        background: var(--color-group);
+        box-shadow: inset 0 0 0 1px var(--color-line);
+      }
+      /* Each permission is a card of its own. */
+      .card.large {
+        display: grid;
+        gap: 12px;
+        padding: 0;
+        overflow: visible;
+        background: none;
+        box-shadow: none;
+      }
+      .card.large .ln {
+        width: 100%;
+        margin: 0;
+        padding: 20px 22px !important;
+        border: 0;
+        border-radius: var(--radius-sheet);
+        background-color: var(--color-group);
+        box-shadow: inset 0 0 0 1px var(--color-line);
+        font-size: var(--size-heading);
+        font-weight: 600;
+      }
+      .card.large button.ln:hover {
+        background: var(--color-group)
+          linear-gradient(var(--color-fill), var(--color-fill));
+      }
+      .card.large small {
+        font-weight: 400;
+      }
+      .card.large .r {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .card.large .st {
+        width: 20px;
+        height: 20px;
       }
 
       .ln {
@@ -1031,11 +1139,11 @@
         border-radius: 50%;
         display: grid;
         place-items: center;
-        box-shadow: inset 0 0 0 1.5px #ffffff45;
+        box-shadow: inset 0 0 0 1.5px var(--color-outline);
       }
       .st.go {
         box-shadow: none;
-        background: conic-gradient(#fff, #ffffff10);
+        background: conic-gradient(var(--color-text), transparent);
         -webkit-mask: radial-gradient(circle, transparent 8.5px, #000 9px);
         mask: radial-gradient(circle, transparent 8.5px, #000 9px);
         animation: sp 0.9s linear infinite;
@@ -1054,7 +1162,7 @@
         content: "";
         width: 9px;
         height: 5px;
-        border: solid #053626;
+        border: solid var(--color-on-ok);
         border-width: 0 0 2.2px 2.2px;
         transform: rotate(-45deg) translate(1px, -1px);
       }
@@ -1075,7 +1183,7 @@
         display: block;
         height: 100%;
         width: 0;
-        background: linear-gradient(90deg, var(--color-sky), #9be7ff);
+        background: var(--color-accent);
         border-radius: var(--radius-small);
       }
       .key {
@@ -1095,7 +1203,7 @@
         outline: 0;
       }
       .key:focus {
-        box-shadow: inset 0 0 0 2px var(--color-ice);
+        box-shadow: inset 0 0 0 2px var(--color-accent);
       }
       .key::placeholder {
         color: var(--color-text-3);
@@ -1128,6 +1236,7 @@
         }
       }
       .alert {
+        color: #fff;
         width: 270px;
         border-radius: 26px;
         padding: 20px 16px 16px;
@@ -1166,7 +1275,7 @@
         border-radius: 16px;
         background: #ffffff26;
         font-size: var(--size-caption);
-        font-weight: 550;
+        font-weight: 500;
       }
       .alert button.y {
         background: #2f8bff;
@@ -1232,6 +1341,7 @@
         animation: fade 0.3s;
       }
       .sysw {
+        color: #fff;
         position: absolute;
         left: 96px;
         top: 58px;
@@ -1345,7 +1455,7 @@
         width: 36px;
         height: 21px;
         border-radius: var(--radius-control);
-        background: #59637a;
+        background: var(--color-off);
         position: relative;
         transition: background 0.3s;
         flex: none;
@@ -1379,7 +1489,6 @@
         align-items: center;
         gap: 18px;
         animation: in 0.6s 0.15s var(--ease-out) both;
-        background: var(--surface);
       }
       .tile {
         width: 74px;
@@ -1436,7 +1545,7 @@
       .helper b {
         font-size: var(--size-heading);
         letter-spacing: -0.015em;
-        font-weight: 630;
+        font-weight: 600;
       }
       .helper p {
         font-size: var(--size-caption);
@@ -1445,7 +1554,6 @@
         line-height: 1.4;
       }
       .pips {
-        margin-left: auto;
         display: flex;
         gap: 6px;
       }
@@ -1453,7 +1561,10 @@
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: #ffffff38;
+        background: var(--color-fill-hover);
+      }
+      .pips i.now {
+        background: var(--color-text);
       }
       .pips i.on {
         background: var(--color-ok);
@@ -1462,36 +1573,31 @@
       /* shortcut */
       .keys {
         position: absolute;
-        left: 72px;
-        right: 40px;
-        top: 96px;
-        height: 220px;
+        left: 60px;
+        right: 60px;
+        top: 56px;
+        height: 292px;
         display: flex;
-        gap: 18px;
+        gap: 16px;
         align-items: center;
-        justify-content: flex-start;
-        perspective: 900px;
+        justify-content: center;
       }
       .kc {
-        height: 132px;
-        border-radius: 24px;
-        position: relative;
+        height: 120px;
+        border-radius: var(--radius-card);
         text-align: left;
         padding: 18px 20px;
-        color: #16305c;
         font-size: var(--size-heading);
-        font-weight: 560;
+        font-weight: 500;
         letter-spacing: -0.01em;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        background: linear-gradient(175deg, #fff, #d7e7fa);
+        background: var(--color-group);
         box-shadow:
-          inset 0 2px 0 #fff,
-          inset 0 -3px 6px #8fb3de66,
-          0 14px 0 #8eacd2,
-          0 15px 0 1px #6b8cb8,
-          0 40px 50px -8px #020715cc;
+          inset 0 0 0 1px var(--color-line),
+          0 1px 0 1px var(--color-line),
+          0 6px 14px -4px var(--color-shadow);
         transition:
           transform 0.14s,
           box-shadow 0.14s;
@@ -1501,17 +1607,10 @@
         line-height: 1;
       }
       .kc.dn {
-        transform: translateY(11px);
-        box-shadow:
-          inset 0 2px 0 #fff,
-          inset 0 -2px 6px #8fb3de88,
-          0 3px 0 #8eacd2,
-          0 4px 0 1px #6b8cb8,
-          0 14px 24px -4px #020715cc,
-          0 0 70px #66d7ffaa;
-      }
-      .win .kc {
-        border-radius: 12px;
+        transform: translateY(3px) scale(0.98);
+        background: var(--color-accent);
+        box-shadow: 0 0 0 1px var(--color-line);
+        color: var(--color-on-accent);
       }
 
       /* practice */
@@ -1520,28 +1619,60 @@
         left: 0;
         top: 0;
         z-index: 19;
-        width: 34px;
-        height: 34px;
+        width: 40px;
+        height: 40px;
+        margin: -4px 0 0 -4px;
         pointer-events: none;
-        filter: drop-shadow(0 0 7px var(--color-glow))
-          drop-shadow(0 0 18px var(--color-glow));
+        filter: drop-shadow(0 0.5px 1.2px var(--color-shadow))
+          drop-shadow(0 5px 9px var(--color-glow));
         transition:
           transform 0.95s cubic-bezier(0.45, 0.05, 0.15, 1),
           opacity 0.3s;
         opacity: 0;
       }
+      #cur.glide svg {
+        animation: lean 0.95s cubic-bezier(0.45, 0.05, 0.15, 1);
+      }
       #cur.tap svg {
         animation: tap 0.3s;
       }
+      /* A ring spreads from the tip with each press. */
+      #cur::after {
+        content: "";
+        position: absolute;
+        left: -16px;
+        top: -16px;
+        width: 40px;
+        height: 40px;
+        box-sizing: border-box;
+        border: 2px solid var(--color-accent);
+        border-radius: 50%;
+        box-shadow: 0 0 0 1px var(--color-paper);
+        opacity: 0;
+      }
+      #cur.tap::after {
+        animation: press 0.4s var(--ease-out);
+      }
+      @keyframes lean {
+        35% {
+          transform: rotate(var(--lean, 0deg));
+        }
+      }
+      @keyframes press {
+        from {
+          opacity: 0.9;
+          transform: scale(0.15);
+        }
+      }
       @keyframes tap {
         50% {
-          transform: rotate(-38deg) scale(0.78);
+          transform: scale(0.8);
         }
       }
       #cur svg {
-        transform: rotate(-38deg);
-        width: 34px;
-        transform-origin: 50% 20%;
+        display: block;
+        overflow: visible;
+        transform-origin: 4px 4px;
       }
       .ring {
         position: absolute;
@@ -1566,13 +1697,16 @@
         bottom: calc(100% + 9px);
         left: 50%;
         transform: translateX(-50%);
-        background: var(--color-accent);
-        color: #fff;
+        background: var(--color-paper);
+        color: var(--color-ink);
         font-size: var(--size-caption);
-        font-weight: 620;
+        font-weight: 600;
         padding: 5px 12px;
         border-radius: var(--radius-tile);
         white-space: nowrap;
+        box-shadow:
+          0 0 0 1px #0f121a1f,
+          0 12px 24px -8px #02103080;
       }
       /* the person's own desktop */
       #daily {
@@ -1861,13 +1995,11 @@
       .win #coach {
         bottom: 48px;
       }
-      #coach.glass {
-        background: var(--surface);
-      }
       #coach h1 {
         font-size: var(--size-title);
       }
       #coach .sub {
+        margin-left: 0;
         max-width: none;
         font-size: var(--size-body);
         margin-top: 5px;
@@ -1879,12 +2011,13 @@
         margin-top: 15px;
         height: 42px;
       }
+      #coach .back {
+        position: static;
+      }
       #coach .pips {
         margin: 0 auto 0 4px;
       }
-      #coach .pips i.now {
-        background: #fff;
-      }
+
       /* a spreadsheet in a browser: the everyday example */
       .gs {
         left: 70px;
@@ -2027,30 +2160,6 @@
       }
 
       /* four ways, keys, servers */
-      .ways {
-        grid-template-rows: repeat(3, 1fr);
-      }
-      .way.big {
-        grid-row: 1/4;
-      }
-      .way:not(.big) {
-        flex-direction: row;
-        align-items: center;
-        gap: 16px;
-        padding: 0 18px;
-      }
-      .way:not(.big) svg.i {
-        margin: 0;
-        flex: none;
-        width: 26px;
-      }
-      .way:not(.big) strong {
-        font-size: var(--size-heading);
-      }
-      .way:not(.big) p {
-        font-size: var(--size-caption);
-        margin-top: 2px;
-      }
       .keyw {
         position: relative;
       }
@@ -2106,9 +2215,8 @@
         border-radius: var(--radius-tile);
         padding: 0 13px;
         background: var(--color-fill);
-        color: #fff;
         font-size: var(--size-label);
-        font-weight: 550;
+        font-weight: 500;
         display: flex;
         align-items: center;
       }
@@ -2119,24 +2227,40 @@
         display: flex;
         width: 100%;
         align-items: center;
-        gap: 13px;
+        gap: 12px;
         text-align: left;
-        padding: 8px 10px;
-        margin: 0 -10px;
-        width: calc(100% + 20px);
-        border-radius: var(--radius-control);
-        font-size: var(--size-body);
-        font-weight: 560;
-        min-height: 49px;
+        padding: 9px 12px;
+        font-size: var(--size-label);
+        font-weight: 500;
+        min-height: 46px;
+        background-color: var(--color-group);
+      }
+      .md + .md {
+        border-top: 1px solid var(--color-line);
+      }
+      /* Choices and rows next to each other share a card. */
+      .md:not(.md + .md),
+      .set > .ln:not(.ln + .ln) {
+        border-top-left-radius: var(--radius-tile);
+        border-top-right-radius: var(--radius-tile);
+      }
+      .md:not(:has(+ .md)),
+      .set > .ln:not(:has(+ .ln)) {
+        border-bottom-left-radius: var(--radius-tile);
+        border-bottom-right-radius: var(--radius-tile);
+      }
+      .set > .md + .ln,
+      .set > .ln + .md {
+        margin-top: 12px;
       }
       .md small {
         display: block;
         font-size: var(--size-caption);
-        font-weight: 450;
+        font-weight: 400;
         color: var(--color-text-2);
       }
       .md:hover:not(:disabled) {
-        background: #ffffff12;
+        background-image: linear-gradient(var(--color-fill), var(--color-fill));
       }
       .md:disabled {
         opacity: 0.5;
@@ -2146,11 +2270,11 @@
         width: 20px;
         height: 20px;
         border-radius: 50%;
-        box-shadow: inset 0 0 0 1.5px #ffffff60;
+        box-shadow: inset 0 0 0 1.5px var(--color-outline);
         flex: none;
       }
       .md[aria-pressed="true"] i {
-        box-shadow: inset 0 0 0 6px #fff;
+        box-shadow: inset 0 0 0 6px var(--color-accent);
       }
       .md em {
         margin-left: auto;
@@ -2163,8 +2287,10 @@
         white-space: nowrap;
       }
       .mds {
-        border-top: 1px solid var(--color-line);
         padding: 6px 0 4px;
+      }
+      .card .md {
+        background-color: var(--color-well);
       }
       button.ln {
         width: calc(100% + 24px);
@@ -2176,15 +2302,15 @@
         transition: background 0.2s;
       }
       button.ln:hover {
-        background: #ffffff14;
+        background: var(--color-fill);
       }
       button.ln:hover .st {
-        box-shadow: inset 0 0 0 2px #fff;
+        box-shadow: inset 0 0 0 2px var(--color-accent);
       }
       button.ln .btn {
         display: inline-flex;
         align-items: center;
-        color: #fff;
+        color: var(--color-text);
       }
       .foot .proto {
         animation: none;
@@ -2194,8 +2320,8 @@
       /* things to say */
       .hd {
         padding: 15px 20px;
-        border-bottom: 1px solid #0a235014;
-        font-weight: 640;
+        border-bottom: 1px solid var(--color-line);
+        font-weight: 600;
         font-size: var(--size-lead);
       }
       .guide {
@@ -2227,27 +2353,24 @@
       }
       .cl p {
         font-size: var(--size-caption);
-        color: #5a6c8a;
+        color: var(--color-text-2);
         line-height: 1.4;
         margin-top: 1px;
       }
       .micbig {
+        background-image: linear-gradient(
+          var(--color-tint-blue),
+          var(--color-accent)
+        );
         width: 112px;
         height: 112px;
         border-radius: 50%;
-        background: linear-gradient(
-          160deg,
-          #8be4ff,
-          var(--color-sky) 55%,
-          var(--color-indigo)
-        );
         display: grid;
         place-items: center;
-        box-shadow:
-          inset 0 2px 0 #ffffff80,
-          0 0 0 12px #66d7ff1f,
-          0 0 0 28px #66d7ff12,
-          0 30px 60px #0b3fae;
+        position: relative;
+        background: var(--color-accent);
+        color: var(--color-on-accent);
+        animation: call 2.2s ease-out infinite;
         transition: transform 0.3s var(--ease-out);
       }
       .micbig:hover {
@@ -2256,31 +2379,21 @@
       .micbig svg {
         width: 46px;
       }
-      /* ready */
-      .micbig {
-        animation: call 2.2s ease-out infinite;
-      }
       @keyframes call {
         0% {
-          box-shadow:
-            inset 0 2px 0 #ffffff80,
-            0 0 0 0 #66d7ff88,
-            0 30px 60px #0b3fae;
+          box-shadow: 0 0 0 0
+            color-mix(in srgb, var(--color-accent) 40%, transparent);
         }
         70%,
         100% {
-          box-shadow:
-            inset 0 2px 0 #ffffff80,
-            0 0 0 46px #66d7ff00,
-            0 30px 60px #0b3fae;
+          box-shadow: 0 0 0 46px transparent;
         }
       }
       .micbig.no {
+        background-image: none;
         animation: none;
-        background: linear-gradient(160deg, #5f6f8e, #36435f);
-        box-shadow:
-          inset 0 2px 0 #ffffff40,
-          0 0 0 12px #ffffff0d;
+        background: var(--color-off);
+        box-shadow: 0 0 0 12px var(--color-fill);
       }
       .micbig.no::after {
         content: "";
@@ -2288,8 +2401,8 @@
         width: 62px;
         height: 5px;
         border-radius: var(--radius-small);
-        background: #fff;
-        box-shadow: 0 0 0 4px #475672;
+        background: var(--color-paper);
+        box-shadow: 0 0 0 4px var(--color-off);
         transform: rotate(45deg);
       }
       .st.no {
@@ -2301,7 +2414,7 @@
         width: 9px;
         height: 2.4px;
         border-radius: var(--radius-small);
-        background: #4a3000;
+        background: var(--color-on-warn);
       }
       .btn.sm {
         height: 34px;
@@ -2320,7 +2433,7 @@
       }
       .hear svg.i {
         width: 17px;
-        color: var(--color-ice);
+        color: var(--color-accent);
         flex: none;
       }
       .hear .proto {
@@ -2328,25 +2441,7 @@
       }
       .btn.hit {
         transform: scale(0.95);
-        background: #bfe2ff !important;
-      }
-      .sum button {
-        background: #fff3d6;
-        color: #5b3c00;
-        border-radius: 20px;
-        padding: 9px 16px 9px 11px;
-        font-size: var(--size-label);
-        font-weight: 570;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        box-shadow: 0 8px 24px -10px #0a3f9455;
-      }
-      .sum button u {
-        text-underline-offset: 3px;
-      }
-      .win .sum button {
-        border-radius: 8px;
+        background: var(--color-accent-hover) !important;
       }
       .app.ask2 {
         position: relative;
@@ -2367,63 +2462,55 @@
       }
       .sum {
         position: absolute;
-        left: 72px;
-        right: 40px;
-        top: 196px;
+        left: 60px;
+        right: 60px;
+        top: 358px;
         display: flex;
+        justify-content: center;
         gap: 10px;
         flex-wrap: wrap;
       }
-      .sum span {
-        background: #ffffffb8;
-        backdrop-filter: blur(20px);
-        color: #12326a;
-        border-radius: 20px;
-        padding: 9px 16px 9px 11px;
-        font-size: var(--size-label);
-        font-weight: 570;
+      .sum > * {
         display: flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 8px 24px -10px #0a3f9455;
+        min-height: 38px;
+        padding: 7px 16px 7px 10px;
+        border-radius: var(--radius-pill);
+        background: var(--color-fill);
+        font-size: var(--size-label);
+        font-weight: 500;
+      }
+      .sum button {
+        background: color-mix(in srgb, var(--color-warn) 16%, transparent);
+      }
+      .sum u {
+        text-underline-offset: 3px;
       }
       .sum .st {
         width: 20px;
         height: 20px;
       }
-      .win .sum span {
-        border-radius: 8px;
-      }
       .logo {
         position: absolute;
-        left: 68px;
-        top: 74px;
-        width: 104px;
-        height: 104px;
-        border-radius: 27px;
-        box-shadow: 0 30px 50px -14px #0a3f94b0;
-        animation: rise 1.3s var(--ease-out) both;
+        left: calc(50% - 58px);
+        top: 84px;
+        width: 116px;
+        height: 116px;
+        filter: drop-shadow(0 8px 18px var(--color-glow));
       }
-      @keyframes rise {
-        from {
-          transform: translateY(240px) scale(0.8);
-          opacity: 0;
-        }
+      .logo ~ .copy {
+        top: 228px;
       }
       .tog {
         display: flex;
         align-items: center;
         gap: 10px;
         font-size: var(--size-label);
-        color: #12326a;
-        font-weight: 550;
+        font-weight: 500;
       }
       .tog .sw {
         margin: 0;
-        background: #7d9cc4;
-      }
-      .tog .sw.on {
-        background: #0f5fe0;
       }
 
       #daily {
@@ -2432,7 +2519,10 @@
         z-index: 1;
       }
       .set {
-        padding: 0 16px 8px;
+        padding: 0 12px 12px;
+      }
+      .set.glass {
+        padding-top: 12px;
       }
       .set .ln {
         padding: 9px 0;
@@ -2502,7 +2592,7 @@
       .sh {
         display: block;
         font-size: var(--size-heading);
-        font-weight: 630;
+        font-weight: 600;
         line-height: 1.3;
         letter-spacing: -0.012em;
       }
@@ -2525,7 +2615,7 @@
         gap: 8px;
         padding: 9px 12px 7px 9px;
         font-size: var(--size-heading);
-        font-weight: 630;
+        font-weight: 600;
         letter-spacing: -0.012em;
       }
       .ph2 button {
@@ -2544,32 +2634,38 @@
       .ph2 svg {
         width: 18px;
       }
+      /* Rows that belong together share a card, as in System Settings. */
+      .group {
+        border-radius: var(--radius-tile);
+        overflow: hidden;
+      }
+      .group + .group {
+        margin-top: 12px;
+      }
       .set .ln {
-        border-top-color: transparent !important;
+        width: 100%;
+        margin: 0;
+        padding: 10px 12px !important;
+        border: 0;
+        border-radius: 0;
+        background-color: var(--color-group);
         position: relative;
       }
       .set .ln + .ln::before {
         content: "";
         position: absolute;
-        left: 0;
+        left: 12px;
         right: 0;
-        top: -1px;
+        top: 0;
         height: 1px;
         background: var(--color-line);
       }
-      .set button.ln::before {
-        left: 8px !important;
-        right: 8px !important;
+      .set .ln:has(> .tint) + .ln::before {
+        left: 50px;
       }
       .set button.ln:hover {
-        background: var(--color-fill);
-      }
-      .set button.ln {
-        width: calc(100% + 16px);
-        margin: 0 -8px;
-        padding-left: 8px !important;
-        padding-right: 8px !important;
-        border-radius: var(--radius-control);
+        background-color: var(--color-group);
+        background-image: linear-gradient(var(--color-fill), var(--color-fill));
       }
       .set .ln .r {
         display: flex;
@@ -2617,7 +2713,7 @@
       }
       .area:focus,
       .find:focus {
-        box-shadow: inset 0 0 0 2px var(--color-ice);
+        box-shadow: inset 0 0 0 2px var(--color-accent);
       }
       .find {
         width: 100%;
@@ -2643,7 +2739,7 @@
         margin: 4px 0 10px;
       }
       .caps.rec {
-        box-shadow: inset 0 0 0 2px var(--color-ice);
+        box-shadow: inset 0 0 0 2px var(--color-accent);
       }
       .caps b {
         min-width: 44px;
@@ -2652,15 +2748,20 @@
         border-radius: var(--radius-control);
         display: grid;
         place-items: center;
-        background: linear-gradient(#fff, #d7e7fa);
-        box-shadow: 0 4px 0 #8eacd2;
-        color: var(--color-on-light);
+        background: var(--color-raised);
+        box-shadow:
+          0 0 0 1px var(--color-line),
+          0 1px 0 1px var(--color-line);
         font-size: var(--size-body);
         font-weight: 600;
       }
+      .cmds {
+        border-radius: var(--radius-tile);
+        background: var(--color-group);
+      }
       .cmds div {
         display: flex;
-        padding: 7px 0;
+        padding: 9px 12px;
         font-size: var(--size-label);
       }
       .cmds div + div {
@@ -2763,34 +2864,30 @@
       }
       .mk span {
         position: absolute;
-        background: var(--color-accent);
-        color: #fff;
-        font-size: var(--size-label);
-        font-weight: 600;
+        background: var(--color-paper);
+        color: var(--color-ink);
+        font-size: var(--size-body);
+        font-weight: 560;
         line-height: 1.35;
-        padding: 7px 13px;
+        padding: 9px 15px;
         border-radius: var(--radius-tile);
         white-space: nowrap;
         box-shadow:
-          0 0 0 2px #ffffffd9,
+          0 0 0 1px #0f121a1f,
           0 12px 24px -8px #02103080;
       }
+      /* The pointer turns around its tip to point down at the place. */
       .mk.pt::before {
         content: "";
         position: absolute;
-        left: -13px;
-        top: 2px;
-        width: 26px;
-        height: 26px;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 18 106 84'%3E%3Cpath fill='%231763e6' stroke='%23fff' stroke-width='8' stroke-linejoin='round' d='M18 87 65 29q4-5 7 1l37 57-38-24z'/%3E%3C/svg%3E")
-          center/contain no-repeat;
-      }
-      .mk.pt.up::before {
-        transform: rotate(180deg);
-        top: -38px;
-        left: -20px;
+        left: -4px;
+        top: -4px;
         width: 40px;
         height: 40px;
+        background: var(--cursor) center / contain no-repeat;
+        filter: drop-shadow(0 0.5px 1.2px var(--color-shadow));
+        transform: rotate(-137.7deg);
+        transform-origin: 4px 4px;
       }
       .mk.bx {
         border: 3px solid var(--color-accent);
@@ -2837,6 +2934,7 @@
         bottom: 22px;
       }
       .gno {
+        color: #fff;
         width: 372px;
         border-radius: 18px;
         background: #36383d;
@@ -2935,7 +3033,7 @@
     <div id="fit">
       <div id="stage">
         <div id="menubar">
-          <b class="m">Opensky</b><span class="m">File</span
+          <b class="m">Tapumo</b><span class="m">File</span
           ><span class="m">Edit</span><span class="m">View</span
           ><span class="w" style="--c: #58b6ff"></span
           ><span class="w" style="--c: #e9eef6"></span
@@ -2945,13 +3043,9 @@
             class="w"
             id="tb"
             data-a="openbar"
-            aria-label="Opensky in the taskbar"
+            aria-label="Tapumo in the taskbar"
           ></button
-          ><button id="tray" data-a="tray" aria-label="Opensky menu">
-            <svg viewBox="14 22 98 78">
-              <path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z" />
-              <path fill="#ffffffa6" d="m38 95 33-24 23 17-24-6z" />
-            </svg></button
+          ><button id="tray" data-a="tray" aria-label="Tapumo menu"></button
           ><i>9:41</i>
         </div>
         <div id="daily" hidden>
@@ -2960,10 +3054,8 @@
         </div>
         <div id="dock" class="up"></div>
         <div id="win">
-          <canvas id="scene"></canvas>
-          <div id="scrim"></div>
           <button id="close" aria-label="Close setup"></button>
-          <div id="rail"></div>
+          <div id="steps" class="pips" aria-hidden="true"></div>
           <div id="view"></div>
         </div>
         <div id="coach" class="glass" hidden></div>
@@ -2992,12 +3084,30 @@
         String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
       const $ = (s) => document.querySelector(s),
         $$ = (s) => [...document.querySelectorAll(s)];
-      const ICON =
-        "data:image/svg+xml," +
-        encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="s" x2=".8" y2="1"><stop stop-color="#66d7ff"/><stop offset=".55" stop-color="#268bff"/><stop offset="1" stop-color="#3844df"/></linearGradient></defs><rect width="128" height="128" rx="32" fill="url(#s)"/><path fill="#fff" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/><path fill="#b8ebff" d="m38 95 33-24 23 17-24-6z"/></svg>',
-        );
+      const svg = (text) => "data:image/svg+xml," + encodeURIComponent(text);
+      // assets/icon.svg, assets/tray.svg, assets/cloud.svg and assets/pointer.svg
+      const ICON = svg(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><linearGradient id="tile" x2="0" y2="1"><stop stop-color="#f4faff"/><stop offset="1" stop-color="#d5e0f4"/></linearGradient><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="108"><stop stop-color="#00566f"/><stop offset=".55" stop-color="#062a72"/><stop offset="1" stop-color="#0a0450"/></linearGradient><linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="463" y1="235" x2="583" y2="748"><stop stop-color="#5fe6fb"/><stop offset=".42" stop-color="#48c4ff"/><stop offset=".78" stop-color="#2f83ff"/><stop offset="1" stop-color="#4a62f5"/></linearGradient><radialGradient id="violet" gradientUnits="userSpaceOnUse" cx="593" cy="688" r="230"><stop stop-color="#7a5cff" stop-opacity=".85"/><stop offset="1" stop-color="#7a5cff" stop-opacity="0"/></radialGradient><radialGradient id="light" gradientUnits="userSpaceOnUse" cx="403" cy="365" r="260"><stop stop-color="#c9fbff" stop-opacity=".75"/><stop offset="1" stop-color="#c9fbff" stop-opacity="0"/></radialGradient><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="25"/></filter><filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter><filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter><path id="cloud" d="M627.2,234.8c17.6,1.6 35,5.6 51.5,12.1c17.5,6.8 34,16.1 48.8,27.8c10.4,8.2 20,17.5 28.5,27.7c17.6,21.3 30.7,46.3 37.7,73c4.5,17.1 6.7,34.8 6.3,52.4c-0.1,5.5-0.4,11.1-1.1,16.6c-0.1,0.9-0.3,2.3-0.4,3.3c-0.2,1.7-0.5,3.5-0.6,5.3c-0.1,3 0.6,5.9 1.8,8.6c1.2,2.7 3.1,5.2 5.4,7.1c1.8,1.5 3.9,2.8 5.8,4.2c3.6,2.6 7,5.3 10.4,8.2c11.4,9.8 21.3,21.4 29.3,34.1c14.7,23.2 22.7,50.3 23.3,77.7c0.6,25.1-5.3,50.4-16.8,72.7c-8,15.4-18.5,29.4-31.1,41.3c-18,17-40.3,29.3-64.2,35.9c-13.1,3.6-26.6,5.3-40.1,5.3c-134.5,0-269,0-403.5,0c-14.3,0-28.6-2.1-42.4-6.2c-17.9-5.4-34.7-14.3-49.3-26c-11.9-9.6-22.2-21-30.6-33.8c-7.7-11.7-13.6-24.5-17.6-37.8c-4.5-15.1-6.6-30.9-6.2-46.7c1-31.8 12.6-63.1 32.8-87.7c10.7-13.1 23.7-24.4 38.3-33.1c4.4-2.6 8.9-5 13.5-7.1c1.2-0.6 2.5-1.1 3.8-1.7c1.3-0.6 2.6-1.1 3.9-1.8c1.9-1.1 3.6-2.4 5-4c2.3-2.6 3.9-5.8 4.7-9.2c0.3-1.4 0.4-2.9 0.5-4.4c0.2-2.3 0.5-4.5 0.8-6.8c1-7.3 2.5-14.5 4.6-21.5c6.8-23.2 19.1-44.5 35.8-62c23.8-24.9 56.3-41.1 90.5-45.1c9.2-1.1 18.4-1.3 27.6-0.7c2.1,0.1 4.2,0.3 6.3,0.6c1.6,0.2 3.2,0.4 4.7,0.5c2.7,0.1 5.3-0.4 7.8-1.3c2.6-1 5-2.6 7-4.6c1.6-1.6 2.9-3.4 4.3-5.1c1.6-2 3.3-3.9 5.1-5.8c8-8.7 16.7-16.7 26.1-23.9c23.8-18.1 51.9-30.2 81.3-35.6c12-2.2 45.1-2.7 50.6-2.2z"/><clipPath id="inside"><use href="#cloud"/></clipPath></defs><rect width="1024" height="1024" rx="230" fill="url(#tile)"/><rect x="3" y="3" width="1018" height="1018" rx="227" fill="none" stroke="#fff" stroke-width="6" stroke-opacity=".8"/><g transform="translate(512 512) scale(1.0826) translate(-523 -491.3)"><use href="#cloud" transform="translate(0 16)" fill="#1c3f9c" fill-opacity=".42" filter="url(#shadow)"/><g clip-path="url(#inside)"><use href="#cloud" fill="url(#glass)"/><use href="#cloud" fill="url(#violet)"/><use href="#cloud" fill="url(#light)"/><use href="#cloud" fill="none" stroke="#dcfbff" stroke-width="82" filter="url(#glow)"/><use href="#cloud" fill="none" stroke="#f6ffff" stroke-width="24" stroke-opacity=".95" filter="url(#edge)"/></g><use href="#cloud" fill="none" stroke="#3f6fd8" stroke-width="4" stroke-opacity=".75"/><path transform="translate(528 556) scale(1.04)" fill="url(#ink)" stroke="url(#ink)" stroke-width="84" stroke-linejoin="round" d="M-52-60 66-12 10 10-14 66Z"/></g></svg>',
+      );
+      const TRAY = svg(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="153 121 740 740"><defs><linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="463" y1="235" x2="583" y2="748"><stop stop-color="#7cecfd"/><stop offset=".42" stop-color="#4fc6ff"/><stop offset=".78" stop-color="#2f83ff"/><stop offset="1" stop-color="#4a62f5"/></linearGradient><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="-20" y1="-100" x2="20" y2="100"><stop stop-color="#00465c"/><stop offset=".55" stop-color="#04205c"/><stop offset="1" stop-color="#0a0450"/></linearGradient></defs><path fill="url(#glass)" stroke="#fff" stroke-opacity=".7" stroke-width="26" d="M627.2,234.8c17.6,1.6 35,5.6 51.5,12.1c17.5,6.8 34,16.1 48.8,27.8c10.4,8.2 20,17.5 28.5,27.7c17.6,21.3 30.7,46.3 37.7,73c4.5,17.1 6.7,34.8 6.3,52.4c-0.1,5.5-0.4,11.1-1.1,16.6c-0.1,0.9-0.3,2.3-0.4,3.3c-0.2,1.7-0.5,3.5-0.6,5.3c-0.1,3 0.6,5.9 1.8,8.6c1.2,2.7 3.1,5.2 5.4,7.1c1.8,1.5 3.9,2.8 5.8,4.2c3.6,2.6 7,5.3 10.4,8.2c11.4,9.8 21.3,21.4 29.3,34.1c14.7,23.2 22.7,50.3 23.3,77.7c0.6,25.1-5.3,50.4-16.8,72.7c-8,15.4-18.5,29.4-31.1,41.3c-18,17-40.3,29.3-64.2,35.9c-13.1,3.6-26.6,5.3-40.1,5.3c-134.5,0-269,0-403.5,0c-14.3,0-28.6-2.1-42.4-6.2c-17.9-5.4-34.7-14.3-49.3-26c-11.9-9.6-22.2-21-30.6-33.8c-7.7-11.7-13.6-24.5-17.6-37.8c-4.5-15.1-6.6-30.9-6.2-46.7c1-31.8 12.6-63.1 32.8-87.7c10.7-13.1 23.7-24.4 38.3-33.1c4.4-2.6 8.9-5 13.5-7.1c1.2-0.6 2.5-1.1 3.8-1.7c1.3-0.6 2.6-1.1 3.9-1.8c1.9-1.1 3.6-2.4 5-4c2.3-2.6 3.9-5.8 4.7-9.2c0.3-1.4 0.4-2.9 0.5-4.4c0.2-2.3 0.5-4.5 0.8-6.8c1-7.3 2.5-14.5 4.6-21.5c6.8-23.2 19.1-44.5 35.8-62c23.8-24.9 56.3-41.1 90.5-45.1c9.2-1.1 18.4-1.3 27.6-0.7c2.1,0.1 4.2,0.3 6.3,0.6c1.6,0.2 3.2,0.4 4.7,0.5c2.7,0.1 5.3-0.4 7.8-1.3c2.6-1 5-2.6 7-4.6c1.6-1.6 2.9-3.4 4.3-5.1c1.6-2 3.3-3.9 5.1-5.8c8-8.7 16.7-16.7 26.1-23.9c23.8-18.1 51.9-30.2 81.3-35.6c12-2.2 45.1-2.7 50.6-2.2z"/><path transform="translate(520 530) scale(1.5)" fill="url(#ink)" stroke="url(#ink)" stroke-width="56" stroke-linejoin="round" d="M-52-60 66-12 10 10-14 66Z"/></svg>',
+      );
+      const CLOUD = svg(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="131 202 784 578"><defs><linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="463" y1="235" x2="583" y2="748"><stop stop-color="#5fe6fb"/><stop offset=".42" stop-color="#48c4ff"/><stop offset=".78" stop-color="#2f83ff"/><stop offset="1" stop-color="#4a62f5"/></linearGradient><radialGradient id="violet" gradientUnits="userSpaceOnUse" cx="593" cy="688" r="230"><stop stop-color="#7a5cff" stop-opacity=".85"/><stop offset="1" stop-color="#7a5cff" stop-opacity="0"/></radialGradient><radialGradient id="light" gradientUnits="userSpaceOnUse" cx="403" cy="365" r="260"><stop stop-color="#c9fbff" stop-opacity=".75"/><stop offset="1" stop-color="#c9fbff" stop-opacity="0"/></radialGradient><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="25"/></filter><filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter><filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter><path id="cloud" d="M627.2,234.8c17.6,1.6 35,5.6 51.5,12.1c17.5,6.8 34,16.1 48.8,27.8c10.4,8.2 20,17.5 28.5,27.7c17.6,21.3 30.7,46.3 37.7,73c4.5,17.1 6.7,34.8 6.3,52.4c-0.1,5.5-0.4,11.1-1.1,16.6c-0.1,0.9-0.3,2.3-0.4,3.3c-0.2,1.7-0.5,3.5-0.6,5.3c-0.1,3 0.6,5.9 1.8,8.6c1.2,2.7 3.1,5.2 5.4,7.1c1.8,1.5 3.9,2.8 5.8,4.2c3.6,2.6 7,5.3 10.4,8.2c11.4,9.8 21.3,21.4 29.3,34.1c14.7,23.2 22.7,50.3 23.3,77.7c0.6,25.1-5.3,50.4-16.8,72.7c-8,15.4-18.5,29.4-31.1,41.3c-18,17-40.3,29.3-64.2,35.9c-13.1,3.6-26.6,5.3-40.1,5.3c-134.5,0-269,0-403.5,0c-14.3,0-28.6-2.1-42.4-6.2c-17.9-5.4-34.7-14.3-49.3-26c-11.9-9.6-22.2-21-30.6-33.8c-7.7-11.7-13.6-24.5-17.6-37.8c-4.5-15.1-6.6-30.9-6.2-46.7c1-31.8 12.6-63.1 32.8-87.7c10.7-13.1 23.7-24.4 38.3-33.1c4.4-2.6 8.9-5 13.5-7.1c1.2-0.6 2.5-1.1 3.8-1.7c1.3-0.6 2.6-1.1 3.9-1.8c1.9-1.1 3.6-2.4 5-4c2.3-2.6 3.9-5.8 4.7-9.2c0.3-1.4 0.4-2.9 0.5-4.4c0.2-2.3 0.5-4.5 0.8-6.8c1-7.3 2.5-14.5 4.6-21.5c6.8-23.2 19.1-44.5 35.8-62c23.8-24.9 56.3-41.1 90.5-45.1c9.2-1.1 18.4-1.3 27.6-0.7c2.1,0.1 4.2,0.3 6.3,0.6c1.6,0.2 3.2,0.4 4.7,0.5c2.7,0.1 5.3-0.4 7.8-1.3c2.6-1 5-2.6 7-4.6c1.6-1.6 2.9-3.4 4.3-5.1c1.6-2 3.3-3.9 5.1-5.8c8-8.7 16.7-16.7 26.1-23.9c23.8-18.1 51.9-30.2 81.3-35.6c12-2.2 45.1-2.7 50.6-2.2z"/><clipPath id="inside"><use href="#cloud"/></clipPath></defs><use href="#cloud" transform="translate(0 16)" fill="#1c3f9c" fill-opacity=".42" filter="url(#shadow)"/><g clip-path="url(#inside)"><use href="#cloud" fill="url(#glass)"/><use href="#cloud" fill="url(#violet)"/><use href="#cloud" fill="url(#light)"/><use href="#cloud" fill="none" stroke="#dcfbff" stroke-width="82" filter="url(#glow)"/><use href="#cloud" fill="none" stroke="#f6ffff" stroke-width="24" stroke-opacity=".95" filter="url(#edge)"/></g><use href="#cloud" fill="none" stroke="#3f6fd8" stroke-width="4" stroke-opacity=".75"/></svg>',
+      );
+      const POINTER = svg(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="131 202 784 578"><defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="-20" y1="-100" x2="20" y2="100"><stop stop-color="#0b6f92"/><stop offset=".55" stop-color="#0a3a96"/><stop offset="1" stop-color="#170b70"/></linearGradient></defs><path transform="translate(526 552) scale(1.12)" fill="url(#ink)" stroke="url(#ink)" stroke-width="72" stroke-linejoin="round" d="M-52-60 66-12 10 10-14 66Z"/></svg>',
+      );
+      // The pointer on the screen, as in app/label.js
+      const CURSOR =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><linearGradient id="nib" x2=".3" y2="1"><stop stop-color="#0b6f92"/><stop offset=".55" stop-color="#0a3a96"/><stop offset="1" stop-color="#170b70"/></linearGradient><path fill="url(#nib)" stroke="#fff" stroke-width="2.600" stroke-linejoin="round" d="M10.23 4.01 27.93 11.21A5.1 5.1 0 0 1 27.87 20.68L24.07 22.17Q21.46 23.2 20.35 25.78L18.7 29.64A5.1 5.1 0 0 1 9.13 29.1L3.43 10.2A5.1 5.1 0 0 1 10.23 4.01z"/></svg>';
+      for (const [name, value] of [
+        ["--cloud", CLOUD],
+        ["--cursor", svg(CURSOR)],
+      ])
+        document.documentElement.style.setProperty(name, `url("${value}")`);
       const img = `<img src="${ICON}" alt="">`;
+      const nib = `<img src="${POINTER}" alt="">`;
       const I = {
         go: '<svg class="i" viewBox="0 0 24 24"><path d="m9.500 6 6 6-6 6"/></svg>',
         mic: '<svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
@@ -3016,19 +3126,33 @@
           '<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2.500"/><path d="M12 15V9m-3 2.500L12 8.500l3 3"/></svg>',
         end: '<svg class="i" viewBox="0 0 24 24"><path d="M4 14c0-6 16-6 16 0l-1 2-4-1v-2.500a12 12 0 0 0-6 0V15l-4 1z" fill="currentColor"/></svg>',
         send: '<svg class="i" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>',
-        cur: '<svg viewBox="12 20 102 80"><path fill="var(--color-accent)" fill-opacity=".82" stroke="#fff" stroke-width="7" stroke-linejoin="round" d="M18 87 65 29q4-5 7 1l37 57-38-24z"/></svg>',
+        spark:
+          '<svg class="i" viewBox="0 0 24 24"><path d="M11 3.500c.7 5 2.500 6.800 7.500 7.500-5 .7-6.800 2.500-7.500 7.500-.7-5-2.500-6.800-7.500-7.500 5-.7 6.800-2.500 7.500-7.500zM18.500 16v4.500M16.250 18.250h4.500"/></svg>',
+        hand: '<svg class="i" viewBox="0 0 24 24"><path d="M8 12.500V6.250a1.500 1.500 0 0 1 3 0V11V4.750a1.500 1.500 0 0 1 3 0V11V6.250a1.500 1.500 0 0 1 3 0v7.250c0 4-2.300 7-6 7-2.800 0-4.300-1.300-5.600-3.700L3.700 13.300a1.450 1.450 0 0 1 2.500-1.450z"/></svg>',
+        keyboard:
+          '<svg class="i" viewBox="0 0 24 24"><rect x="2.500" y="6" width="19" height="12.500" rx="2.500"/><path d="M6.500 10h.01M10.200 10h.01M13.800 10h.01M17.500 10h.01M8 14.500h8"/></svg>',
+        dock: '<svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="M7.500 15.750h9"/></svg>',
+        power:
+          '<svg class="i" viewBox="0 0 24 24"><path d="M12 3.500v8M7 6.700a7.500 7.500 0 1 0 10 0"/></svg>',
+        more: '<svg class="i" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></svg>',
+        screen:
+          '<svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="12.500" rx="2.500"/><path d="M9 20.500h6M12 17v3.500"/></svg>',
+        pointer:
+          '<svg class="i" viewBox="0 0 24 24"><path transform="translate(1.6 1.6) scale(.68)" fill="currentColor" d="M10.23 4.01 27.93 11.21A5.1 5.1 0 0 1 27.87 20.68L24.07 22.17Q21.46 23.2 20.35 25.78L18.7 29.64A5.1 5.1 0 0 1 9.13 29.1L3.43 10.2A5.1 5.1 0 0 1 10.23 4.01z"/></svg>',
+        cur: CURSOR,
       };
       $("#tb").innerHTML = img;
+      $("#tray").innerHTML = `<img src="${TRAY}" alt="">`;
       const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
       const STEPS = [
-        ["welcome", "Welcome", 0],
-        ["voice", "Voice", 0.12],
-        ["ai", "Your AI", 0.24],
-        ["access", "Access", 0.36],
-        ["shortcut", "Shortcut", 0.47],
-        ["practice", "Practice", 0.56],
-        ["ready", "Ready", 1],
-        ["daily", "Daily use", 1],
+        ["welcome", "Welcome"],
+        ["voice", "Voice"],
+        ["ai", "Your AI"],
+        ["access", "Access"],
+        ["shortcut", "Shortcut"],
+        ["practice", "Practice"],
+        ["ready", "Ready"],
+        ["daily", "Daily use"],
       ];
       const S = {
         os: "mac",
@@ -3075,9 +3199,9 @@
         });
 
       /* ---------- scene ---------- */
-      const scene = $("#scene"),
-        wall = $("#wall");
-      let cx = scene.getContext("2d");
+      // The person's wallpaper, by day and by night.
+      const wall = $("#wall");
+      let cx = wall.getContext("2d");
       function paper() {
         const r = scale * Math.min(2, devicePixelRatio);
         for (const [el, a] of [
@@ -3183,7 +3307,7 @@
         return c;
       };
       const CL = [puff(5), puff(23), puff(61), puff(90, 1)];
-      function draw(t, w = scene.width) {
+      function draw(t, w) {
         alt += (altTo - alt) * (still ? 1 : 0.022);
         if (Math.abs(altTo - alt) < 0.0005) alt = altTo;
         const [top, mid, hor, ink] = pal(alt),
@@ -3271,34 +3395,119 @@
           cx.fillRect(0, 400, 720, 200);
         }
       }
-      function wave(c, t) {
-        const r = Math.min(2, devicePixelRatio * scale) || 1;
-        if (c.width !== Math.round(132 * r)) {
-          c.width = Math.round(132 * r);
-          c.height = Math.round(34 * r);
+      // The cloud that puffs up with the voice, as in app/wave.js.
+      // The cloud of the logo: where each puff is and how big, from the middle of the
+      // orb. One unit is an eighth of its width. The flat bottom rests on the bar.
+      const puffs = [
+        [-2.05, 1.11, 1.46],
+        [-0.99, -0.29, 1.5],
+        [0.87, -0.67, 1.9],
+        [1.99, 1.05, 1.52],
+      ];
+      const ground = 2.57;
+      // How far the edge is in one direction. Neighboring puffs melt together.
+      function outline(angle, time, level) {
+        const [x, y] = [Math.cos(angle), Math.sin(angle)];
+        let sum = 0;
+        const add = (distance) => (sum += Math.exp(12 * distance));
+        for (const [i, [left, top, size]] of puffs.entries()) {
+          const breath = Math.sin(time * (1.5 + i * 0.37) + i * 2.1);
+          const r =
+            size * (1 + 0.006 * breath + level * (0.09 + 0.05 * breath));
+          const along = left * x + top * y;
+          const aside = left * y - top * x;
+          if (Math.abs(aside) < r)
+            add(along + Math.sqrt(r * r - aside * aside));
         }
-        const g = c.getContext("2d");
-        g.setTransform(r, 0, 0, r, 0, 0);
-        g.clearRect(0, 0, 132, 34);
-        [
-          [0.5, "#66d7ff55", 1.7],
-          [1, "#eaf7ff", 1],
-        ].forEach(([s, col, ph]) => {
-          g.beginPath();
-          g.moveTo(0, 32);
-          for (let x = 0; x <= 132; x += 2) {
-            const e = Math.sin((Math.PI * x) / 132),
-              n = ridge(x * 0.034 + t / (900 * ph), 5 + ph * 9);
-            g.lineTo(
-              x,
-              32 - e * (3 + n * (5 + level * 25)) * (s === 1 ? 0.85 : 1.12),
-            );
-          }
-          g.lineTo(132, 32);
-          g.closePath();
-          g.fillStyle = col;
-          g.fill();
-        });
+        const floor = y > 0 ? ground / y : Infinity;
+        if (floor * x > puffs[0][0] && floor * x < puffs[3][0]) add(floor);
+        return Math.min(floor, Math.log(sum) / 12);
+      }
+      function wave(canvas, time) {
+        const ratio = Math.min(2, devicePixelRatio * scale) || 1;
+        const { clientWidth: width, clientHeight: height } = canvas;
+        if (!width) return;
+        if (canvas.width !== Math.round(width * ratio)) {
+          canvas.width = Math.round(width * ratio);
+          canvas.height = Math.round(height * ratio);
+        }
+        const context = canvas.getContext("2d");
+        const style = getComputedStyle(canvas);
+        const [ice, sky, indigo, violet, snow] = [
+          "ice",
+          "sky",
+          "indigo",
+          "violet",
+          "snow",
+        ].map((name) => style.getPropertyValue("--color-" + name).trim());
+        const now = time / 1000;
+        const unit = canvas.width / 7.84;
+        context.setTransform(
+          unit,
+          0,
+          0,
+          unit,
+          canvas.width / 2,
+          canvas.height / 2,
+        );
+        context.clearRect(-4, -3, 8, 6);
+        context.beginPath();
+        for (let i = 0; i < 120; i++) {
+          const angle = (i / 120) * 2 * Math.PI;
+          const r = outline(angle, now, level);
+          context.lineTo(r * Math.cos(angle), r * Math.sin(angle));
+        }
+        context.closePath();
+        const glass = context.createLinearGradient(-0.5, -2.6, 0.5, 3.4);
+        glass.addColorStop(0, ice);
+        glass.addColorStop(0.62, sky);
+        glass.addColorStop(1, indigo);
+        context.fillStyle = glass;
+        context.fill();
+        context.save();
+        context.clip();
+        const light = (color, x, y, r, alpha) => {
+          const glow = context.createRadialGradient(x, y, 0, x, y, r);
+          glow.addColorStop(0, color);
+          // The same color, clear. Plain “transparent” would add gray.
+          glow.addColorStop(1, color + "00");
+          context.globalAlpha = alpha;
+          context.fillStyle = glow;
+          context.fillRect(-4, -3, 8, 6);
+        };
+        // Lights that drift inside. Silence leaves them dim, so the orb never looks
+        // broken, and a voice makes them bright.
+        light(violet, 0.7 + 0.5 * Math.sin(now * 0.7), 2, 2.3, 0.85);
+        light(snow, -1.2 + 0.4 * Math.sin(now * 0.9), -1.3, 2.7, 0.62);
+        light(
+          snow,
+          1.6 * Math.cos(now * 1.3),
+          0.9 * Math.sin(now * 1.7),
+          1.9,
+          0.55 * level,
+        );
+        light(
+          ice,
+          -1.6 * Math.cos(now * 1.1),
+          Math.sin(now * 0.8),
+          1.9,
+          0.6 * level,
+        );
+        // The light caught in the rim spreads inward with the voice.
+        context.strokeStyle = snow;
+        context.lineJoin = "round";
+        context.globalAlpha = 0.13;
+        for (let i = 1; i <= 16; i++) {
+          context.lineWidth = (i / 16) ** 1.6 * (1.25 + 0.6 * level);
+          context.stroke();
+        }
+        context.restore();
+        context.globalAlpha = 0.5;
+        context.lineWidth = 0.05;
+        context.strokeStyle = indigo;
+        context.stroke();
+        context.globalAlpha = 1;
+        canvas.parentNode?.style?.setProperty("--level", level.toFixed(3));
       }
       function frame(t) {
         const target = talk
@@ -3307,14 +3516,40 @@
             ? 0.2
             : 0.06;
         level += (target - level) * 0.16;
-        if (!onDesk()) draw(t);
-        $$("canvas.rw").forEach((c) => wave(c, t));
+        $$("canvas.rw").forEach(
+          // A screen that has left stops drawing.
+          (c) => getComputedStyle(c).visibility === "visible" && wave(c, t),
+        );
         requestAnimationFrame(frame);
       }
 
       /* ---------- pieces ---------- */
-      const bar = (st, txt = "", o = {}) =>
-        `<div class="bar glass ${st}" style="--w:${o.w || (st === "listen" ? 264 : 300)}">${img}${st === "listen" ? `<canvas class="rw"></canvas><span class="t"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "talk" ? `<span class="t caret">${txt}</span><canvas class="rw" style="width:76px"></canvas>` : st === "work" ? `<span class="t">${txt}</span><span class="st go"></span><button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "rec" ? `<span class="rdot"></span><span class="t">${txt}</span><button class="rnd stop" data-a="stop" aria-label="Stop recording">${I.stop}</button>` : st === "hold" ? `<span class="t">${txt}</span><button class="btn pri" data-m="${o.m || "work"}">${o.b || "Carry on"}</button>` : st === "miss" ? `<span class="t">${txt}</span><button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>` : st === "wait" ? `<span class="t">${txt}</span>${S.voice ? '<canvas class="rw" style="width:76px"></canvas>' : ""}<button class="rnd stop" data-a="stop" aria-label="Stop">${I.stop}</button>` : st === "ok" ? `<span class="t">${txt}</span><span class="st ok" style="margin-right:8px"></span>` : `<input class="t ask1" aria-label="Ask Opensky" placeholder="${txt || "Ask Opensky…"}" autocomplete="off" spellcheck="false">${o.close ? `<button class="rnd" data-m="${o.close}" aria-label="Close">${I.close}</button>` : ""}${o.gear ? `<button class="rnd gearb" data-a="settings" aria-label="Settings">${I.gear}</button>` : ""}<button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>`}</div>`;
+      // A symbol on a small colored tile
+      const tint = (sym) =>
+        sym ? `<span class="tint ${sym[1]}">${I[sym[0]]}</span>` : "";
+      const stop = (label = "Stop") =>
+        `<button class="rnd stop" data-a="stop" aria-label="${label}">${I.stop}</button>`;
+      const mic = `<button class="rnd mic" data-a="mic" aria-label="Start listening">${I.mic}</button>`;
+      const inPill = {
+        listen: (t) => `<span class="t">${t || "Listening"}</span>${stop()}`,
+        talk: (t) => `<span class="t caret">${t}</span>${stop()}`,
+        work: (t) => `<span class="t">${t}</span>${stop()}`,
+        wait: (t) => `<span class="t">${t}</span>${stop()}`,
+        rec: (t) =>
+          `<span class="rdot"></span><span class="t">${t}</span>${stop("Stop recording")}`,
+        hold: (t, o) =>
+          `<span class="t">${t}</span><button class="btn pri" data-m="${o.m || "work"}">${o.b || "Carry on"}</button>`,
+        miss: (t) => `<span class="t">${t}</span>${mic}`,
+        ok: (t) =>
+          `<span class="t">${t}</span><span class="st ok" style="margin-right:6px"></span>`,
+        idle: (t, o) =>
+          `<input class="t ask1" aria-label="Ask Tapumo" placeholder="${t || "Ask Tapumo…"}" autocomplete="off" spellcheck="false">${o.close ? `<button class="rnd" data-m="${o.close}" aria-label="Close">${I.close}</button>` : ""}${o.gear ? `<button class="rnd gearb" data-a="settings" aria-label="Settings">${I.gear}</button>` : ""}${mic}`,
+      };
+      const bar = (st, txt = "", o = {}) => {
+        const hears =
+          ["listen", "talk"].includes(st) || (st === "wait" && S.voice);
+        return `<div class="bar ${st}"${o.w ? ` style="--w:${o.w}"` : ""}><div class="orb">${hears ? '<canvas class="rw" data-wave></canvas>' : ""}${nib}</div><div class="pill glass">${(inPill[st] || inPill.idle)(txt, o)}</div></div>`;
+      };
       const dock = (h) => {
         const d = $("#dock");
         if (h == null) return d.classList.add("up");
@@ -3322,7 +3557,7 @@
         d.classList.remove("up");
       };
       const foot = (r, back = true) =>
-        `<div class="foot in d3">${back ? `<button class="back" data-a="back" aria-label="Back">${I.back}</button>` : ""}<span class="sp"></span>${r}</div>`;
+        `<div class="foot in d3">${back ? `<button class="back" data-a="back" aria-label="Back">${I.back}</button>` : ""}${r}</div>`;
       const copy = (h, s, c = "") =>
         `<div class="copy ${c}"><h1 class="in d1">${h}</h1><p class="sub in d2">${s}</p></div>`;
       const next = '<button class="btn pri" data-a="next">Continue</button>';
@@ -3338,18 +3573,32 @@
         talk = false;
         await sleep(260);
       }
+      let tip = { x: 0, y: 0 };
       function cur(el, dx = 0.5, dy = 0.5) {
         const c = $("#cur"),
           w = $("#stage").getBoundingClientRect(),
           r = el.getBoundingClientRect();
         c.innerHTML = c.innerHTML || I.cur;
         c.style.opacity = 1;
-        c.style.transform = `translate(${(r.left - w.left + r.width * dx) / scale - 10}px,${(r.top - w.top + r.height * dy) / scale - 3}px)`;
+        // The tip is the exact place, and the tail trails behind.
+        const x = (r.left - w.left + r.width * dx) / scale;
+        const y = (r.top - w.top + r.height * dy) / scale;
+        const far = Math.hypot(x - tip.x, y - tip.y) || 1;
+        const turn = (x - tip.x - (y - tip.y)) / far;
+        c.style.setProperty(
+          "--lean",
+          Math.min(1, far / 400) * turn * 12 + "deg",
+        );
+        tip = { x, y };
+        c.style.transform = `translate(${x}px,${y}px)`;
+        c.classList.remove("glide", "tap");
+        void c.offsetWidth;
+        c.classList.add("glide");
         return sleep(1000);
       }
       const tap = () => {
         const c = $("#cur");
-        c.classList.remove("tap");
+        c.classList.remove("glide", "tap");
         void c.offsetWidth;
         c.classList.add("tap");
         return sleep(260);
@@ -3362,7 +3611,7 @@
       const V = {
         welcome() {
           view(
-            `<div class="demo in" style="display:grid;place-items:center"><div id="wb">${bar("talk", "Put my screenshots in a folder", { w: 420 })}</div></div>${copy("Your computer,<br>by voice", "Say what you want, or type it. Opensky sees your screen and does the clicking.")}${foot('<button class="btn pri" data-a="next">Set up Opensky</button>', false)}`,
+            `<div class="demo desk in"><div id="wb">${bar("talk", "Put my screenshots in a folder", { w: 420 })}</div></div>${copy("Your computer, by voice", "Say what you want, or type it. Tapumo sees your screen and does the clicking.")}${foot('<button class="btn pri" data-a="next">Set up Tapumo</button>', false)}`,
           );
           go(async () => {
             for (;;)
@@ -3400,7 +3649,7 @@
             );
           const no = off("mic") && mac();
           view(
-            `<div class="demo in" style="display:grid;place-items:center"><button class="micbig ${no ? "no" : ""}" data-a="${no ? "micset" : "askmic"}" aria-label="Turn on microphone">${I.mic}</button></div>${no ? copy("The microphone is off", "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Opensky will take you straight to it.") : copy("Let Opensky hear you", mac() ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac." : "Press the button and start talking. Your speech turns into text right on this PC.")}${foot(`<button class="link" data-a="novoice" style="margin-right:10px">${no ? "Type instead" : "Continue without voice"}</button><button class="btn pri" data-a="${no ? "micset" : "askmic"}">${no ? "Open Microphone Settings" : "Turn on microphone"}</button>`)}`,
+            `<div class="demo in" style="display:grid;place-items:center"><button class="micbig ${no ? "no" : ""}" data-a="${no ? "micset" : "askmic"}" aria-label="Turn on microphone">${I.mic}</button></div>${no ? copy("The microphone is off", "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Tapumo will take you straight to it.") : copy("Let Tapumo hear you", mac() ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac." : "Press the button and start talking. Your speech turns into text right on this PC.")}${foot(`<button class="link" data-a="novoice" style="margin-right:10px">${no ? "Type instead" : "Continue without voice"}</button><button class="btn pri" data-a="${no ? "micset" : "askmic"}">${no ? "Open Microphone Settings" : "Turn on microphone"}</button>`)}`,
           );
         },
         listen() {
@@ -3412,14 +3661,14 @@
         },
         ai() {
           view(
-            `${copy("Choose your AI", "It reads your screen and works out the steps. You can switch any time.", "top")}<div class="ways in d2"><button class="way big" data-a="chatgpt"><span class="rec">Best for most people</span>${I.chat}<strong>Use ChatGPT</strong><p>Sign in with the account you have. Requests count toward your plan.</p></button><button class="way glass" data-a="local">${I.lock}<span><strong>Keep it on ${here()}</strong><p>Private and free. One 1.9 GB download.</p></span></button><button class="way glass" data-a="key">${I.key}<span><strong>Use an API key</strong><p>OpenAI, Google, OpenRouter, Vercel and more.</p></span></button><button class="way glass" data-a="server">${I.net}<span><strong>Connect your own server</strong><p>On your network or online, if it’s OpenAI compatible.</p></span></button></div>${foot("")}`,
+            `${copy("Choose your AI", "It reads your screen and works out the steps. You can switch any time.", "top")}<div class="ways in d2"><button class="way big" data-a="chatgpt"><span class="rec">Best for most people</span>${tint(["chat", "blue"])}<span><strong>Use ChatGPT</strong><p>Sign in with the account you have. Requests count toward your plan.</p></span></button><button class="way" data-a="local">${tint(["lock", "gray"])}<span><strong>Keep it on ${here()}</strong><p>Private and free. One 1.9 GB download.</p></span></button><button class="way" data-a="key">${tint(["key", "orange"])}<span><strong>Use an API key</strong><p>OpenAI, Google, OpenRouter, Vercel and more.</p></span></button><button class="way" data-a="server">${tint(["net", "violet"])}<span><strong>Connect your own server</strong><p>On your network or online, if it’s OpenAI compatible.</p></span></button></div>${foot("")}`,
           );
         },
         chatgpt() {
           const row = (id, n, s) =>
             `<div class="ln"><span class="st" id="${id}"></span><div>${n}<small>${s}</small></div><span class="r" id="${id}r"></span></div>`;
           view(
-            `${copy("Connecting ChatGPT", "Opensky handles each of these for you.", "top")}<div class="card glass in d2">${row("a", "Add the ChatGPT connector", "A small helper from OpenAI")}${row("b", "Sign in", "Opens in your browser")}${row("c", "Pick the best model on your plan", "Needs to see the screen and answer quickly")}</div>${foot('<button class="btn pri" id="nx" data-a="next" disabled>Continue</button>')}`,
+            `${copy("Connecting ChatGPT", "Tapumo handles each of these for you.", "top")}<div class="card in d2">${row("a", "Add the ChatGPT connector", "A small helper from OpenAI")}${row("b", "Sign in", "Opens in your browser")}${row("c", "Pick the best model on your plan", "Needs to see the screen and answer quickly")}</div>${foot('<button class="btn pri" id="nx" data-a="next" disabled>Continue</button>')}`,
           );
           go(async () => {
             await sleep(500);
@@ -3446,12 +3695,12 @@
           S.liveOk = S.live = false;
           $("#view h1").textContent = "ChatGPT is connected";
           $("#view .sub").textContent =
-            "Opensky picked Terra. If a better fit appears on your plan, you’ll get a suggestion.";
+            "Tapumo picked Terra. If a better fit appears on your plan, you’ll get a suggestion.";
           $("#nx").disabled = false;
         },
         local() {
           view(
-            `${copy(`Private on ${here()}`, "Your screen and voice stay here. Works offline once downloaded.", "top")}<div class="card glass in d2"><div class="ln"><span class="st ok"></span><div>Enough memory<small>Needs 8 GB</small></div><span class="r">48 GB</span></div><div class="ln"><span class="st ok"></span><div>Enough storage<small>Needs 3 GB free</small></div><span class="r">212 GB free</span></div><div class="ln"><span class="st" id="d"></span><div>Qwen3-VL 2B<small>Good at questions and simple steps. ChatGPT does better at longer tasks.</small></div><span class="r" id="dr">1.9 GB</span></div><div class="prog"><i id="p"></i></div></div>${foot('<button class="btn pri" id="nx" data-a="dl">Download</button>')}`,
+            `${copy(`Private on ${here()}`, "Your screen and voice stay here. Works offline once downloaded.", "top")}<div class="card in d2"><div class="ln"><span class="st ok"></span><div>Enough memory<small>Needs 8 GB</small></div><span class="r">48 GB</span></div><div class="ln"><span class="st ok"></span><div>Enough storage<small>Needs 3 GB free</small></div><span class="r">212 GB free</span></div><div class="ln"><span class="st" id="d"></span><div>Qwen3-VL 2B<small>Good at questions and simple steps. ChatGPT does better at longer tasks.</small></div><span class="r" id="dr">1.9 GB</span></div><div class="prog"><i id="p"></i></div></div>${foot('<button class="btn pri" id="nx" data-a="dl">Download</button>')}`,
           );
         },
         downloading() {
@@ -3485,7 +3734,7 @@
         },
         key() {
           view(
-            `${copy("Paste your API key", "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.", "top")}<div class="card glass in d2"><div class="keyw"><input class="key" id="k" aria-label="API key" placeholder="Paste a key" autocomplete="off" spellcheck="false"><span class="tag" id="tag"></span></div><div class="safe" id="safe"></div><div id="kb"></div></div><div class="foot in d3"><button class="back" data-a="back" aria-label="Back">${I.back}</button>${[
+            `${copy("Paste your API key", "Tapumo works out who it’s from and suggests a model. You’ll find more in Settings.", "top")}<div class="card in d2"><div class="keyw"><input class="key" id="k" aria-label="API key" placeholder="Paste a key" autocomplete="off" spellcheck="false"><span class="tag" id="tag"></span></div><div class="safe" id="safe"></div><div id="kb"></div></div><div class="foot in d3"><button class="back" data-a="back" aria-label="Back">${I.back}</button>${[
               ["Google", "AIza-sample-key"],
               ["OpenAI", "sk-proj-sample-key"],
               ["OpenRouter", "sk-or-sample-key"],
@@ -3497,7 +3746,7 @@
               )
               .join(
                 "",
-              )}<span class="sp"></span><button class="btn pri" id="nx" data-a="next" disabled>Continue</button></div>`,
+              )}<button class="btn pri" id="nx" data-a="next" disabled>Continue</button></div>`,
           );
           $("#k").oninput = (e) => detect(e.target.value);
           detect("");
@@ -3505,7 +3754,7 @@
         server() {
           S.srv = "";
           view(
-            `${copy("Connect your own server", "Anything that speaks the OpenAI API works, like Ollama, LM Studio or vLLM.", "top")}<div class="card glass in d2"><div class="keyw"><input class="key" id="u" aria-label="Server address" placeholder="http://192.168.1.20:11434/v1" autocomplete="off" spellcheck="false"><span class="tag" id="tag"></span></div><input class="key" id="uk" style="height:44px;margin:10px 0 0" type="password" aria-label="API key, if your server needs one" placeholder="Key, only if your server needs one" autocomplete="off"><input class="key" id="um" hidden style="height:44px;margin:10px 0 0" aria-label="Model name, if it isn’t listed" placeholder="Model name, if it isn’t listed" autocomplete="off" spellcheck="false"><div class="safe" id="safe"></div><div id="kb"></div></div><div class="foot in d3"><button class="back" data-a="back" aria-label="Back">${I.back}</button><button class="proto" data-u="http://192.168.1.20:11434/v1">Mock: home server</button><button class="proto" data-u="https://work.example.com/v1">Mock: nothing listed</button><button class="proto" data-u="http://192.168.1.99:1234/v1">Mock: wrong address</button><span class="sp"></span><button class="btn pri" id="nx" data-a="conn" disabled>Connect</button></div>`,
+            `${copy("Connect your own server", "Anything that speaks the OpenAI API works, like Ollama, LM Studio or vLLM.", "top")}<div class="card in d2"><div class="keyw"><input class="key" id="u" aria-label="Server address" placeholder="http://192.168.1.20:11434/v1" autocomplete="off" spellcheck="false"><span class="tag" id="tag"></span></div><input class="key" id="uk" style="height:44px;margin:10px 0 0" type="password" aria-label="API key, if your server needs one" placeholder="Key, only if your server needs one" autocomplete="off"><input class="key" id="um" hidden style="height:44px;margin:10px 0 0" aria-label="Model name, if it isn’t listed" placeholder="Model name, if it isn’t listed" autocomplete="off" spellcheck="false"><div class="safe" id="safe"></div><div id="kb"></div></div><div class="foot in d3"><button class="back" data-a="back" aria-label="Back">${I.back}</button><button class="proto" data-u="http://192.168.1.20:11434/v1">Mock: home server</button><button class="proto" data-u="https://work.example.com/v1">Mock: nothing listed</button><button class="proto" data-u="http://192.168.1.99:1234/v1">Mock: wrong address</button><button class="btn pri" id="nx" data-a="conn" disabled>Connect</button></div>`,
           );
           $("#u").oninput = $("#uk").oninput = () => addr();
           $("#um").oninput = () => {
@@ -3586,10 +3835,10 @@
           const r = (k, t, d, x) => {
             const on = P[k],
               tag = on ? "div" : "button";
-            return `<${tag} class="ln" ${on ? "" : `data-p="${k}"`} style="padding:20px 0"><span class="st ${on ? "ok" : P[k] === false ? "no" : ""}" style="width:30px;height:30px"></span><div style="font-size:var(--size-heading);font-weight:600">${t}<small style="font-weight:450">${P[k] === false ? x : d}</small></div><span class="r">${on ? "On" : '<span class="btn sec sm">Turn on</span>'}</span></${tag}>`;
+            return `<${tag} class="ln" ${on ? "" : `data-p="${k}"`} >${tint(k === "ctl" ? ["pointer", "blue"] : ["screen", "violet"])}<div>${t}<small>${P[k] === false ? x : d}</small></div><span class="r">${on ? '<i class="st ok"></i>On' : P[k] === false ? '<i class="st no"></i>' : ""}${on ? "" : '<span class="btn sec sm">Turn on</span>'}</span></${tag}>`;
           };
           view(
-            `${copy(all ? "You’re in control" : some ? "Some access is still off" : "Let Opensky help on screen", all ? "Say or press Stop at any time to end what Opensky is doing." : some ? "You can turn it on now, or carry on and do it later." : mac() ? "macOS asks you to allow two things. Drag Opensky into each list and you’re done." : "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.", "top")}<div class="card glass in d2">${r("ctl", "Click and type", "Only when you ask for something", "Off. Opensky can explain and point, but can’t click.")}${r("scr", "See your screen", "To find the right button, and to check its work", "Off. Opensky can’t find things on your screen.")}</div>${foot(all ? next : some ? '<button class="btn sec" data-a="next">Continue for now</button>' : '<button class="link" data-a="noaccess" style="margin-right:10px">Not now</button><button class="btn pri" data-a="sys">' + (mac() ? "Open System Settings" : "Choose a screen") + "</button>")}`,
+            `${copy(all ? "You’re in control" : some ? "Some access is still off" : "Let Tapumo help on screen", all ? "Say or press Stop at any time to end what Tapumo is doing." : some ? "You can turn it on now, or carry on and do it later." : mac() ? "macOS asks you to allow two things. Drag Tapumo into each list and you’re done." : "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share.", "top")}<div class="card large in d2">${r("ctl", "Click and type", "Only when you ask for something", "Off. Tapumo can explain and point, but can’t click.")}${r("scr", "See your screen", "To find the right button, and to check its work", "Off. Tapumo can’t find things on your screen.")}</div>${foot(all ? next : some ? '<button class="btn sec" data-a="next">Continue for now</button>' : '<button class="link" data-a="noaccess" style="margin-right:10px">Not now</button><button class="btn pri" data-a="sys">' + (mac() ? "Open System Settings" : "Choose a screen") + "</button>")}`,
           );
         },
         shortcut() {
@@ -3647,7 +3896,7 @@
             dock(
               sheet(
                 bar("idle"),
-                `<b style="font-size:var(--size-heading)">${see ? "Opensky can’t see your screen" : "Opensky isn’t allowed to click"}</b><p style="color:var(--color-text-2);margin:4px 0 16px">Turn on “${see ? "See your screen" : "Click and type"}” and it will finish this for you.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-a="later">Not now</button><button class="btn pri" style="flex:1" data-p="${miss}">Turn on</button></div>`,
+                `<b style="font-size:var(--size-heading)">${see ? "Tapumo can’t see your screen" : "Tapumo isn’t allowed to click"}</b><p style="color:var(--color-text-2);margin:4px 0 16px">Turn on “${see ? "See your screen" : "Click and type"}” and it will finish this for you.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-a="later">Not now</button><button class="btn pri" style="flex:1" data-p="${miss}">Turn on</button></div>`,
               ),
             );
             return;
@@ -3683,7 +3932,7 @@
               '<span class="ring"><b>Click this one</b></span>',
             );
             dock(bar("ok", "It’s on the left", { w: 270 }));
-            c = ["There it is", "Click it yourself, or ask Opensky to do it."];
+            c = ["There it is", "Click it yourself, or ask Tapumo to do it."];
           }
           if (p === 2) {
             dock(bar("work", "Finding your screenshots", { w: 380 }));
@@ -3737,7 +3986,7 @@
         ready() {
           dock();
           view(`<img class="logo" src="${ICON}" alt="">
-  <div class="sum in d3">${S.voice ? `<span><i class="st ok"></i>Voice ${S.live ? "through " + S.ai : "on " + here()}</span>` : '<button data-a="fixvoice"><i class="st no"></i>Voice is off. <u>Turn on</u></button>'}<span><i class="st ok"></i>${S.ai || "ChatGPT"}</span>${S.os === "win" ? "" : off("ctl") || off("scr") ? `<button data-p="${off("ctl") ? "ctl" : "scr"}"><i class="st no"></i>Screen access is off. <u>Turn on</u></button>` : '<span><i class="st ok"></i>Screen access</span>'}<span><i class="st ok"></i>${keyName()}</span></div>${copy("Opensky is ready", `Press ${mac() ? "Control" : "Ctrl"} + Space whenever you need it. It’s also in your ${mac() ? "menu bar and Dock" : "tray and taskbar"}.`)}${foot(`<button class="tog" data-a="login" role="switch" aria-checked="${S.login}"><span class="sw ${S.login ? "on" : ""}"></span>Open at login</button><button class="btn pri" data-a="next" style="margin-left:10px">Start using Opensky</button>`)}`);
+  <div class="sum in d3">${S.voice ? `<span><i class="st ok"></i>Voice ${S.live ? "through " + S.ai : "on " + here()}</span>` : '<button data-a="fixvoice"><i class="st no"></i>Voice is off. <u>Turn on</u></button>'}<span><i class="st ok"></i>${S.ai || "ChatGPT"}</span>${S.os === "win" ? "" : off("ctl") || off("scr") ? `<button data-p="${off("ctl") ? "ctl" : "scr"}"><i class="st no"></i>Screen access is off. <u>Turn on</u></button>` : '<span><i class="st ok"></i>Screen access</span>'}<span><i class="st ok"></i>${keyName()}</span></div>${copy("Tapumo is ready", `Press ${mac() ? "Control" : "Ctrl"} + Space whenever you need it. It’s also in your ${mac() ? "menu bar and Dock" : "tray and taskbar"}.`)}${foot(`<button class="tog" data-a="login" role="switch" aria-checked="${S.login}"><span class="sw ${S.login ? "on" : ""}"></span>Open at login</button><button class="btn pri" data-a="next" style="margin-left:10px">Start using Tapumo</button>`)}`);
         },
         daily(m = "idle") {
           const k = { traymenu: "tray", dockmenu: "dock" }[m];
@@ -3781,7 +4030,7 @@
               dock(
                 sheet(
                   bar("idle", "Ask a follow-up…", { close: "hidden" }),
-                  "You’re <b>$205 over</b> this month. Nearly all of it is groceries and eating out.",
+                  '<div class="long">You’re <b>$205 over</b> this month. Nearly all of it is groceries and eating out.</div>',
                 ),
               );
             },
@@ -3809,7 +4058,7 @@
               dock(
                 sheet(
                   bar("idle"),
-                  `<b style="font-size:var(--size-heading)">Opensky can’t hear you</b><p style="color:var(--color-text-2);margin:4px 0 16px">The microphone was turned off in ${mac() ? "System Settings" : "Windows Settings"}. You can still type.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-m="idle">Type instead</button><button class="btn pri" style="flex:1" data-a="micset">Turn on</button></div>`,
+                  `<b style="font-size:var(--size-heading)">Tapumo can’t hear you</b><p style="color:var(--color-text-2);margin:4px 0 16px">The microphone was turned off in ${mac() ? "System Settings" : "Windows Settings"}. You can still type.</p><div style="display:flex;gap:9px"><button class="btn sec" style="flex:1" data-m="idle">Type instead</button><button class="btn pri" style="flex:1" data-a="micset">Turn on</button></div>`,
                 ),
               ),
             settings: () => dock(PAGES[S.page || "main"]()),
@@ -3829,7 +4078,7 @@
             getting: () =>
               dock(
                 note(
-                  "Getting Opensky 0.10",
+                  "Getting Tapumo 0.10",
                   "You can keep working.",
                   "",
                   '<div class="up1"><i style="width:42%"></i></div>',
@@ -3838,7 +4087,7 @@
             asksless: () =>
               dock(
                 note(
-                  "Opensky asks less now",
+                  "Tapumo asks less now",
                   "It checks with you only when it matters, like before paying or deleting. You can go back to approving every step.",
                   b1("Change", 'data-go="settings:ask"') +
                     b2("OK", 'data-m="idle"'),
@@ -3847,7 +4096,7 @@
             checks: () =>
               dock(
                 note(
-                  "Opensky keeps itself up to date",
+                  "Tapumo keeps itself up to date",
                   "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.",
                   b1("Turn off", 'data-checks="off"') +
                     b2("Keep on", 'data-checks="on"'),
@@ -3856,7 +4105,7 @@
             update: () =>
               dock(
                 note(
-                  "Opensky 0.10 is ready",
+                  "Tapumo 0.10 is ready",
                   "It restarts in a few seconds and keeps your settings.",
                   b1("Later", 'data-m="idle"') + b2("Restart", 'data-m="idle"'),
                 ),
@@ -3864,7 +4113,7 @@
             elsewhere: () =>
               dock(
                 note(
-                  "Opensky 0.10 is available",
+                  "Tapumo 0.10 is available",
                   "This copy can’t update itself. Download the new one.",
                   b1("Later", 'data-m="idle"') +
                     b2("View release", 'data-m="idle"'),
@@ -3920,7 +4169,7 @@
               dock(
                 note(
                   "Did that work?",
-                  "Opensky couldn’t confirm the result. It stopped to avoid a second click.",
+                  "Tapumo couldn’t confirm the result. It stopped to avoid a second click.",
                   b1("Stop", 'data-m="idle"') +
                     b2("Look again", 'data-m="work"'),
                 ),
@@ -3937,7 +4186,7 @@
               dock(
                 note(
                   "No answer, so nothing was sent",
-                  "Opensky waits 24 seconds, then cancels to be safe.",
+                  "Tapumo waits 24 seconds, then cancels to be safe.",
                   b1("Discard", 'data-m="idle"') +
                     b2("Ask me again", 'data-m="approve"'),
                 ),
@@ -3946,7 +4195,7 @@
               go(() =>
                 yesno(
                   "Share this sheet with Sam?",
-                  "Opensky will click “Send” in Google Sheets. Sam will be able to edit.",
+                  "Tapumo will click “Send” in Google Sheets. Sam will be able to edit.",
                   "Cancel",
                   '<div class="pic"><u>Send<span class="ring"></span></u></div>',
                   "Shared with Sam",
@@ -4032,7 +4281,7 @@
         },
       };
       const sheet = (b, x) =>
-        `<div class="glass sheet">${b}<div class="body in">${x}</div></div>`;
+        `<div class="sheet">${b}<div class="body glass in">${x}</div></div>`;
       const note = (h, p, btns = "", extra = "", top = "idle") =>
         sheet(
           bar(top),
@@ -4103,7 +4352,7 @@
             .map((c) => `<span style="--c:${c}"></span>`)
             .join("") +
           (inDock()
-            ? `<button id="dk1" data-a="openbar" aria-label="Opensky in the Dock">${img}</button>`
+            ? `<button id="dk1" data-a="openbar" aria-label="Tapumo in the Dock">${img}</button>`
             : "") +
           '<span style="--c:linear-gradient(#c8d2e0,#8593a8)"></span>';
         for (const e of [$("#tray"), $("#tb"), $("#dk1")])
@@ -4123,10 +4372,10 @@
             `<button data-a="${a}">${l}${x ? `<span>${x}</span>` : ""}</button>`;
         m.innerHTML =
           (k === "tray"
-            ? `<div class="top">${img}<div><b>Opensky</b><small style="--f:${f}">${t}</small></div></div>${off("mic") ? '<button class="fix" data-a="micset">Turn on microphone</button>' : ""}`
+            ? `<div class="top">${img}<div><b>Tapumo</b><small style="--f:${f}">${t}</small></div></div>${off("mic") ? '<button class="fix" data-a="micset">Turn on microphone</button>' : ""}`
             : "") +
           (busy ? it("stop", "Stop") : "") +
-          it("openbar", "Ask Opensky", keyName()) +
+          it("openbar", "Ask Tapumo", keyName()) +
           (S.mode === "listen"
             ? it("stop", "Stop listening")
             : busy || off("mic")
@@ -4136,7 +4385,7 @@
           it("settings", "Settings…", mac() ? "⌘ ," : "") +
           (k === "tray" ? it("upd", "Check for updates") : "") +
           "<hr>" +
-          it("quit", "Quit Opensky", mac() && k === "tray" ? "⌘ Q" : "");
+          it("quit", "Quit Tapumo", mac() && k === "tray" ? "⌘ Q" : "");
         m.hidden = false;
         const b = $(
             k === "tray" ? "#tray" : mac() ? "#dk1" : "#tb",
@@ -4163,7 +4412,7 @@
       }
       function gnome() {
         $("#over").innerHTML =
-          `<div class="sheetbg"><div class="gno"><b>Share your screen</b><p>Opensky wants to see and control your screen.</p><div class="sc1"><button aria-pressed="true"><i></i>Built-in display</button><button aria-pressed="false" disabled style="opacity:.5"><i style="opacity:.4"></i>No second display</button></div><label>Allow Remote Interaction<button class="sw on" id="ri" aria-label="Allow Remote Interaction"></button></label><div class="two">${b1("Cancel", 'data-a="gno"')}${b2("Share", 'data-a="gyes"')}</div></div></div>`;
+          `<div class="sheetbg"><div class="gno"><b>Share your screen</b><p>Tapumo wants to see and control your screen.</p><div class="sc1"><button aria-pressed="true"><i></i>Built-in display</button><button aria-pressed="false" disabled style="opacity:.5"><i style="opacity:.4"></i>No second display</button></div><label>Allow Remote Interaction<button class="sw on" id="ri" aria-label="Allow Remote Interaction"></button></label><div class="two">${b1("Cancel", 'data-a="gno"')}${b2("Share", 'data-a="gyes"')}</div></div></div>`;
         $("#ri").onclick = (e) => {
           e.stopPropagation();
           e.currentTarget.classList.toggle("on");
@@ -4194,8 +4443,7 @@
           e.className = "mk " + k;
           if (k === "pt") {
             e.style.cssText = `left:${x + w * fx}px;top:${y - 5}px`;
-            e.classList.add("up");
-            e.innerHTML = `<span style="bottom:36px;left:0;transform:translateX(-50%)">${t}</span>`;
+            e.innerHTML = `<span style="bottom:38px;left:0;transform:translateX(-50%)">${t}</span>`;
           }
           if (k === "bx") {
             e.style.cssText = `left:${x - 10}px;top:${y - 3}px;width:${w + 20}px;height:${h + 6}px`;
@@ -4213,10 +4461,10 @@
       /* ---------- settings ---------- */
       const sw = (on, k, l) =>
         `<button class="sw ${on ? "on" : ""}" data-flip="${k}" role="switch" aria-checked="${!!on}" aria-label="${l}"></button>`;
-      const line = (a, b, c) =>
-        `<div class="ln"><div>${a}${b ? `<small>${b}</small>` : ""}</div><span class="r">${c}</span></div>`;
-      const link = (a, b, c, attr) =>
-        `<button class="ln" ${attr}><div>${a}${b ? `<small>${b}</small>` : ""}</div><span class="r">${c || ""}${I.go}</span></button>`;
+      const line = (a, b, c, sym) =>
+        `<div class="ln">${tint(sym)}<div>${a}${b ? `<small>${b}</small>` : ""}</div><span class="r">${c}</span></div>`;
+      const link = (a, b, c, attr, sym) =>
+        `<button class="ln" ${attr}>${tint(sym)}<div>${a}${b ? `<small>${b}</small>` : ""}</div><span class="r">${c || ""}${I.go}</span></button>`;
       const pick = (k, l) =>
         l
           .map(
@@ -4227,14 +4475,14 @@
       const seg = (k, l, now) =>
         `<span class="where" role="group">${l.map(([v, t]) => `<button data-seg="${k}:${v}" aria-pressed="${now === v}">${t}</button>`).join("")}</span>`;
       const page = (t, body, back = "main") =>
-        `<div class="glass sheet"><div class="ph2"><button data-pg="${back}" aria-label="Back">${I.back}</button>${t}<button class="x" data-m="idle" aria-label="Close">${I.close}</button></div><div class="set in">${body}</div></div>`;
+        `<div class="sheet"><div class="glass"><div class="ph2"><button data-pg="${back}" aria-label="Back">${I.back}</button>${t}<button class="x" data-m="idle" aria-label="Close">${I.close}</button></div><div class="set in">${body}</div></div></div>`;
       const PAGES = {
         main() {
           const bad = off("mic") || off("ctl") || off("scr");
-          return `<div class="glass sheet">${bar("idle", "", { close: "idle" })}<div class="set in">${link("Your AI", S.ai + ", " + plain(S.model), "", 'data-pg="ai"')}${link("Voice", !S.voice ? "Off" : S.live || (S.ai === "ChatGPT" && S.set.away) ? "Heard by " + S.ai : "Turned into text on " + here(), "", 'data-pg="voice"')}${link("Ask before", ["Moving, sending, buying, deleting", "Every click and keystroke", "Never asks"][S.set.ask || 0], "", 'data-pg="ask"')}${link("Access", bad ? '<span style="color:var(--color-warn)">Something is off</span>' : "Everything is on", "", 'data-pg="access"')}${link("Shortcut", S.set.keys || keyName(), "", 'data-pg="keys"')}${line(
-            "Show Opensky in",
+          return `<div class="sheet">${bar("idle", "", { close: "idle" })}<div class="set glass in"><div class="group">${link("Your AI", S.ai + ", " + plain(S.model), "", 'data-pg="ai"', ["spark", "violet"])}${link("Voice", !S.voice ? "Off" : S.live || (S.ai === "ChatGPT" && S.set.away) ? "Heard by " + S.ai : "Turned into text on " + here(), "", 'data-pg="voice"', ["mic", "pink"])}${link("Ask before", ["Moving, sending, buying, deleting", "Every click and keystroke", "Never asks"][S.set.ask || 0], "", 'data-pg="ask"', ["hand", "orange"])}${link("Access", bad ? '<span style="color:var(--color-warn)">Something is off</span>' : "Everything is on", "", 'data-pg="access"', ["pointer", "blue"])}</div><div class="group">${link("Shortcut", S.set.keys || keyName(), "", 'data-pg="keys"', ["keyboard", "gray"])}${line(
+            "Show Tapumo in",
             "",
-            `<span class="where" role="group" aria-label="Show Opensky in">${[
+            `<span class="where" role="group" aria-label="Show Tapumo in">${[
               ["bar", mac() ? "Menu bar" : "Tray"],
               ["dock", mac() ? "Dock" : "Taskbar"],
               ["both", "Both"],
@@ -4244,7 +4492,8 @@
                   `<button data-w="${v}" aria-pressed="${S.where === v}">${l}</button>`,
               )
               .join("")}</span>`,
-          )}${line("Open at login", "", sw(S.login, "login", "Open at login"))}${link("More", "", `<span>Version 0.9</span>`, 'data-pg="more"')}</div></div>`;
+            ["dock", "blue"],
+          )}${line("Open at login", "", sw(S.login, "login", "Open at login"), ["power", "green"])}</div><div class="group">${link("More", "", `<span>Version 0.9</span>`, 'data-pg="more"', ["more", "gray"])}</div></div></div>`;
         },
         ai() {
           const gpt = S.ai === "ChatGPT",
@@ -4299,7 +4548,7 @@
         voice() {
           return page(
             "Voice",
-            `${line("Voice", S.voice ? "Say it instead of typing" : "You can still type", sw(S.voice, "voice", "Voice"))}${link("Language", ["Automatic", "English", "日本語", "Español", "العربية"][S.set.lang || 0], "", 'data-pg="lang"')}${line("Start listening when Opensky opens", "", sw(S.set.auto !== false, "auto", "Start listening when Opensky opens"))}${
+            `${line("Voice", S.voice ? "Say it instead of typing" : "You can still type", sw(S.voice, "voice", "Voice"))}${link("Language", ["Automatic", "English", "日本語", "Español", "العربية"][S.set.lang || 0], "", 'data-pg="lang"')}${line("Start listening when Tapumo opens", "", sw(S.set.auto !== false, "auto", "Start listening when Tapumo opens"))}${
               S.ai === "ChatGPT"
                 ? line(
                     `Turn speech into text on ${here()}`,
@@ -4343,7 +4592,7 @@
                 "Suggested",
               ],
               ["Every click and keystroke", "Slower. You approve each step."],
-              ["Never", "Opensky acts without checking with you."],
+              ["Never", "Tapumo acts without checking with you."],
             ])}<p class="tip ${a === 2 ? "w" : ""}">${a === 2 ? "A wrong click could send, buy or delete something. Stop still works at any time." : "You can always say or press Stop."}</p>`,
           );
         },
@@ -4356,7 +4605,7 @@
             check(
               "Screen capture",
               off
-                ? "Turn on screen access and reopen Opensky."
+                ? "Turn on screen access and reopen Tapumo."
                 : "The test picture was discarded.",
               !off,
             ) +
@@ -4391,7 +4640,7 @@
               .map((x) => `<b>${x}</b>`)
               .join(
                 "",
-              )}</div><p class="tip" style="text-align:center">Opens and hides Opensky from any app.</p><div class="two" style="padding:6px 0 8px">${b1("Change", 'data-pg="keysrec"')}</div>`,
+              )}</div><p class="tip" style="text-align:center">Opens and hides Tapumo from any app.</p><div class="two" style="padding:6px 0 8px">${b1("Change", 'data-pg="keysrec"')}</div>`,
           );
         },
         keysrec() {
@@ -4411,7 +4660,7 @@
         more() {
           return page(
             "More",
-            `${link("What you can say", "Quick commands that skip your AI", "", 'data-pg="cmds"')}${link("Instructions", "How Opensky should work with you", "", 'data-pg="inst"')}${line("One window only", S.set.one ? "Focus the window, open the bar with your shortcut and type “use this window”." : "Keep other windows out of view.", sw(S.set.one, "one", "One window only"))}${line("Slower mouse", "So you can follow along", sw(S.set.slow, "slow", "Slower mouse"))}${line("Share button names", "Helps your AI find things. Names can include private text.", sw(S.set.names, "names", "Share button names"))}${link("Updates", "Up to date", "", 'data-pg="upd"')}${link("Set up again", "", "", 'data-go="welcome"')}`,
+            `${link("What you can say", "Quick commands that skip your AI", "", 'data-pg="cmds"')}${link("Instructions", "How Tapumo should work with you", "", 'data-pg="inst"')}${line("One window only", S.set.one ? "Focus the window, open the bar with your shortcut and type “use this window”." : "Keep other windows out of view.", sw(S.set.one, "one", "One window only"))}${line("Slower mouse", "So you can follow along", sw(S.set.slow, "slow", "Slower mouse"))}${line("Share button names", "Helps your AI find things. Names can include private text.", sw(S.set.names, "names", "Share button names"))}${link("Updates", "Up to date", "", 'data-pg="upd"')}${link("Set up again", "", "", 'data-go="welcome"')}`,
           );
         },
         cmds() {
@@ -4444,14 +4693,14 @@
         upd() {
           return page(
             "Updates",
-            `${line("Opensky 0.9", "Checked today", '<span style="color:var(--color-ok)">Up to date</span>')}${line("Update automatically", "", sw(S.set.daily !== false, "daily", "Update automatically"))}<div class="two" style="padding:10px 0 8px">${b1("Check now", 'data-a="upd"')}</div>`,
+            `${line("Tapumo 0.9", "Checked today", '<span style="color:var(--color-ok)">Up to date</span>')}${line("Update automatically", "", sw(S.set.daily !== false, "daily", "Update automatically"))}<div class="two" style="padding:10px 0 8px">${b1("Check now", 'data-a="upd"')}</div>`,
             "more",
           );
         },
       };
       function browser() {
         $("#over").innerHTML =
-          `<div class="sheetbg"><div class="browser"><div class="tb"><i></i><i></i><i></i><span>Your browser</span></div><div class="pg"><h2>Connect Opensky to ChatGPT?</h2><p>Sign-in happens on OpenAI’s own page.<br>Opensky never sees your password.</p><button data-a="signed">Approve</button><button data-a="nosign" style="background:none;color:#56637a;margin-top:6px">Cancel</button></div></div></div>`;
+          `<div class="sheetbg"><div class="browser"><div class="tb"><i></i><i></i><i></i><span>Your browser</span></div><div class="pg"><h2>Connect Tapumo to ChatGPT?</h2><p>Sign-in happens on OpenAI’s own page.<br>Tapumo never sees your password.</p><button data-a="signed">Approve</button><button data-a="nosign" style="background:none;color:#56637a;margin-top:6px">Cancel</button></div></div></div>`;
       }
       function coach(h, p, b, done) {
         const c = $("#coach");
@@ -4605,6 +4854,12 @@
           "DeepSeek",
           [["DeepSeek Flash", "Sees your screen, and answers quickly."]],
         ],
+        [
+          /^gsk_/,
+          "Groq",
+          [["Qwen3.8 27B", "Sees your screen, and answers quickly."]],
+        ],
+        [/^$/, "Agnes AI", [["Agnes 3.0 Flash", "Agnes AI’s quick model."]]],
       ];
       let mlist = [];
       function models(l) {
@@ -4640,8 +4895,8 @@
         }
         $("#kb").innerHTML =
           v.startsWith("sk-") && v.length > 8
-            ? `<div class="from">A few services use keys like this. Which one is yours from?<div class="chips">${["OpenAI", "DeepSeek"].map((n) => `<button data-from="${n}">${n}</button>`).join("")}</div></div>`
-            : `<div class="from">${v.length > 8 ? "Opensky doesn’t recognize this key. It works with keys from" : "Works with keys from"}<div class="chips">${["OpenAI", "Google", "OpenRouter", "Vercel", "DeepSeek", "TrustedRouter"].map((n) => `<span>${n}</span>`).join("")}</div></div>`;
+            ? `<div class="from">A few services use keys like this. Which one is yours from?<div class="chips">${["OpenAI", "DeepSeek", "Agnes AI"].map((n) => `<button data-from="${n}">${n}</button>`).join("")}</div></div>`
+            : `<div class="from">${v.length > 8 ? "Tapumo doesn’t recognize this key. It works with keys from" : "Works with keys from"}<div class="chips">${["OpenAI", "Google", "OpenRouter", "Vercel", "DeepSeek", "TrustedRouter", "Groq", "Agnes AI"].map((n) => `<span>${n}</span>`).join("")}</div></div>`;
       }
       function addr() {
         const u = $("#u").value.trim(),
@@ -4782,7 +5037,7 @@
             )
             .join(
               "",
-            )}${mic ? `<button class="app ask2" data-a="micon">${img}Opensky<span class="sw" id="nsw"></span></button>` : ""}</div></div></div><div class="helper glass">${mic ? `<div class="tile" style="cursor:default">${img}</div>` : `<button class="tile" id="tile" aria-label="Add Opensky to the list">${img}<span class="gh">${img}</span></button>`}<div><b id="ht">${mic ? "Turn on Opensky in the list" : "Drag Opensky into the list"}</b><p id="hp">${mic ? "Opensky will notice and carry on." : `This turns on “${T[2]}”. Your Mac may ask for Touch ID.`}</p></div><button class="link" data-a="nosys">Not now</button>${mic ? "" : `<span class="pips"><i class="${S.perm.ctl ? "on" : ""}"></i><i class="${S.perm.scr ? "on" : ""}"></i></span>`}</div></div>`;
+            )}${mic ? `<button class="app ask2" data-a="micon">${img}Tapumo<span class="sw" id="nsw"></span></button>` : ""}</div></div></div><div class="helper glass">${mic ? `<div class="tile" style="cursor:default">${img}</div>` : `<button class="tile" id="tile" aria-label="Add Tapumo to the list">${img}<span class="gh">${img}</span></button>`}<div><b id="ht">${mic ? "Turn on Tapumo in the list" : "Drag Tapumo into the list"}</b><p id="hp">${mic ? "Tapumo will notice and carry on." : `This turns on “${T[2]}”. Your Mac may ask for Touch ID.`}</p></div><button class="link" data-a="nosys">Not now</button>${mic ? "" : `<span class="pips"><i class="${S.perm.ctl ? "on" : ""}"></i><i class="${S.perm.scr ? "on" : ""}"></i></span>`}</div></div>`;
         if (mic) return;
         const t = $("#tile");
         let s = null;
@@ -4842,7 +5097,7 @@
         $(".helper .link").style.visibility = "hidden";
         $("#ls").insertAdjacentHTML(
           "beforeend",
-          `<div class="app new">${img}Opensky<span class="sw" id="nsw"></span></div>`,
+          `<div class="app new">${img}Tapumo<span class="sw" id="nsw"></span></div>`,
         );
         await sleep(420);
         $("#nsw").classList.add("on");
@@ -4852,7 +5107,7 @@
         $("#ht").textContent = all ? "All set" : "That’s on";
         $("#hp").textContent =
           k === "scr"
-            ? "Opensky reopens itself and picks up where you were."
+            ? "Tapumo reopens itself and picks up where you were."
             : S.step === "access" && !all
               ? "Opening the second list."
               : "Taking you back.";
@@ -4874,13 +5129,11 @@
         S.sub = sub;
         $("#over").innerHTML = "";
         hideCur();
-        const s = STEPS.find((x) => x[0] === id),
-          d = onDesk();
+        const d = onDesk();
         if (id === "ready") S.dark = false;
         $("#coach").hidden = true;
         $("#daily").classList.toggle("dark", !!S.dark && id === "practice");
         $("#desk").innerHTML = "";
-        altTo = s[2];
         $("#win").classList.remove("back");
         $("#win").classList.toggle("gone", d);
         $("#win").inert = d;
@@ -4892,13 +5145,12 @@
           menu();
         }
         places();
-        $("#win").classList.toggle("bright", id === "ready");
         if (id !== "practice") dock();
         if (id === "welcome") {
           S.perm = {};
           S.voice = true;
         }
-        rail();
+        steps();
         V[id]();
         $$("#jump button").forEach((b) =>
           b.setAttribute("aria-pressed", b.dataset.s === id),
@@ -4916,23 +5168,11 @@
         const t = l[i + n];
         if (t) show(t[0], t[0] === "practice" && n < 0 ? 2 : 0);
       }
-      function rail() {
-        const l = list().filter((x) => x[0] !== "daily"),
-          i = Math.max(
-            0,
-            l.findIndex((x) => x[0] === S.step),
-          ),
-          n = l.length - 1;
-        let h = "";
-        for (let k = 0; k <= n * 4; k++) {
-          const p = k / (n * 4);
-          h += `<i class="tick ${k % 4 ? "" : "maj"} ${p <= i / n ? "done" : ""}" style="top:${(1 - p) * 368}px"></i>`;
-        }
-        const old = $("#needle")?.style.top;
-        $("#rail").innerHTML =
-          h + `<i id="needle" style="top:${old || 368}px"></i>`;
-        void $("#needle").offsetWidth;
-        $("#needle").style.top = (1 - i / n) * 368 - 0.7 + "px";
+      function steps() {
+        const l = list().filter((x) => x[0] !== "daily");
+        $("#steps").innerHTML = l
+          .map((x) => `<i${x[0] === S.step ? ' class="now"' : ""}></i>`)
+          .join("");
       }
       const A = {
         gyes() {
@@ -4976,7 +5216,7 @@
             return V.listen();
           }
           $("#over").innerHTML =
-            `<div class="sheetbg"><div class="alert" role="dialog">${img}<b>“Opensky” would like to access the microphone.</b><p>Opensky listens while voice control is active.</p><div><button data-a="nomic">Don’t Allow</button><button class="y" data-a="mic1">Allow</button></div></div></div>`;
+            `<div class="sheetbg"><div class="alert" role="dialog">${img}<b>“Tapumo” would like to access the microphone.</b><p>Tapumo listens while voice control is active.</p><div><button data-a="nomic">Don’t Allow</button><button class="y" data-a="mic1">Allow</button></div></div></div>`;
         },
         nomic() {
           S.perm.mic = false;
@@ -5072,7 +5312,7 @@
             $("#nsw").classList.add("on");
             S.perm.mic = true;
             S.voice = true;
-            $("#ht").textContent = "Opensky can hear you";
+            $("#ht").textContent = "Tapumo can hear you";
             $("#hp").textContent = "Taking you back.";
             await sleep(1200);
             closeSys();
@@ -5316,7 +5556,7 @@
       $("#jump").innerHTML = STEPS.map(
         (s) => `<button data-s="${s[0]}">${s[1]}</button>`,
       ).join("");
-      /* Every screen in Opensky. DESIGN.md, the pictures and the tests are built from this list. */
+      /* Every screen in Tapumo. DESIGN.md, the pictures and the tests are built from this list. */
       const press = (q) => {
         const e = $(q);
         if (!e) throw Error("No " + q);
@@ -5355,7 +5595,7 @@
             [
               "welcome",
               "Welcome",
-              "Shows what Opensky does before asking for anything.",
+              "Shows what Tapumo does before asking for anything.",
               () => at("welcome"),
             ],
             [
@@ -5430,7 +5670,7 @@
             [
               "chatgpt",
               "ChatGPT: sign in",
-              "Opensky installs the connector, then opens the browser.",
+              "Tapumo installs the connector, then opens the browser.",
               async () => {
                 at("ai");
                 A.chatgpt();
@@ -5479,7 +5719,7 @@
                 A.local();
                 $("#view h1").textContent = "The download stopped";
                 $("#view .sub").textContent =
-                  "The connection dropped. Opensky kept the first 1.1 GB and can carry on from there.";
+                  "The connection dropped. Tapumo kept the first 1.1 GB and can carry on from there.";
                 $("#d").className = "st no";
                 $("#p").style.width = "58%";
                 $("#dr").textContent = "1.1 of 1.9 GB";
@@ -5536,7 +5776,7 @@
             [
               "key-which",
               "API key: which service?",
-              "Asks only when the key could be from two places.",
+              "Asks only when the key could be from several places.",
               () => {
                 at("ai");
                 A.key();
@@ -5614,7 +5854,7 @@
             ],
             [
               "access-drag",
-              "Drag Opensky into the list",
+              "Drag Tapumo into the list",
               "A helper floats under System Settings.",
               () => {
                 at("access");
@@ -5729,7 +5969,7 @@
             [
               "bar-listening",
               "Listening",
-              "The ridge follows the voice.",
+              "The glass moves with the voice.",
               () => mode("listen"),
             ],
             [
@@ -5741,7 +5981,7 @@
             [
               "bar-pointer",
               "Its own pointer",
-              "Opensky shows where it acts. Your mouse stays yours.",
+              "Tapumo shows where it acts. Your mouse stays yours.",
               async () => {
                 mode("work");
                 await cur($("#over1"), 0.5, 0.5);
@@ -5768,7 +6008,7 @@
             [
               "bar-recording",
               "Recording",
-              "The only red in Opensky.",
+              "The only red in Tapumo.",
               () => mode("rec"),
             ],
             [
@@ -5844,7 +6084,7 @@
             [
               "mark-label",
               "Pointer",
-              "Opensky’s own arrow. Never covers the target.",
+              "Tapumo’s own arrow. Never covers the target.",
               () => mode("label"),
             ],
             ["mark-box", "Box", "For an area.", () => mode("box")],
@@ -6063,7 +6303,7 @@
             [
               "menu-taskbar",
               "Windows taskbar menu",
-              "For people who keep Opensky on the taskbar.",
+              "For people who keep Tapumo on the taskbar.",
               () => mode("dockmenu"),
               "win",
             ],
@@ -6075,7 +6315,7 @@
             [
               "off-mic",
               "Pressed Don’t Allow",
-              "The Mac won’t ask again, so Opensky opens the switch.",
+              "The Mac won’t ask again, so Tapumo opens the switch.",
               () => {
                 at("voice");
                 press("[data-a=askmic]");
@@ -6086,7 +6326,7 @@
             [
               "off-mic-settings",
               "Microphone switch",
-              "Opensky notices and carries on.",
+              "Tapumo notices and carries on.",
               () => {
                 at("voice");
                 S.perm.mic = false;
@@ -6214,7 +6454,7 @@
             [
               "update-daily",
               "Automatic updates",
-              "Names GitHub before Opensky contacts it for the first time.",
+              "Names GitHub before Tapumo contacts it for the first time.",
               () => mode("checks"),
             ],
             [
@@ -6360,8 +6600,6 @@
         $("#ctrl").style.maxWidth = 800 * scale + "px";
         $("#stage").style.transform = `scale(${scale})`;
         const r = Math.min(2.5, scale * devicePixelRatio);
-        scene.width = 720 * r;
-        scene.height = 600 * r;
         if (onDesk()) paper();
       }
       addEventListener("resize", fit);

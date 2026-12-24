@@ -1,14 +1,16 @@
 [← ভাষাসমূহ](README.md) · বাংলা · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
-# Opensky — OpenAI Skydive-এর সেরা ওপেন সোর্স বিকল্প
+# Tapumo — OpenAI Skydive-এর সেরা ওপেন সোর্স বিকল্প
 
-**Opensky হলো macOS, Windows ও Linux-এর জন্য বিনামূল্যের AI ডেস্কটপ এজেন্ট।** মুখে বলে বা লিখে এটিকে দিয়ে অ্যাপ খুলুন, বিভিন্ন উইন্ডোতে ক্লিক করুন বা লেখা টাইপ করান। Codex দিয়ে [ChatGPT](#connections) অথবা সরাসরি [Gemini Live](#connections) ব্যবহার করুন। অফলাইনে কাজ করতে বেছে নিন [Ollama](#local) ও [Whisper](#local)।
+**Tapumo হলো macOS, Windows ও Linux-এর জন্য বিনামূল্যের AI ডেস্কটপ এজেন্ট।** মুখে বলে বা লিখে এটিকে দিয়ে অ্যাপ খুলুন, বিভিন্ন উইন্ডোতে ক্লিক করুন বা লেখা টাইপ করান। Codex দিয়ে [ChatGPT](#connections) অথবা সরাসরি [Gemini Live](#connections) ব্যবহার করুন। অফলাইনে কাজ করতে বেছে নিন [Ollama](#local) ও [Whisper](#local)।
 
-**[ডাউনলোড](#download)** · [কথা বলে কেনাকাটা · ৩৩ সেকেন্ড](https://saadkamal.github.io/opensky/#demo) · [দ্রুত শুরু](#quick-start) · [Opensky ও OpenAI Skydive-এর তুলনা](#compare)
+Tapumo তৈরি হয়েছে Saad Kamal-এর [Opensky](https://github.com/saadkamal/opensky) থেকে। ডেমো ভিডিওগুলোতে Opensky দেখা যায়।
+
+**[ডাউনলোড](#download)** · [কথা বলে কেনাকাটা · ৩৩ সেকেন্ড](https://saadkamal.github.io/opensky/#demo) · [দ্রুত শুরু](#quick-start) · [Tapumo ও OpenAI Skydive-এর তুলনা](#compare)
 
 <p align="center">
   <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="কথা বলে কেনাকাটা · ৩৩ সেকেন্ড"></a>
@@ -22,17 +24,11 @@
 
 ## ডাউনলোড
 
-[Opensky 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+**Tapumo-র কোনো তৈরি ইনস্টলার এখনও নেই।** [সোর্স কোড থেকে তৈরি](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-ট্রে থেকে অথবা **Settings → More → Updates**-এ আপডেট খুঁজুন। Opensky দিনে একবার GitHub থেকে নতুন সংস্করণ নামায় এবং আপনি এটি বন্ধ করলে ইনস্টল করে। `tar.gz` নিজে আপডেট করুন।
+ট্রে থেকে অথবা **Settings → More → Updates**-এ আপডেট খুঁজুন। Tapumo দিনে একবার GitHub থেকে নতুন সংস্করণ নামায় এবং আপনি এটি বন্ধ করলে ইনস্টল করে। `tar.gz` নিজে আপডেট করুন।
 
-| OS | ডাউনলোড | ইনস্টল |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.9.11 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.zip) | DMG খুলে Opensky-কে **Applications** ফোল্ডারে টেনে আনুন। |
-| Windows · x64 · 0.9.11 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64.zip) | ইনস্টলার চালান। ZIP নিলে পুরো ফোল্ডারটি বের করে `Opensky.exe` চালান। |
-| Linux · x64 · 0.9.11 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.tar.gz) | AppImage চালাতে `chmod +x Opensky-0.9.11-linux-x64.AppImage && ./Opensky-0.9.11-linux-x64.AppImage`. **tar.gz** · [ডেস্কটপ টুল](../linux.md) ইনস্টল করে আর্কাইভ খুলুন, তারপর `./opensky` চালান। |
-
-Mac ও Windows-এর ডাউনলোডে ডিজিটাল স্বাক্ষর আছে। Apple Mac অ্যাপ এবং ডিস্ক ইমেজ নোটারাইজ করেছে। Omarchy / Hyprland-এ শুধু একটি ডিসপ্লে চালু রাখুন। X11-এ `xdotool` লাগে।
+Omarchy / Hyprland-এ শুধু একটি ডিসপ্লে চালু রাখুন। X11-এ `xdotool` লাগে।
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 
@@ -50,18 +46,18 @@ Mac ও Windows-এর ডাউনলোডে ডিজিটাল স্ব�
 
 ## দ্রুত শুরু
 
-1. Opensky খুলে সেটআপ অনুসরণ করুন। এটি মাইক্রোফোন পরীক্ষা করে, AI বেছে নিতে সাহায্য করে এবং দরকারি অনুমতি চায়।
+1. Tapumo খুলে সেটআপ অনুসরণ করুন। এটি মাইক্রোফোন পরীক্ষা করে, AI বেছে নিতে সাহায্য করে এবং দরকারি অনুমতি চায়।
 2. অ্যাকাউন্ট নেই? **Decide later** বেছে নিয়ে সেটআপ শেষ করুন। তারপর বারে `label স্বাগতম` লিখে <kbd>Enter</kbd> চাপুন। অল্প সময়ের জন্য একটি লেবেল দেখা যাবে। [`open downloads`](../commands.md) আপনার ডাউনলোড ফোল্ডার খোলে।
-3. কিছু পাঠানো, কেনা, মোছা, সরানো বা রেকর্ড করার আগে Opensky জিজ্ঞাসা করে। **Allow** চাপুন বা বলুন। টাকা দিতে বা মুছতে ক্লিক করতে হবে বা কী চাপতে হবে।
+3. কিছু পাঠানো, কেনা, মোছা, সরানো বা রেকর্ড করার আগে Tapumo জিজ্ঞাসা করে। **Allow** চাপুন বা বলুন। টাকা দিতে বা মুছতে ক্লিক করতে হবে বা কী চাপতে হবে।
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Tapumo**
 
 Mac ও Windows-এ ভয়েস সঙ্গেই থাকে। সেখানে আপনার কথা ডিফল্টভাবে আপনার কম্পিউটারেই লেখায় রূপান্তরিত হয়। লাইভ কথোপকথনে আপনার কণ্ঠ সেই AI-এর কাছে যায়। **Turn speech into text on this computer** বন্ধ থাকলে ChatGPT-ও সরাসরি আপনার কথা শোনে, Linux-এ শুরুতে এটি বন্ধই থাকে। কথা বলার আগে **Settings → Voice** দেখে নিন। মাইক্রোফোন বন্ধ থাকলে **Settings → Access** খুলুন।
 
 > [!IMPORTANT]
-> বার বা ট্রের **Stop** চাপলেই সেশন শেষ। গ্লোবাল শর্টকাট থাকলে কাজ থামাতে <kbd>Esc</kbd> চাপুন এবং এক সেকেন্ডের মধ্যে আবার চাপলে বার লুকাবে। Hyprland-এ `opensky --stop`-এর জন্য <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> বাঁধতে পারেন। **আপনি চুপ থাকলেও Gemini Live ও MiniCPM Live মাইক আর নির্বাচিত স্ক্রিন শেয়ার করতে থাকে।** MiniCPM এই কম্পিউটারেই প্রক্রিয়া করে। **Start listening when Opensky opens** চালু থাকলে বার খোলার সঙ্গে শেয়ার শুরু হয়। ব্যক্তিগত উইন্ডো বন্ধ রাখুন, কাজ দেখুন। **Stop** হয়ে যাওয়া ক্লিক বা টাইপ ফিরিয়ে দিতে পারে না।
+> বার বা ট্রের **Stop** চাপলেই সেশন শেষ। গ্লোবাল শর্টকাট থাকলে কাজ থামাতে <kbd>Esc</kbd> চাপুন এবং এক সেকেন্ডের মধ্যে আবার চাপলে বার লুকাবে। Hyprland-এ `tapumo --stop`-এর জন্য <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> বাঁধতে পারেন। **আপনি চুপ থাকলেও Gemini Live ও MiniCPM Live মাইক আর নির্বাচিত স্ক্রিন শেয়ার করতে থাকে।** MiniCPM এই কম্পিউটারেই প্রক্রিয়া করে। **Start listening when Tapumo opens** চালু থাকলে বার খোলার সঙ্গে শেয়ার শুরু হয়। ব্যক্তিগত উইন্ডো বন্ধ রাখুন, কাজ দেখুন। **Stop** হয়ে যাওয়া ক্লিক বা টাইপ ফিরিয়ে দিতে পারে না।
 
-[Opensky · Security](../../SECURITY.md)
+[Tapumo · Security](../../SECURITY.md)
 
 ### বাংলায় ব্যবহার
 
@@ -69,11 +65,11 @@ Mac ও Windows-এ ভয়েস সঙ্গেই থাকে। সেখ
 
 [**Language**](../screenshots/settings-voice.png) · [Whisper](../local.md#add-voice-with-whisper) · [`phrases.json`](../../app/phrases.json)
 
-## Opensky-এর পর্দা
+## Tapumo-এর পর্দা
 
-| **Ask Opensky** | **Settings** |
+| **Ask Tapumo** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Tapumo](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -81,9 +77,9 @@ Mac ও Windows-এ ভয়েস সঙ্গেই থাকে। সেখ
 
 <a id="compare"></a>
 
-## Opensky ও OpenAI Skydive-এর তুলনা
+## Tapumo ও OpenAI Skydive-এর তুলনা
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Tapumo | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | ডাউনলোড | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | সংযোগ ও মডেল বাছাই | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -93,9 +89,9 @@ Mac ও Windows-এ ভয়েস সঙ্গেই থাকে। সেখ
 
 **ইন্টারনেট ছাড়া কি মুখে বলে কাজ করা যায়?** হ্যাঁ। **Keep it on this Mac** / **this PC** — একবার 1.9 GB ডাউনলোডের পর ব্যক্তিগত ও বিনামূল্যে। [নিজের কম্পিউটারে চালান](#local)
 
-**Opensky-কে কী বলতে পারি?** “মাইক বন্ধ করার বোতামটা দেখাও।”
+**Tapumo-কে কী বলতে পারি?** “মাইক বন্ধ করার বোতামটা দেখাও।”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Tapumo vs. OpenAI Skydive (English)](../../README.md#tapumo-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -105,7 +101,7 @@ Mac ও Windows-এ ভয়েস সঙ্গেই থাকে। সেখ
 | --- | --- |
 | **Use ChatGPT** | আপনার ChatGPT প্ল্যান ব্যবহার করে। |
 | **Keep it on this Mac** / **this PC** | একবার 1.9 GB ডাউনলোডের পর ব্যক্তিগত ও বিনামূল্যে। |
-| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
+| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter · Groq · Agnes AI |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
 
 | **Use an API key** | **Model** | **Live conversation** |
@@ -116,8 +112,10 @@ Mac ও Windows-এ ভয়েস সঙ্গেই থাকে। সেখ
 | [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | `openai/gpt-6.1-terra` | – |
 | [DeepSeek API](https://platform.deepseek.com/api_keys) | `deepseek-flash` | – |
 | [TrustedRouter API](https://trustedrouter.com/console/api-keys) | `anthropic/claude-haiku-5.5` | – |
+| [Groq API](https://console.groq.com/keys) | `qwen/qwen3.8-27b` | – |
+| [Agnes AI API](https://platform.agnes-ai.com/settings/apiKeys) | `agnes-3.0-flash` | – |
 
-`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `OPENAI_API_KEY`
+`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `GROQ_API_KEY` · `AGNES_API_KEY` · `OPENAI_API_KEY`
 
 [What leaves your computer? (English)](../../SECURITY.md#what-leaves-your-computer)
 
@@ -143,7 +141,7 @@ npm run opensky -- whisper
 
 কখন পর্দার ছবি নেওয়া হয়, কয়েকটি মডেল একই চেকবক্স কেন মিস করেছিল এবং লাইভ অডিও ও ভিডিওতে কী দেখেছি, তা লিখেছি। [প্রকৌশল নিবন্ধ](https://saadkamal.github.io/opensky/inside-opensky/)
 
-Skydive কাজের মধ্যেও দেখে ও শোনে। পুরো ডেস্কটপ সেশনের জন্য OpenAI-এর পাবলিক API খুঁজে পাইনি। Gemini Live কাজ চলাকালে আপডেট পাঠাতে পারে, ভিডিও সর্বোচ্চ প্রতি সেকেন্ডে এক ফ্রেম। Opensky আগে অন্তর্নির্মিত নির্দেশ মেলায়, দরকার হলে পর্দা ধরে।
+Skydive কাজের মধ্যেও দেখে ও শোনে। পুরো ডেস্কটপ সেশনের জন্য OpenAI-এর পাবলিক API খুঁজে পাইনি। Gemini Live কাজ চলাকালে আপডেট পাঠাতে পারে, ভিডিও সর্বোচ্চ প্রতি সেকেন্ডে এক ফ্রেম। Tapumo আগে অন্তর্নির্মিত নির্দেশ মেলায়, দরকার হলে পর্দা ধরে।
 
 পরীক্ষায় কথার মাঝখানে নকল ডেস্কটপ নীল থেকে লাল করেছিলাম। আটবারই লাল বলেছে। Gemini 4 Live ও Gemini 3.8 Live সংযোগের মধ্যক 0.83 ও 3.47 সেকেন্ড, কথা শেষ থেকে প্রথম কাজের অনুরোধে 1.31 ও 1.16 সেকেন্ড। কৃত্রিম কণ্ঠ ও আসল API দিয়ে মাপা হয়েছে, ক্লিক বা টাইপের আগে সময় ধরা বন্ধ হয়েছে।
 
@@ -165,7 +163,7 @@ MiniCPM Live প্রস্তুত অবস্থায় ছয়বা�
 
 ## খরচ
 
-Opensky বিনামূল্যে। স্থানীয় মডেল ও অন্তর্নির্মিত নির্দেশে API ফি নেই। ChatGPT Codex বরাদ্দ ব্যবহার করে। মার্কিন ডলারের হিসাবে প্রতি ঘণ্টায় 6 সেকেন্ডের 30টি নির্দেশ, প্রতিটিতে একটি কাজ ও পরের উত্তর, প্রতি তিনটিতে নতুন সেশন ধরা হয়েছে। Gemini Live-এর দুই হিসাবে নির্দেশ সমান, শেয়ারের সময় আলাদা।
+Tapumo বিনামূল্যে। স্থানীয় মডেল ও অন্তর্নির্মিত নির্দেশে API ফি নেই। ChatGPT Codex বরাদ্দ ব্যবহার করে। মার্কিন ডলারের হিসাবে প্রতি ঘণ্টায় 6 সেকেন্ডের 30টি নির্দেশ, প্রতিটিতে একটি কাজ ও পরের উত্তর, প্রতি তিনটিতে নতুন সেশন ধরা হয়েছে। Gemini Live-এর দুই হিসাবে নির্দেশ সমান, শেয়ারের সময় আলাদা।
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,9 +188,9 @@ Opensky বিনামূল্যে। স্থানীয় মডেল 
 
 ## সমস্যা হলে
 
-Mac ও Windows-এ ভয়েস সঙ্গেই থাকে। সেখানে আপনার কথা ডিফল্টভাবে আপনার কম্পিউটারেই লেখায় রূপান্তরিত হয়। লাইভ কথোপকথনে আপনার কণ্ঠ সেই AI-এর কাছে যায়। **Turn speech into text on this computer** বন্ধ থাকলে ChatGPT-ও সরাসরি আপনার কথা শোনে, Linux-এ শুরুতে এটি বন্ধই থাকে। কথা বলার আগে **Settings → Voice** দেখে নিন। মাইক্রোফোন বন্ধ থাকলে **Settings → Access** খুলুন। [GitHub Issues](https://github.com/saadkamal/opensky/issues)
+Mac ও Windows-এ ভয়েস সঙ্গেই থাকে। সেখানে আপনার কথা ডিফল্টভাবে আপনার কম্পিউটারেই লেখায় রূপান্তরিত হয়। লাইভ কথোপকথনে আপনার কণ্ঠ সেই AI-এর কাছে যায়। **Turn speech into text on this computer** বন্ধ থাকলে ChatGPT-ও সরাসরি আপনার কথা শোনে, Linux-এ শুরুতে এটি বন্ধই থাকে। কথা বলার আগে **Settings → Voice** দেখে নিন। মাইক্রোফোন বন্ধ থাকলে **Settings → Access** খুলুন। [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
 
-[Linux / Omarchy](../linux.md) · [`opensky.lua`](../../packaging/omarchy/opensky.lua) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -203,7 +201,7 @@ Codex-এ [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-
 Node.js 24 ও npm ব্যবহার করুন। Linux-এ আগে [ডেস্কটপ টুল](../linux.md) বসান।
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
+git clone https://github.com/arthurwang110505-debug/opensky.git
 cd opensky
 npm ci
 npm start
@@ -213,6 +211,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-Opensky স্বাধীন প্রকল্প। [MIT লাইসেন্সে](../../LICENSE) ব্যবহার, পরিবর্তন ও ফর্ক করা যায়। Opensky অ্যাকাউন্ট বা ব্যক্তিগত সার্ভার লাগে না। তৃতীয় পক্ষের মডেল ও পরিষেবার নিজস্ব শর্ত আছে। [পরীক্ষার কৃতিত্ব](../../demo/README.md#credits)।
+Tapumo স্বাধীন প্রকল্প। [MIT লাইসেন্সে](../../LICENSE) ব্যবহার, পরিবর্তন ও ফর্ক করা যায়। Tapumo অ্যাকাউন্ট বা ব্যক্তিগত সার্ভার লাগে না। তৃতীয় পক্ষের মডেল ও পরিষেবার নিজস্ব শর্ত আছে। [পরীক্ষার কৃতিত্ব](../../demo/README.md#credits)।
 
 © 2026 Saad Kamal

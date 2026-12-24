@@ -237,16 +237,8 @@ test("README animations and play previews link to their own players", () => {
 });
 
 test("translated READMEs keep installation, provider and support details current", () => {
-  const downloads = (page) =>
-    new Set(
-      page.match(
-        /https:\/\/github\.com\/saadkamal\/opensky\/releases\/download\/[^)\s"]+/g,
-      ),
-    );
-  const expected = downloads(
-    readFileSync(join(root, "../../README.md"), "utf8"),
-  );
-  assert.ok(expected.size > 0);
+  const { repository } = require("../package.json");
+  const source = "git clone " + repository.url.replace(/^git\+/, "");
   const providers = {
     gemini: "Google AI Studio",
     routerlive: "OpenRouter",
@@ -256,7 +248,9 @@ test("translated READMEs keep installation, provider and support details current
   };
   for (const file of guides) {
     const page = readFileSync(join(root, file), "utf8");
-    assert.deepEqual(downloads(page), expected, file);
+    assert.ok(page.includes(source), file);
+    // Nothing is published yet, so no guide may link to an installer.
+    assert.doesNotMatch(page, /\/releases\/download\//, file);
     for (const term of [
       "Settings → More → Updates",
       "npm ci",
@@ -279,7 +273,7 @@ test("translated READMEs keep installation, provider and support details current
       "Settings → Preferences",
       "Skip for now",
       "Check for Updates",
-      "Show Opensky",
+      "Show Tapumo",
       "**Refresh**",
       "Listen automatically",
     ])

@@ -35,25 +35,25 @@ video.muted = true;
 
 // The window is transparent, so it must never be larger than what is drawn.
 // Grow it before the bar grows and shrink it after, or the edges are cut off.
-let size = { width: 240, height: 42 },
+let size = { width: 240, height: 82 },
   shrink;
 const measure = document.createElement("canvas").getContext("2d");
-function wantedWidth() {
-  if (!$("sheet").hidden || !$("settings").hidden) return 352;
+function pillWidth() {
   // Pointing at the bar shows Settings in the field's room. Growing from the
   // center would move the microphone out from under the pointer.
   if (mode === "idle" && (!hint || input.value)) return input.value ? 320 : 240;
-  if (mode === "listening" && !said) return 190;
-  const style = getComputedStyle(input);
+  const style = getComputedStyle(mode === "idle" ? input : $("words"));
   measure.font = style.font || style.fontSize + " sans-serif";
-  const extra = { listening: 180, paused: 88 + $("carry").offsetWidth };
-  return Math.min(
-    400,
-    Math.max(
-      220,
-      Math.ceil(measure.measureText(said || hint).width) + (extra[mode] || 118),
-    ),
-  );
+  // The room around the words: the ends, the gaps and what's on the right.
+  const extra = {
+    recording: 76,
+    paused: (voice ? 64 : 30) + $("carry").offsetWidth,
+  };
+  const words = $("words").textContent || hint;
+  const wanted =
+    Math.ceil(measure.measureText(words).width) + (extra[mode] || 56);
+  // A hint is in the field, so it needs room for Settings too.
+  return Math.min(400, hint ? Math.max(240, wanted + 34) : wanted);
 }
 function resize(width, height) {
   if (width === size.width && height === size.height) return;
@@ -62,7 +62,10 @@ function resize(width, height) {
 }
 function fit() {
   setRoom();
-  const width = wantedWidth();
+  const pill = pillWidth();
+  const open = !$("sheet").hidden || !$("settings").hidden;
+  const width = open ? Math.max(pill, 352) : pill;
+  $("pill").style.width = pill + "px";
   panel.style.width = width + "px";
   const height = panel.offsetHeight;
   if (!height) return;
@@ -93,8 +96,7 @@ function refresh() {
     "wide",
     idle && (over || typed || !$("settings").hidden),
   );
-  panel.classList.toggle("listening", mode === "listening");
-  panel.classList.toggle("heard", mode === "listening" && !!said);
+  $("orb").classList.toggle("busy", mode === "working");
   input.hidden = !idle;
   const hasReply = !$("sheet").hidden && $("sheet").dataset.kind === "reply";
   input.placeholder = lesson
@@ -103,12 +105,14 @@ function refresh() {
       : tr("Learning · {count}/8", { count: lesson.count })
     : hasReply
       ? tr("Ask a follow-up…")
-      : hint || (prefs?.oneWindow ? tr("One window only") : tr("Ask Opensky…"));
+      : hint || (prefs?.oneWindow ? tr("One window only") : tr("Ask Tapumo…"));
   closeReply.hidden = !!lesson || !hasReply || !idle || running;
   closeReply.title = tr("Close");
   closeReply.setAttribute("aria-label", closeReply.title);
-  $("words").hidden = idle || (mode === "listening" && !said);
-  $("words").textContent = said;
+  $("words").hidden = idle;
+  $("words").textContent = idle
+    ? ""
+    : said || tr({ listening: "Listening", working: "Working" }[mode] || "");
   $("rec").hidden = !recording;
   $("wave").hidden = mode !== "listening";
   $("gear").hidden = !idle || !!prefs?.wayland;
@@ -117,8 +121,7 @@ function refresh() {
   $("gear").title = tr(open ? "Close" : "Settings");
   $("gear").setAttribute("aria-label", $("gear").title);
   $("carry").hidden = mode !== "paused";
-  $("mark").hidden = !["working", "done"].includes(mode);
-  $("mark").className = "st " + (mode === "done" ? "ok" : "go");
+  $("mark").hidden = mode !== "done";
   $("stop").hidden = !(running || recording || lesson);
   // Typing works without a microphone. The button then sends what's written.
   const voiceOff =
@@ -143,7 +146,11 @@ function show(next, text = "") {
   said = text;
   hint = "";
   if (!["idle", "listening"].includes(next)) closeSheet();
-  announce(next === "listening" ? tr("Listening") : text);
+  announce(
+    next === "listening"
+      ? tr("Listening")
+      : text || (next === "working" ? tr("Working") : ""),
+  );
   refresh();
 }
 let updateRequest;
@@ -315,12 +322,25 @@ function finish({ kind, text, notice: problem }) {
   }, 2000);
 }
 
+// Only what is drawn takes clicks. The clear room beside the orb belongs to the
+// window behind it. A touch comes without a move first, so start out solid.
+let solid = true;
+function takeClicks(next) {
+  if (next === solid) return;
+  solid = next;
+  sky.send("solid", next);
+}
+document.onmousemove = ({ buttons, target }) =>
+  takeClicks(
+    buttons > 0 || !!target.closest?.("#orb, #pill, #sheet, #settings"),
+  );
 panel.onmouseenter = () => {
   over = true;
   refresh();
 };
 panel.onmouseleave = () => {
   over = false;
+  takeClicks(true);
   refresh();
 };
 input.oninput = () => {
@@ -563,8 +583,8 @@ function capture() {
         // The source can fail even when Windows already allows sharing.
         throw Error(
           prefs?.platform === "win32" && cause?.name === "NotReadableError"
-            ? "Opensky couldn’t see the screen. Check screen capture in Windows Settings."
-            : "Opensky couldn’t see the screen.",
+            ? "Tapumo couldn’t see the screen. Check screen capture in Windows Settings."
+            : "Tapumo couldn’t see the screen.",
           { cause },
         );
       });
@@ -786,6 +806,7 @@ sky.on("ui", async (name, data) => {
       break;
     case "opened":
       // Opening the bar again starts something new.
+      takeClicks(true);
       if (mode === "paused") show("idle");
       opened = true;
       listenOnOpen();

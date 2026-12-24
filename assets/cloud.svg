@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="131 202 784 578">
+<defs>
+<linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="463" y1="235" x2="583" y2="748"><stop stop-color="#5fe6fb"/><stop offset=".42" stop-color="#48c4ff"/><stop offset=".78" stop-color="#2f83ff"/><stop offset="1" stop-color="#4a62f5"/></linearGradient>
+<radialGradient id="violet" gradientUnits="userSpaceOnUse" cx="593" cy="688" r="230"><stop stop-color="#7a5cff" stop-opacity=".85"/><stop offset="1" stop-color="#7a5cff" stop-opacity="0"/></radialGradient>
+<radialGradient id="light" gradientUnits="userSpaceOnUse" cx="403" cy="365" r="260"><stop stop-color="#c9fbff" stop-opacity=".75"/><stop offset="1" stop-color="#c9fbff" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="25"/></filter>
+<filter id="edge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter>
+<path id="cloud" d="M627.2,234.8c17.6,1.6 35,5.6 51.5,12.1c17.5,6.8 34,16.1 48.8,27.8c10.4,8.2 20,17.5 28.5,27.7c17.6,21.3 30.7,46.3 37.7,73c4.5,17.1 6.7,34.8 6.3,52.4c-0.1,5.5-0.4,11.1-1.1,16.6c-0.1,0.9-0.3,2.3-0.4,3.3c-0.2,1.7-0.5,3.5-0.6,5.3c-0.1,3 0.6,5.9 1.8,8.6c1.2,2.7 3.1,5.2 5.4,7.1c1.8,1.5 3.9,2.8 5.8,4.2c3.6,2.6 7,5.3 10.4,8.2c11.4,9.8 21.3,21.4 29.3,34.1c14.7,23.2 22.7,50.3 23.3,77.7c0.6,25.1-5.3,50.4-16.8,72.7c-8,15.4-18.5,29.4-31.1,41.3c-18,17-40.3,29.3-64.2,35.9c-13.1,3.6-26.6,5.3-40.1,5.3c-134.5,0-269,0-403.5,0c-14.3,0-28.6-2.1-42.4-6.2c-17.9-5.4-34.7-14.3-49.3-26c-11.9-9.6-22.2-21-30.6-33.8c-7.7-11.7-13.6-24.5-17.6-37.8c-4.5-15.1-6.6-30.9-6.2-46.7c1-31.8 12.6-63.1 32.8-87.7c10.7-13.1 23.7-24.4 38.3-33.1c4.4-2.6 8.9-5 13.5-7.1c1.2-0.6 2.5-1.1 3.8-1.7c1.3-0.6 2.6-1.1 3.9-1.8c1.9-1.1 3.6-2.4 5-4c2.3-2.6 3.9-5.8 4.7-9.2c0.3-1.4 0.4-2.9 0.5-4.4c0.2-2.3 0.5-4.5 0.8-6.8c1-7.3 2.5-14.5 4.6-21.5c6.8-23.2 19.1-44.5 35.8-62c23.8-24.9 56.3-41.1 90.5-45.1c9.2-1.1 18.4-1.3 27.6-0.7c2.1,0.1 4.2,0.3 6.3,0.6c1.6,0.2 3.2,0.4 4.7,0.5c2.7,0.1 5.3-0.4 7.8-1.3c2.6-1 5-2.6 7-4.6c1.6-1.6 2.9-3.4 4.3-5.1c1.6-2 3.3-3.9 5.1-5.8c8-8.7 16.7-16.7 26.1-23.9c23.8-18.1 51.9-30.2 81.3-35.6c12-2.2 45.1-2.7 50.6-2.2z"/>
+<clipPath id="inside"><use href="#cloud"/></clipPath>
+</defs>
+<use href="#cloud" transform="translate(0 16)" fill="#1c3f9c" fill-opacity=".42" filter="url(#shadow)"/>
+<g clip-path="url(#inside)">
+<use href="#cloud" fill="url(#glass)"/><use href="#cloud" fill="url(#violet)"/><use href="#cloud" fill="url(#light)"/>
+<use href="#cloud" fill="none" stroke="#dcfbff" stroke-width="82" filter="url(#glow)"/>
+<use href="#cloud" fill="none" stroke="#f6ffff" stroke-width="24" stroke-opacity=".95" filter="url(#edge)"/>
+</g>
+<use href="#cloud" fill="none" stroke="#3f6fd8" stroke-width="4" stroke-opacity=".75"/>
+</svg>

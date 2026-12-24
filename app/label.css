@@ -19,23 +19,30 @@
 .mark span {
   background: var(--color-accent);
   box-shadow:
-    0 0 0 2px var(--color-primary),
+    0 0 0 2px var(--color-paper),
     0 5px 14px -3px var(--color-shadow);
-  color: var(--color-text);
+  color: var(--color-on-accent);
   font-family: system-ui, sans-serif;
   font-size: var(--size-label);
 }
+/* A note is a white card with large words, on any page and in dark mode too. */
 .mark span {
+  background: var(--color-paper);
   border-radius: var(--radius-tile);
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 8px 24px -4px var(--color-shadow);
   box-sizing: border-box;
-  font-weight: 600;
+  color: var(--color-ink);
+  font-size: var(--size-body);
+  font-weight: 560;
   left: 0;
   line-height: 1.35;
   max-height: calc(100vh - 16px);
   max-width: 280px;
   overflow: hidden;
   overflow-wrap: anywhere;
-  padding: 7px 13px;
+  padding: 9px 15px;
   position: absolute;
   top: 0;
   width: max-content;
@@ -46,39 +53,52 @@
   transform-origin: 0 0;
   width: 0;
 }
+/* Under or above a note, the pointer turns around its tip to point straight at
+   the place. */
 .label svg {
-  bottom: 0;
-  filter: drop-shadow(0 2px 3px var(--color-shadow));
-  height: 31px;
-  left: -20px;
+  filter: drop-shadow(0 0.5px 1.2px var(--color-shadow))
+    drop-shadow(0 4px 7px var(--color-glow));
+  height: 40px;
+  left: -4px;
   overflow: visible;
   position: absolute;
-  transform: rotate(180deg);
+  top: -4px;
+  transform: rotate(-137.7deg);
+  transform-origin: 4px 4px;
   width: 40px;
 }
 .label.below svg {
-  bottom: auto;
-  top: 0;
-  transform: none;
+  transform: rotate(42.3deg);
 }
-.label path {
-  fill: var(--color-accent);
-  stroke: var(--color-primary);
+/* The pointer of the logo, from the light on its tip to its far end */
+stop {
+  stop-color: var(--color-navy);
+}
+stop:first-child {
+  stop-color: var(--color-tip);
+}
+stop:last-child {
+  stop-color: var(--color-dusk);
+}
+.label path,
+.pointer path {
+  fill: url("#ink");
+  stroke: var(--color-paper);
   stroke-linejoin: round;
-  stroke-width: 8;
+  stroke-width: 2.6;
 }
 .box {
   border: 3px solid var(--color-accent);
   border-radius: var(--radius-control);
   box-shadow:
-    0 0 0 2px var(--color-primary),
+    0 0 0 2px var(--color-paper),
     0 0 24px var(--color-glow);
 }
 /* A level line is thinner than its stroke. */
 .line svg {
   display: block;
-  filter: drop-shadow(0 0 1px var(--color-primary))
-    drop-shadow(0 0 1px var(--color-primary));
+  filter: drop-shadow(0 0 1px var(--color-paper))
+    drop-shadow(0 0 1px var(--color-paper));
   overflow: visible;
 }
 .line line {
@@ -97,64 +117,82 @@
   /* Centered with margins, so arriving can still scale it. */
   margin: -13.5px 0 0 -13.5px;
 }
-/* Opensky's own pointer. It points up and to the left, like the one people
-   know. The margins put its tip on the exact coordinate. Leave transform
-   to movePointer so the first fade cannot move it to the window origin. */
+/* Tapumo's own pointer, short and round like the one in its logo. The margins
+   put its tip on the exact coordinate. Leave transform to movePointer so the
+   first fade cannot move it to the window origin. */
 .pointer {
   animation: pointer-fade var(--motion-quick) var(--ease-out);
-  filter: drop-shadow(0 0 7px var(--color-glow))
-    drop-shadow(0 0 18px var(--color-glow));
-  height: 34px;
+  filter: drop-shadow(0 0.5px 1.2px var(--color-shadow))
+    drop-shadow(0 5px 9px var(--color-glow));
+  height: 40px;
   left: 0;
-  margin: -2px 0 0 -16px;
+  margin: -4px 0 0 -4px;
   position: absolute;
   top: 0;
   transition: transform var(--motion-quick) var(--ease-out);
-  width: 34px;
+  width: 40px;
 }
 .pointer.slow {
   transition-duration: var(--motion-arrive);
 }
+/* It turns and presses around its tip. */
 .pointer svg {
-  overflow: visible;
-  transform: rotate(-38deg);
-  transform-origin: 50% 20%;
-  width: 34px;
-}
-/* The outer edge of the curved peak is at (68.43, 23.23) in the SVG.
-   Rotate and press around that same point in the 34px drawing. */
-.windows .pointer {
-  --tip-x: 18.81px;
-  --tip-y: 1.076px;
-  margin: calc(-1 * var(--tip-y)) 0 0 calc(-1 * var(--tip-x));
-}
-.windows .pointer svg {
   display: block;
-  transform-origin: var(--tip-x) var(--tip-y);
+  overflow: visible;
+  transform-origin: 4px 4px;
 }
 .pointer.tap svg {
   animation: tap var(--motion-quick);
 }
-.pointer path {
-  fill: var(--color-accent);
-  fill-opacity: 0.82;
-  stroke: var(--color-primary);
-  stroke-linejoin: round;
-  stroke-width: 7;
+.pointer.glide svg {
+  animation: lean var(--motion-quick) var(--ease-out);
+}
+.pointer.slow.glide svg {
+  animation-duration: var(--motion-arrive);
+}
+/* A ring spreads from the tip with each press. */
+.pointer::after {
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--color-paper);
+  box-sizing: border-box;
+  content: "";
+  height: 40px;
+  left: -16px;
+  opacity: 0;
+  position: absolute;
+  top: -16px;
+  width: 40px;
+}
+.pointer.tap::after {
+  animation: ring var(--motion-move) var(--ease-out);
 }
 @keyframes pointer-fade {
   from {
     opacity: 0;
   }
 }
+@keyframes lean {
+  35% {
+    transform: rotate(var(--lean, 0deg));
+  }
+}
+@keyframes ring {
+  from {
+    opacity: 0.9;
+    transform: scale(0.15);
+  }
+}
 @keyframes tap {
   50% {
-    transform: rotate(-38deg) scale(0.78);
+    transform: scale(0.8);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .pointer,
-  .pointer.tap svg {
+  .pointer.glide svg,
+  .pointer.tap svg,
+  .pointer.tap::after {
     animation: none;
     transition: none;
   }

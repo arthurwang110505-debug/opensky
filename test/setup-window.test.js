@@ -19,6 +19,7 @@ function renderSetup(prefs, invoke) {
     replaceChildren() {},
     querySelector() {},
     classList: { toggle() {} },
+    dataset: {},
     style: {},
   };
   const context = {
@@ -29,10 +30,8 @@ function renderSetup(prefs, invoke) {
         this[event] = fn;
       },
     },
-    Sky: class {
-      climb() {}
-    },
     draw() {},
+    tint() {},
     tr: (s) => s,
     reason: (error) => error.message,
     words() {},
@@ -128,7 +127,7 @@ test("the Linux voice setup link opens the Whisper instructions", async () => {
   const target = main.match(/voiceGuide:\s*"([^"]+)"/)?.[1];
   assert.equal(
     target,
-    "https://github.com/saadkamal/opensky/blob/main/docs/local.md#add-voice-with-whisper",
+    "https://github.com/arthurwang110505-debug/opensky/blob/main/docs/local.md#add-voice-with-whisper",
   );
   const guide = readFileSync(require.resolve("../docs/local.md"), "utf8");
   assert.match(guide, /^## Add voice with Whisper$/m);
@@ -447,12 +446,10 @@ test("with no free shortcut, setup names the menu bar on a Mac", () => {
     context.go("shortcut");
     assert.equal(context.heading, "Open it from the " + place, platform);
     context.go("ready");
-    assert.equal(context.heading, "Opensky is ready", platform);
+    assert.equal(context.heading, "Tapumo is ready", platform);
     assert(
       live.textContent.startsWith(
-        "Opensky is ready. Open it from the " +
-          place +
-          " whenever you need it.",
+        "Tapumo is ready. Open it from the " + place + " whenever you need it.",
       ),
       platform + ": " + live.textContent,
     );

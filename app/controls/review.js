@@ -304,7 +304,8 @@ function approve(
       frame: false,
       transparent: true,
       resizable: false,
-      hasShadow: mac,
+      // The clear room beside the orb must not get a shadow of its own.
+      hasShadow: false,
       show: false,
       skipTaskbar: true,
       alwaysOnTop: true,
@@ -384,9 +385,9 @@ function approve(
       pending = null;
       clearTimeout(timer);
       signal.removeEventListener("abort", cancel);
-      ipcMain.off("opensky:review", respond);
-      ipcMain.off("opensky:painted", painted);
-      ipcMain.off("opensky:read", reached);
+      ipcMain.off("tapumo:review", respond);
+      ipcMain.off("tapumo:painted", painted);
+      ipcMain.off("tapumo:read", reached);
       if (registered) globalShortcut.unregister(shortcut);
       voice?.close();
       if (!panel.isDestroyed()) panel.destroy();
@@ -400,9 +401,9 @@ function approve(
     counter++;
     const timer = setTimeout(() => finish(false, "timeout"), wait);
     signal.addEventListener("abort", cancel, { once: true });
-    ipcMain.on("opensky:review", respond);
-    ipcMain.on("opensky:painted", painted);
-    ipcMain.on("opensky:read", reached);
+    ipcMain.on("tapumo:review", respond);
+    ipcMain.on("tapumo:painted", painted);
+    ipcMain.on("tapumo:read", reached);
     panel.webContents.once("preload-error", cancel);
     panel.on("closed", cancel);
     panel.webContents.once("render-process-gone", cancel);

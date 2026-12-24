@@ -1,4 +1,4 @@
-// The view and the voice shape follow app/sky.js and app/wave.js, at any width.
+// The view belongs to this page. The voice shape follows app/wave.js.
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const $ = (query, from = document) => from.querySelector(query);
 const $$ = (query, from = document) => [...from.querySelectorAll(query)];
@@ -165,39 +165,103 @@ function drawSky(canvas, up, time) {
   c.fillStyle = g;
   c.fillRect(0, 400, width, 200);
 }
+const [ice, sky, indigo, violet, snow] = [
+  "#66d7ff",
+  "#268bff",
+  "#3844df",
+  "#6a5cff",
+  "#ffffff",
+];
+// The cloud that puffs up with the voice, as in app/wave.js.
+// The cloud of the logo: where each puff is and how big, from the middle of the
+// orb. One unit is an eighth of its width. The flat bottom rests on the bar.
+const puffs = [
+  [-2.05, 1.11, 1.46],
+  [-0.99, -0.29, 1.5],
+  [0.87, -0.67, 1.9],
+  [1.99, 1.05, 1.52],
+];
+const ground = 2.57;
+// How far the edge is in one direction. Neighboring puffs melt together.
+function edge(angle, time, level) {
+  const [x, y] = [Math.cos(angle), Math.sin(angle)];
+  let sum = 0;
+  const add = (distance) => (sum += Math.exp(12 * distance));
+  for (const [i, [left, top, size]] of puffs.entries()) {
+    const breath = Math.sin(time * (1.5 + i * 0.37) + i * 2.1);
+    const r = size * (1 + 0.006 * breath + level * (0.09 + 0.05 * breath));
+    const along = left * x + top * y;
+    const aside = left * y - top * x;
+    if (Math.abs(aside) < r) add(along + Math.sqrt(r * r - aside * aside));
+  }
+  const floor = y > 0 ? ground / y : Infinity;
+  if (floor * x > puffs[0][0] && floor * x < puffs[3][0]) add(floor);
+  return Math.min(floor, Math.log(sum) / 12);
+}
 function drawWave(canvas, level, time) {
+  const ratio = Math.min(2, devicePixelRatio) || 1;
   const { clientWidth: width, clientHeight: height } = canvas;
   if (!width) return;
-  const ratio = Math.min(2, devicePixelRatio || 1);
   if (canvas.width !== Math.round(width * ratio)) {
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
   }
-  const c = canvas.getContext("2d");
-  c.setTransform(ratio, 0, 0, ratio, 0, 0);
-  c.clearRect(0, 0, width, height);
-  const base = height - 1.5;
-  for (const [color, alpha, pace, stretch] of [
-    ["#66d7ff", 0.35, 1.7, 1.12],
-    ["#ffffff", 0.95, 1, 0.85],
-  ]) {
-    c.beginPath();
-    c.moveTo(0, base);
-    for (let x = 0; x <= width; x += 2) {
-      const edge = Math.sin((Math.PI * x) / width);
-      const rise = ridge((x / width) * 4.5 + time / (900 * pace), 5 + pace * 9);
-      c.lineTo(
-        x,
-        base - edge * (2 + rise * (4 + level * 19) * (height / 26)) * stretch,
-      );
-    }
-    c.lineTo(width, base);
-    c.closePath();
-    c.globalAlpha = alpha;
-    c.fillStyle = color;
-    c.fill();
+  const context = canvas.getContext("2d");
+  const now = time / 1000;
+  const unit = canvas.width / 7.84;
+  context.setTransform(unit, 0, 0, unit, canvas.width / 2, canvas.height / 2);
+  context.clearRect(-4, -3, 8, 6);
+  context.beginPath();
+  for (let i = 0; i < 120; i++) {
+    const angle = (i / 120) * 2 * Math.PI;
+    const r = edge(angle, now, level);
+    context.lineTo(r * Math.cos(angle), r * Math.sin(angle));
   }
-  c.globalAlpha = 1;
+  context.closePath();
+  const glass = context.createLinearGradient(-0.5, -2.6, 0.5, 3.4);
+  glass.addColorStop(0, ice);
+  glass.addColorStop(0.62, sky);
+  glass.addColorStop(1, indigo);
+  context.fillStyle = glass;
+  context.fill();
+  context.save();
+  context.clip();
+  const light = (color, x, y, r, alpha) => {
+    const glow = context.createRadialGradient(x, y, 0, x, y, r);
+    glow.addColorStop(0, color);
+    // The same color, clear. Plain “transparent” would add gray.
+    glow.addColorStop(1, color + "00");
+    context.globalAlpha = alpha;
+    context.fillStyle = glow;
+    context.fillRect(-4, -3, 8, 6);
+  };
+  // Lights that drift inside. Silence leaves them dim, so the orb never looks
+  // broken, and a voice makes them bright.
+  light(violet, 0.7 + 0.5 * Math.sin(now * 0.7), 2, 2.3, 0.85);
+  light(snow, -1.2 + 0.4 * Math.sin(now * 0.9), -1.3, 2.7, 0.62);
+  light(
+    snow,
+    1.6 * Math.cos(now * 1.3),
+    0.9 * Math.sin(now * 1.7),
+    1.9,
+    0.55 * level,
+  );
+  light(ice, -1.6 * Math.cos(now * 1.1), Math.sin(now * 0.8), 1.9, 0.6 * level);
+  // The light caught in the rim spreads inward with the voice.
+  context.strokeStyle = snow;
+  context.lineJoin = "round";
+  context.globalAlpha = 0.13;
+  for (let i = 1; i <= 16; i++) {
+    context.lineWidth = (i / 16) ** 1.6 * (1.25 + 0.6 * level);
+    context.stroke();
+  }
+  context.restore();
+  context.globalAlpha = 0.5;
+  context.lineWidth = 0.05;
+  context.strokeStyle = indigo;
+  context.stroke();
+  context.globalAlpha = 1;
+  canvas.parentNode?.style?.setProperty("--level", level.toFixed(3));
 }
 
 // One clock draws whatever is on screen. With Reduce Motion it only draws when
@@ -369,24 +433,3 @@ for (const link of $$(".chapters a"))
     video.currentTime = Number(link.hash.slice(3));
     video.play();
   };
-
-// Offer the right file first. This stays in the browser.
-const agent = navigator.userAgent;
-const system = /Android|iPhone|iPad|Mobile/.test(agent)
-  ? null
-  : /Mac/.test(agent)
-    ? "mac"
-    : /Windows/.test(agent)
-      ? "win"
-      : /Linux/.test(agent) && "linux";
-const file = system && $(`[data-os="${system}"]`);
-if (file) {
-  file.classList.add("yours");
-  $("#get").href = file.href;
-  $("#get").textContent = `Download for ${$("b", file).textContent}`;
-  $(".fits").textContent = {
-    mac: "Free and open source. For Macs with Apple silicon.",
-    win: "Free and open source. For 64-bit Windows PCs.",
-    linux: "Free and open source. For x64 computers.",
-  }[system];
-}

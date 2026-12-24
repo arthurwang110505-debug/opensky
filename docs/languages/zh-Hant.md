@@ -1,14 +1,16 @@
 [← 語言列表](README.md) · 繁體中文 · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
-# Opensky — OpenAI Skydive 的最佳開源替代方案
+# Tapumo — OpenAI Skydive 的最佳開源替代方案
 
-**Opensky 是適用於 macOS、Windows 和 Linux 的免費 AI 桌面助理。** 用語音或文字下指令，就能讓它開啟應用程式、點選按鈕，並在不同視窗輸入文字。你可以透過 Codex 使用 [ChatGPT](#connections)，或選擇 [Gemini Live](#connections)。搭配 [Ollama](#local) 和 [Whisper](#local) 就能離線使用。
+**Tapumo 是適用於 macOS、Windows 和 Linux 的免費 AI 桌面助理。** 用語音或文字下指令，就能讓它開啟應用程式、點選按鈕，並在不同視窗輸入文字。你可以透過 Codex 使用 [ChatGPT](#connections)，或選擇 [Gemini Live](#connections)。搭配 [Ollama](#local) 和 [Whisper](#local) 就能離線使用。
 
-**[下載](#download)** · [用語音購物 · 33 秒](https://saadkamal.github.io/opensky/#demo) · [快速入門](#quick-start) · [Opensky 與 OpenAI Skydive 比較](#compare)
+Tapumo 以 Saad Kamal 開發的 [Opensky](https://github.com/saadkamal/opensky) 為基礎。示範影片中的應用程式是 Opensky。
+
+**[下載](#download)** · [用語音購物 · 33 秒](https://saadkamal.github.io/opensky/#demo) · [快速入門](#quick-start) · [Tapumo 與 OpenAI Skydive 比較](#compare)
 
 <p align="center">
   <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="用語音購物 · 33 秒"></a>
@@ -22,21 +24,15 @@
 
 ## 下載
 
-[Opensky 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+**Tapumo 目前還沒有安裝檔。** [從原始碼建置](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-0.9.11 安裝版支援繁體中文、簡體中文、英文和韓文介面。Opensky 會依照系統的語言偏好設定顯示介面。
+Tapumo 的介面支援繁體中文、簡體中文、英文和韓文。它會依照系統的語言偏好設定顯示介面。
 
-在系統匣或 **設定 → 更多 → 更新**（Settings → More → Updates）檢查更新。首次檢查前，Opensky 會提示你可以關閉自動更新。支援自動更新的版本預設每天檢查一次 GitHub，發現新版本後會在背景下載，結束程式時安裝。`tar.gz` 版請自行更新。
+在系統匣或 **設定 → 更多 → 更新**（Settings → More → Updates）檢查更新。首次檢查前，Tapumo 會提示你可以關閉自動更新。支援自動更新的版本預設每天檢查一次 GitHub，發現新版本後會在背景下載，結束程式時安裝。`tar.gz` 版請自行更新。
 
-| OS | 下載 | 安裝 |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.9.11 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.zip) | 開啟 DMG，將 Opensky 拖曳至「應用程式」（**Applications**）。 |
-| Windows · x64 · 0.9.11 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64.zip) | 執行安裝程式。使用 ZIP 時，先解壓縮整個資料夾，再開啟 `Opensky.exe`。 |
-| Linux · x64 · 0.9.11 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.tar.gz) | 使用 AppImage 時請執行 `chmod +x Opensky-0.9.11-linux-x64.AppImage && ./Opensky-0.9.11-linux-x64.AppImage`. **tar.gz** · 安裝[桌面工具](../linux.md)，解壓縮後在資料夾內執行 `./opensky`。 |
+X11 使用 `xdotool`。使用 Omarchy / Hyprland 時，請只啟用一台顯示器。
 
-Mac 與 Windows 下載檔均已簽署，Apple 也已對 Mac 應用程式及磁碟映像檔完成公證。X11 使用 `xdotool`。使用 Omarchy / Hyprland 時，請只啟用一台顯示器。
-
-在 [GNOME / Wayland](../linux.md#gnome-on-wayland) 上，Opensky 會向系統要求分享螢幕與控制桌面的權限。在授權視窗中選擇要分享的螢幕，啟用 **Allow Remote Interaction**，再按 **Share**。按下 Opensky 的 **停止**（Stop）即可停止分享。
+在 [GNOME / Wayland](../linux.md#gnome-on-wayland) 上，Tapumo 會向系統要求分享螢幕與控制桌面的權限。在授權視窗中選擇要分享的螢幕，啟用 **Allow Remote Interaction**，再按 **Share**。按下 Tapumo 的 **停止**（Stop）即可停止分享。
 
 在 niri 或 Sway 上試用[實驗性本機模式](../linux.md#niri-and-sway)時，請只啟用一台螢幕。指令列只支援四類本機指令，例如 `label Hello`、`open calculator`、`scroll down` 和 `screenshot`。此模式不支援點按、鍵盤操作、語音或模型請求。執行 `screenshot` 前請先隱藏私人內容。全螢幕截圖會直接複製到剪貼簿，不會跳出授權視窗。
 
@@ -54,20 +50,20 @@ Mac 與 Windows 下載檔均已簽署，Apple 也已對 Mac 應用程式及磁�
 
 ## 快速入門
 
-1. 開啟 Opensky，依照設定步驟操作。它會試用麥克風、協助你選擇 AI，並請求所需的權限。
+1. 開啟 Tapumo，依照設定步驟操作。它會試用麥克風、協助你選擇 AI，並請求所需的權限。
 2. 沒有帳號？選擇 **稍後決定（Decide later）**，依照提示完成設定。接著在指令列輸入 `label 你好`，按下 <kbd>Enter</kbd>，螢幕上會短暫顯示「你好」。再輸入 [`open downloads`](../commands.md) 即可開啟下載資料夾。
-3. 傳送、購買、刪除、移動或錄影之前，Opensky 會先詢問你。點選 **允許**（Allow）即可。畫面提示可以用語音確認時，也可以單獨說「允許」。付款和刪除必須用滑鼠點選或按鍵確認。
+3. 傳送、購買、刪除、移動或錄影之前，Tapumo 會先詢問你。點選 **允許**（Allow）即可。畫面提示可以用語音確認時，也可以單獨說「允許」。付款和刪除必須用滑鼠點選或按鍵確認。
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Tapumo**
 
 Mac 和 Windows 已內建語音。在這兩個系統上，語音預設在你的電腦上轉成文字。使用即時對話時，聲音會傳送給該 AI。在 **設定 → 語音**（Settings → Voice）查看誰能聽到你的聲音。關閉本機轉錄時，支援語音的 ChatGPT 模型會收到語音片段。Linux 預設關閉本機轉錄。如果麥克風已關閉，請開啟 **設定 → 權限**（Settings → Access）。
 
-開啟 **設定 → 登入時開啟**（Settings → Open at login）後，Opensky 會在登入時於系統匣靜默啟動，不會開啟麥克風或分享螢幕。如果開啟指令列後沒有自動開始聆聽，請在指令列空白時點選麥克風按鈕。輸入文字不會開啟麥克風。
+開啟 **設定 → 登入時開啟**（Settings → Open at login）後，Tapumo 會在登入時於系統匣靜默啟動，不會開啟麥克風或分享螢幕。如果開啟指令列後沒有自動開始聆聽，請在指令列空白時點選麥克風按鈕。輸入文字不會開啟麥克風。
 
 > [!IMPORTANT]
-> 使用指令列或系統匣的 **停止**（Stop）結束工作階段。若支援全域快速鍵，按 <kbd>Esc</kbd> 停止工作，一秒內再按一次可隱藏指令列。Hyprland 可為 `opensky --stop` 設定 <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>。**即使你沒有說話，Gemini Live 與 MiniCPM Live 也會持續接收麥克風音訊和所選螢幕的畫面。** MiniCPM 在本機處理。使用即時對話時，預設要點選麥克風才能開始分享。啟用 **開啟 Opensky 時開始聆聽**（Start listening when Opensky opens）後，開啟指令列就會開始分享。請關閉包含私人資料的視窗、留意每個動作。已發出的點按或按鍵無法用停止功能復原。
+> 使用指令列或系統匣的 **停止**（Stop）結束工作階段。若支援全域快速鍵，按 <kbd>Esc</kbd> 停止工作，一秒內再按一次可隱藏指令列。Hyprland 可為 `tapumo --stop` 設定 <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>。**即使你沒有說話，Gemini Live 與 MiniCPM Live 也會持續接收麥克風音訊和所選螢幕的畫面。** MiniCPM 在本機處理。使用即時對話時，預設要點選麥克風才能開始分享。啟用 **開啟 Tapumo 時開始聆聽**（Start listening when Tapumo opens）後，開啟指令列就會開始分享。請關閉包含私人資料的視窗、留意每個動作。已發出的點按或按鍵無法用停止功能復原。
 
-[Opensky · Security](../../SECURITY.md)
+[Tapumo · Security](../../SECURITY.md)
 
 ### 使用繁體中文
 
@@ -77,9 +73,9 @@ Mac 和 Windows 已內建語音。在這兩個系統上，語音預設在你的�
 
 ## 介面截圖
 
-| **Ask Opensky** | **Settings** |
+| **Ask Tapumo** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Tapumo](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -87,9 +83,9 @@ Mac 和 Windows 已內建語音。在這兩個系統上，語音預設在你的�
 
 <a id="compare"></a>
 
-## Opensky 與 OpenAI Skydive 比較
+## Tapumo 與 OpenAI Skydive 比較
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Tapumo | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | 下載 | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | 選擇連線與模型 | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -99,9 +95,9 @@ Mac 和 Windows 已內建語音。在這兩個系統上，語音預設在你的�
 
 **離線時也能用語音操作嗎？** 可以。 **Keep it on this Mac** / **this PC** — 只需下載一次 1.9 GB，之後免費使用，資料留在本機。 [在本機執行](#local)
 
-**可以請 Opensky 做什麼？** 「指出麥克風靜音按鈕在哪裡。」
+**可以請 Tapumo 做什麼？** 「指出麥克風靜音按鈕在哪裡。」
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Tapumo vs. OpenAI Skydive (English)](../../README.md#tapumo-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -111,7 +107,7 @@ Mac 和 Windows 已內建語音。在這兩個系統上，語音預設在你的�
 | --- | --- |
 | **使用 ChatGPT**（Use ChatGPT） | 使用你的 ChatGPT 方案。開啟[本機轉錄](../local.md#using-whisper-with-a-chatgpt-subscription)後，聲音留在電腦上。需要 ChatGPT 處理的請求會傳送文字和螢幕截圖。 |
 | **Keep it on this Mac** / **this PC** | 只需下載一次 1.9 GB，之後免費使用，資料留在本機。 |
-| **使用 API 金鑰**（Use an API key） | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
+| **使用 API 金鑰**（Use an API key） | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter · Groq · Agnes AI |
 | **連接你自己的伺服器**（Connect your own server） | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
 
 | **Use an API key** | **Model** | **Live conversation** |
@@ -122,10 +118,12 @@ Mac 和 Windows 已內建語音。在這兩個系統上，語音預設在你的�
 | [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | `openai/gpt-6.1-terra` | – |
 | [DeepSeek API](https://platform.deepseek.com/api_keys) | `deepseek-flash` | – |
 | [TrustedRouter API](https://trustedrouter.com/console/api-keys) | `anthropic/claude-haiku-5.5` | – |
+| [Groq API](https://console.groq.com/keys) | `qwen/qwen3.8-27b` | – |
+| [Agnes AI API](https://platform.agnes-ai.com/settings/apiKeys) | `agnes-3.0-flash` | – |
 
-`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `OPENAI_API_KEY`
+`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `GROQ_API_KEY` · `AGNES_API_KEY` · `OPENAI_API_KEY`
 
-**連接自己的伺服器。** 填入伺服器位址，例如 `http://127.0.0.1:8080/v1` 或 `https://gateway.example.com/v1`，再選擇它提供的模型。清單中沒有時，可以直接輸入模型名稱。請選擇支援圖片輸入和工具呼叫的模型。伺服器允許匿名存取時，金鑰可留空。在信任的區域網路中，可使用私有 IP（如 `http://192.168.1.20:8080/v1`）或 `.local` 裝置名稱（如 `http://studio.local:1234/v1`）。HTTP 不加密，Opensky 會先提醒你。公開網路位址和其他網域名稱必須使用 HTTPS，即使網域名稱解析到私有 IP 也是如此。只連接你信任的伺服器，它會收到請求內容和必要的截圖。
+**連接自己的伺服器。** 填入伺服器位址，例如 `http://127.0.0.1:8080/v1` 或 `https://gateway.example.com/v1`，再選擇它提供的模型。清單中沒有時，可以直接輸入模型名稱。請選擇支援圖片輸入和工具呼叫的模型。伺服器允許匿名存取時，金鑰可留空。在信任的區域網路中，可使用私有 IP（如 `http://192.168.1.20:8080/v1`）或 `.local` 裝置名稱（如 `http://studio.local:1234/v1`）。HTTP 不加密，Tapumo 會先提醒你。公開網路位址和其他網域名稱必須使用 HTTPS，即使網域名稱解析到私有 IP 也是如此。只連接你信任的伺服器，它會收到請求內容和必要的截圖。
 
 **Azure OpenAI。** 填入 `https://<resource>.openai.azure.com`，將 `<resource>` 替換為資源名稱。模型名稱填部署名稱。
 
@@ -157,7 +155,7 @@ npm run opensky -- whisper
 
 我寫下了應用程式如何選擇截圖時機、為什麼多個模型都找錯了同一個核取方塊，以及測試即時音訊和影像的心得。[技術文章](https://saadkamal.github.io/opensky/inside-opensky/)
 
-Skydive 在執行動作時也會追蹤音訊與畫面。我未找到支援完整桌面工作階段的 OpenAI 公開 API。Gemini Live 可在執行時繼續串流，影片上限為每秒一格，畫面變化可能要近一秒才會送達。Opensky 優先辨認內建指令，依需要取得畫面。
+Skydive 在執行動作時也會追蹤音訊與畫面。我未找到支援完整桌面工作階段的 OpenAI 公開 API。Gemini Live 可在執行時繼續串流，影片上限為每秒一格，畫面變化可能要近一秒才會送達。Tapumo 優先辨認內建指令，依需要取得畫面。
 
 測試中，模擬畫面在語音中途從藍色變成紅色，兩種模型各四次皆回報紅色。Gemini 4 Live（Google）連線中位數 0.83 秒，語音結束至第一個動作請求為 1.31 秒。Gemini 3.8 Live（OpenRouter）分別為 3.47 秒與 1.16 秒。測試以合成語音呼叫真實 API，計時在點按或按鍵前停止，與 Skydive 的點按指標不同。
 
@@ -179,7 +177,7 @@ MiniCPM Live 在六次預熱測試都辨識出新的顏色，文字回覆中位�
 
 ## 使用費用
 
-Opensky 免費。內建指令與本機模型沒有 API 費用。ChatGPT 使用 Codex 額度。下表以每小時 30 條、每條 6 秒的一次動作與一次後續回覆、每三條重開一個工作階段估算美元費用。兩種 Gemini Live 情境執行一樣多的指令，費用差異在分享時間。
+Tapumo 免費。內建指令與本機模型沒有 API 費用。ChatGPT 使用 Codex 額度。下表以每小時 30 條、每條 6 秒的一次動作與一次後續回覆、每三條重開一個工作階段估算美元費用。兩種 Gemini Live 情境執行一樣多的指令，費用差異在分享時間。
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -209,9 +207,9 @@ DeepSeek 的估算採用離峰費率。週一至週五（中國法定假日除�
 
 **Windows 上反應慢？** 開啟一個能向下捲動的長網頁，把滑鼠游標移到內文上，在指令列輸入 `scroll down`，按 <kbd>Enter</kbd>。這一步不需要語音辨識或模型。如果這一步也慢，回報時請註明。若只有使用模型時慢，請附上連線方式、模型、輸入方式（文字或語音），以及等到第一個動作大約花了多久。
 
-Mac 和 Windows 已內建語音。在這兩個系統上，語音預設在你的電腦上轉成文字。使用即時對話時，聲音會傳送給該 AI。在 **設定 → 語音**（Settings → Voice）查看誰能聽到你的聲音。關閉本機轉錄時，支援語音的 ChatGPT 模型會收到語音片段。Linux 預設關閉本機轉錄。如果麥克風已關閉，請開啟 **設定 → 權限**（Settings → Access）。 [GitHub Issues](https://github.com/saadkamal/opensky/issues)
+Mac 和 Windows 已內建語音。在這兩個系統上，語音預設在你的電腦上轉成文字。使用即時對話時，聲音會傳送給該 AI。在 **設定 → 語音**（Settings → Voice）查看誰能聽到你的聲音。關閉本機轉錄時，支援語音的 ChatGPT 模型會收到語音片段。Linux 預設關閉本機轉錄。如果麥克風已關閉，請開啟 **設定 → 權限**（Settings → Access）。 [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
 
-[Linux / Omarchy](../linux.md) · [`opensky.lua`](../../packaging/omarchy/opensky.lua) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -222,7 +220,7 @@ Mac 和 Windows 已內建語音。在這兩個系統上，語音預設在你的�
 使用 Node.js 24 與 npm。Linux 須先安裝[桌面工具](../linux.md)。
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
+git clone https://github.com/arthurwang110505-debug/opensky.git
 cd opensky
 npm ci
 npm start
@@ -232,6 +230,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-Opensky 是獨立專案。可依 [MIT 授權條款](../../LICENSE)使用、修改和分支。使用時無須 Opensky 帳號或私有後端。第三方模型、工具及服務另有條款。[測試致謝](../../demo/README.md#credits)。
+Tapumo 是獨立專案。可依 [MIT 授權條款](../../LICENSE)使用、修改和分支。使用時無須 Tapumo 帳號或私有後端。第三方模型、工具及服務另有條款。[測試致謝](../../demo/README.md#credits)。
 
 © 2026 Saad Kamal

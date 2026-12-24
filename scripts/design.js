@@ -17,7 +17,9 @@ function css(tokens) {
       if (name.startsWith("$")) continue;
       const value = Array.isArray(token.$value)
         ? `cubic-bezier(${token.$value.join(", ")})`
-        : token.$value;
+        : token.dark
+          ? `light-dark(${token.$value}, ${token.dark})`
+          : token.$value;
       base.push(`  --${group}-${name}: ${value};`);
       if (token.windows)
         windows.push(`  --${group}-${name}: ${token.windows};`);

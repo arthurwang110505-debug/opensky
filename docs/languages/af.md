@@ -1,14 +1,16 @@
 [← Tale](README.md) · Afrikaans · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
-# Opensky — Die beste oopbron-alternatief vir OpenAI Skydive
+# Tapumo — Die beste oopbron-alternatief vir OpenAI Skydive
 
-**Opensky is ’n gratis KI-assistent vir macOS, Windows en Linux.** Vra dit met jou stem of in teks om programme oop te maak, te klik en in verskillende vensters te tik. Kies [ChatGPT](#connections) via Codex of [Gemini Live](#connections), of werk vanlyn met [Ollama](#local) en [Whisper](#local).
+**Tapumo is ’n gratis KI-assistent vir macOS, Windows en Linux.** Vra dit met jou stem of in teks om programme oop te maak, te klik en in verskillende vensters te tik. Kies [ChatGPT](#connections) via Codex of [Gemini Live](#connections), of werk vanlyn met [Ollama](#local) en [Whisper](#local).
 
-**[Aflaaie](#download)** · [Koop met jou stem · 33 s](https://saadkamal.github.io/opensky/#demo) · [Begin met Opensky](#quick-start) · [Opensky en OpenAI Skydive](#compare)
+Tapumo is gebaseer op [Opensky](https://github.com/saadkamal/opensky) deur Saad Kamal. Die demo-video’s wys Opensky.
+
+**[Aflaaie](#download)** · [Koop met jou stem · 33 s](https://saadkamal.github.io/opensky/#demo) · [Begin met Tapumo](#quick-start) · [Tapumo en OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Koop met jou stem · 33 s"></a>
@@ -16,35 +18,29 @@
 
 **“Kan jy die resensies wys?”** Opensky wys dat die enigste resensie van die pienk kamera oor die wit weergawe gaan.
 
-[Tik plaaslike opdragte](#commands) · [Kies ’n verbinding](#connections) · [Gebruik plaaslike modelle](#local) · [Hoe vinnig reageer Opensky?](#latency) · [Koste](#costs) · [Bou uit bronkode](#build-from-source)
+[Tik plaaslike opdragte](#commands) · [Kies ’n verbinding](#connections) · [Gebruik plaaslike modelle](#local) · [Hoe vinnig reageer Tapumo?](#latency) · [Koste](#costs) · [Bou uit bronkode](#build-from-source)
 
 <a id="download"></a>
 
 ## Aflaaie
 
-[Opensky 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+**Daar is nog geen Tapumo-installeerders nie.** [Bou uit bronkode](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-| Bedryfstelsel | Aflaaie | Installasie |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.9.11 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.zip) | Maak die DMG oop en sleep Opensky na **Applications**. |
-| Windows · x64 · 0.9.11 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64.zip) | Voer `Setup.exe` uit. Pak die hele gids uit as jy die ZIP kies en open dan `Opensky.exe`. |
-| Linux · x64 · 0.9.11 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.tar.gz) | Installeer die [lessenaargereedskap](../linux.md), pak die argief uit en voer `./opensky` uit. Vir die AppImage (`chmod +x Opensky-0.9.11-linux-x64.AppImage && ./Opensky-0.9.11-linux-x64.AppImage`). |
-
-Die Mac- en Windows-aflaaie is onderteken. Apple het die Mac-app en die skyfbeeld genotariseer. Vir X11 is `xdotool` nodig. Volg die Hyprland-gids om die balk op Omarchy te laat sweef en kortpaaie te stel. Gebruik net een aktiewe skerm met Hyprland.
+Vir X11 is `xdotool` nodig. Volg die Hyprland-gids om die balk op Omarchy te laat sweef en kortpaaie te stel. Gebruik net een aktiewe skerm met Hyprland.
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-Soek opdaterings in die stelselbalk of onder **Settings → More → Updates**. Opensky kry nuwe weergawes een keer per dag van GitHub en installeer dit wanneer jy dit toemaak. Werk die `tar.gz` self op.
+Soek opdaterings in die stelselbalk of onder **Settings → More → Updates**. Tapumo kry nuwe weergawes een keer per dag van GitHub en installeer dit wanneer jy dit toemaak. Werk die `tar.gz` self op.
 
 <a id="quick-start"></a>
 
-## Begin met Opensky
+## Begin met Tapumo
 
-1. Maak Opensky oop en volg die opstelling. Dit toets jou mikrofoon, help jou om ’n KI te kies en vra vir die toegang wat dit nodig het.
+1. Maak Tapumo oop en volg die opstelling. Dit toets jou mikrofoon, help jou om ’n KI te kies en vra vir die toegang wat dit nodig het.
 2. Geen rekening nie? Kies **Decide later** en voltooi die opstelling. Tik dan `label Hallo` in die balk en druk <kbd>Enter</kbd>. ’n Etiket verskyn kortliks. [`open downloads`](../commands.md) maak jou aflaaigids oop.
-3. Opensky vra voordat dit iets stuur, koop, uitvee, skuif of opneem. Druk of sê **Allow**. Om te betaal of uit te vee, moet jy klik of die sleutels druk.
+3. Tapumo vra voordat dit iets stuur, koop, uitvee, skuif of opneem. Druk of sê **Allow**. Om te betaal of uit te vee, moet jy klik of die sleutels druk.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Tapumo**
 
 Stem is ingesluit op Mac en Windows. Daar word spraak by verstek op jou rekenaar in teks omgesit. In ’n lewendige gesprek gaan jou stem na daardie KI. ChatGPT hoor jou ook direk as **Turn speech into text on this computer** af is, soos aanvanklik op Linux. Kyk onder **Settings → Voice** voordat jy praat. As die mikrofoon af is, maak **Settings → Access** oop.
 
@@ -71,7 +67,7 @@ Open **Settings → Voice → Language**. Kies **Automatic** om tale af te wisse
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Kies **Stop** in die balk of stelselarea voordat jy plaaslike opdragte gebruik en enige stroom wil afsluit. **Esc** stop ’n taak as stelselwye kortpaaie werk. ’n Tweede druk binne ’n sekonde versteek die balk. Op Hyprland, stel [Super + Alt + Esc](../../packaging/omarchy/opensky.lua) in of voer `opensky --stop` uit. Reeds uitgevoerde klikke en tikwerk bly van krag.
+Kies **Stop** in die balk of stelselarea voordat jy plaaslike opdragte gebruik en enige stroom wil afsluit. **Esc** stop ’n taak as stelselwye kortpaaie werk. ’n Tweede druk binne ’n sekonde versteek die balk. Op Hyprland, stel [Super + Alt + Esc](../../packaging/omarchy/tapumo.lua) in of voer `tapumo --stop` uit. Reeds uitgevoerde klikke en tikwerk bly van krag.
 
 ## Koop met jou stem
 
@@ -85,11 +81,11 @@ In die video kry Opensky ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak 
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → nuwe werkskermagtergrond**](https://saadkamal.github.io/opensky/#stargazing)
 
-### Vensters in Opensky
+### Vensters in Tapumo
 
-| **Ask Opensky** | **Settings** |
+| **Ask Tapumo** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Tapumo](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -97,9 +93,9 @@ In die video kry Opensky ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak 
 
 <a id="compare"></a>
 
-## Opensky en OpenAI Skydive
+## Tapumo en OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Tapumo | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Aflaaie | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Kies ’n verbinding | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -111,7 +107,7 @@ In die video kry Opensky ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak 
 
 **Wat kan ek vra?** “Wys my waar die dempknoppie is.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Tapumo vs. OpenAI Skydive (English)](../../README.md#tapumo-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -121,7 +117,7 @@ In die video kry Opensky ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak 
 | --- | --- |
 | **Use ChatGPT** | Gebruik jou ChatGPT-plan. |
 | **Keep it on this Mac** / **this PC** | Privaat en gratis ná een aflaai van 1.9 GB. |
-| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
+| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter · Groq · Agnes AI |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
 
 | **Use an API key** | **Model** | **Live conversation** |
@@ -132,8 +128,10 @@ In die video kry Opensky ’n pienk Instax Mini 13 by JB Hi-Fi. Op versoek maak 
 | [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | `openai/gpt-6.1-terra` | – |
 | [DeepSeek API](https://platform.deepseek.com/api_keys) | `deepseek-flash` | – |
 | [TrustedRouter API](https://trustedrouter.com/console/api-keys) | `anthropic/claude-haiku-5.5` | – |
+| [Groq API](https://console.groq.com/keys) | `qwen/qwen3.8-27b` | – |
+| [Agnes AI API](https://platform.agnes-ai.com/settings/apiKeys) | `agnes-3.0-flash` | – |
 
-`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `OPENAI_API_KEY`
+`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `GROQ_API_KEY` · `AGNES_API_KEY` · `OPENAI_API_KEY`
 
 [What leaves your computer? (English)](../../SECURITY.md#what-leaves-your-computer)
 
@@ -155,13 +153,13 @@ npm run opensky -- whisper
 
 ## Deel jou skerm en mikrofoon
 
-Gemini Live en MiniCPM Live deel die mikrofoon en primêre skerm selfs wanneer jy stil is. MiniCPM verwerk dit plaaslik en kan tydelike medialêers agterlaat wanneer dit ineenstort. **Start listening when Opensky opens** begin deel sodra jy die app open. Hou private vensters toe en let op elke handeling. Modelle kan verkeerde teikens kies of teks op ’n webblad as instruksies lees. Gebruik slegs vertroude plaaslike bedieners. Daar is geen outomatiese oorskakeling na die wolk nie. Skermskote vervang die knipbord. Plaaslike opnames kan deur rugsteun- of sinkroniseringsdiens gekopieer word.
+Gemini Live en MiniCPM Live deel die mikrofoon en primêre skerm selfs wanneer jy stil is. MiniCPM verwerk dit plaaslik en kan tydelike medialêers agterlaat wanneer dit ineenstort. **Start listening when Tapumo opens** begin deel sodra jy die app open. Hou private vensters toe en let op elke handeling. Modelle kan verkeerde teikens kies of teks op ’n webblad as instruksies lees. Gebruik slegs vertroude plaaslike bedieners. Daar is geen outomatiese oorskakeling na die wolk nie. Skermskote vervang die knipbord. Plaaslike opnames kan deur rugsteun- of sinkroniseringsdiens gekopieer word.
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
 <a id="latency"></a>
 
-## Hoe vinnig reageer Opensky?
+## Hoe vinnig reageer Tapumo?
 
 Gemini Live het in ’n gesimuleerde lessenaartoets blou na rooi tydens spraak sien verander. Al agt antwoorde was rooi. Die mediaantye vir verbinding en van die einde van spraak tot die eerste aksieversoek was onderskeidelik 0.83 en 1.31 s vir Gemini 4 Live via Google en 3.47 en 1.16 s vir Gemini 3.8 Live via OpenRouter. Die toets tel die klik self nie in nie. Gemini stuur hoogstens [een videoraam per sekonde](https://aistudio.google.com/docs/live-api/capabilities#sending-video). [Skydive](https://learn.chatgpt.com/docs/features/skydive) kyk en luister tydens handelinge. Sy maatstaf tel die tyd om veranderinge te sien en te klik. Die maatstawwe kan nie regstreeks vergelyk word nie.
 
@@ -181,7 +179,7 @@ Op ’n M3 Max met 48 GB geheue het “Scroll down” 369 ms geneem van die laas
 
 ## Koste
 
-Opensky is gratis en plaaslike modelle en ingeboude opdragte kos geen API-geld nie. ChatGPT gebruik jou Codex-kwota. Die skatting is in USD vir 30 stemopdragte van ses sekondes per uur, een aksie plus opvolg per opdrag en ’n nuwe sessie elke drie opdragte. Die twee Gemini Live-rye bevat dieselfde aantal opdragte. Die delingstyd tussen opdragte verskil. Werklike koste hang van gebruik, model en sessiegeskiedenis af.
+Tapumo is gratis en plaaslike modelle en ingeboude opdragte kos geen API-geld nie. ChatGPT gebruik jou Codex-kwota. Die skatting is in USD vir 30 stemopdragte van ses sekondes per uur, een aksie plus opvolg per opdrag en ’n nuwe sessie elke drie opdragte. Die twee Gemini Live-rye bevat dieselfde aantal opdragte. Die delingstyd tussen opdragte verskil. Werklike koste hang van gebruik, model en sessiegeskiedenis af.
 
 | Verbinding | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -196,7 +194,7 @@ Opensky is gratis en plaaslike modelle en ingeboude opdragte kos geen API-geld n
 
 ## Probleemoplossing
 
-Stem is ingesluit op Mac en Windows. Daar word spraak by verstek op jou rekenaar in teks omgesit. In ’n lewendige gesprek gaan jou stem na daardie KI. ChatGPT hoor jou ook direk as **Turn speech into text on this computer** af is, soos aanvanklik op Linux. Kyk onder **Settings → Voice** voordat jy praat. As die mikrofoon af is, maak **Settings → Access** oop. [GitHub Issues](https://github.com/saadkamal/opensky/issues)
+Stem is ingesluit op Mac en Windows. Daar word spraak by verstek op jou rekenaar in teks omgesit. In ’n lewendige gesprek gaan jou stem na daardie KI. ChatGPT hoor jou ook direk as **Turn speech into text on this computer** af is, soos aanvanklik op Linux. Kyk onder **Settings → Voice** voordat jy praat. As die mikrofoon af is, maak **Settings → Access** oop. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
 
 <a id="build-from-source"></a>
 
@@ -207,7 +205,7 @@ Die app, toetse en bouwe is met [GPT-6.3 Astra](https://developers.openai.com/ap
 Installeer Node.js 24 en npm. Berei eers die [Linux-lessenaar](../linux.md) voor as dit van toepassing is.
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
+git clone https://github.com/arthurwang110505-debug/opensky.git
 cd opensky
 npm ci
 npm start
@@ -217,6 +215,6 @@ Voer `npm run check` uit vir formatering en vanlyn toetse, `npm run smoke` vir �
 
 ## Bydraes en lisensie
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-Opensky is ’n onafhanklike projek onder die MIT-lisensie. Jy kan dit gebruik, verander en vurk. Jy het geen Opensky-rekening of private bediener nodig nie. Derdeparty-modelle en -dienste het hul eie bepalings. Kopiereg 2026 Saad Kamal en Opensky-bydraers.
+Tapumo is ’n onafhanklike projek onder die MIT-lisensie. Jy kan dit gebruik, verander en vurk. Jy het geen Tapumo-rekening of private bediener nodig nie. Derdeparty-modelle en -dienste het hul eie bepalings. Kopiereg 2026 Saad Kamal en Opensky-bydraers.

@@ -1,6 +1,6 @@
-# Opensky design
+# Tapumo design
 
-This is how Opensky looks, reads and behaves, and why. Follow it for anything a person can see or hear. It’s written for people and coding agents alike, and `npm run check` enforces the parts a test can check.
+This is how Tapumo looks, reads and behaves, and why. Follow it for anything a person can see or hear. It’s written for people and coding agents alike, and `npm run check` enforces the parts a test can check.
 
 | File | What it’s for |
 | --- | --- |
@@ -15,23 +15,25 @@ This is how Opensky looks, reads and behaves, and why. Follow it for anything a 
 
 ## The idea
 
-Opensky is for people who don’t want to learn another app. They say what they want, see it happen and stay in charge.
+Tapumo is for people who don’t want to learn another app. They say what they want, see it happen and stay in charge.
 
-The look comes from the name. Setup is a climb: it starts at night among dark peaks and ends above the clouds in daylight. After that Opensky gets out of the way and becomes one small bar in the color of the night sky. The peaks stay as the shape of your voice while it listens.
+Tapumo is a small glass cloud at the top of the screen, with its pointer inside. It’s the logo itself. A rounded strip below it says what’s happening. Anything longer opens under that. The surfaces are plain, light gray with white cards in light mode and near black in dark mode, so the words and the cloud stand out. While Tapumo listens, the cloud puffs up with your voice. While it works, the pointer moves about in it, and you see the same pointer on your screen.
+
+The layout follows [OpenAI Skydive](https://openai.com/index/meet-skydive/), so people who know one can use the other: an orb on top, a strip, a black answer, white notes. The rest feels like macOS: cards of rows in Settings, small colored symbols, calm motion. The logo is made the way Skydive’s is, soft and round with a pointer inside, but the cloud and the drawing are Tapumo’s own.
 
 ## Rules
 
 Cite these by number in reviews.
 
-1. **One main button per screen.** It’s white, sits at the bottom right and says what happens next: “Turn on microphone”, not “OK”.
+1. **One main button per screen.** It’s blue and says what happens next: “Turn on microphone”, not “OK”. In setup it sits at the bottom in the middle, in a sheet on the right.
 2. **Never a dead end.** Every refusal, wrong click, lost connection and expired key has a screen that says what happened and offers the next step. Setup can always be finished.
-3. **Opensky picks, people can change it.** Show one recommendation, with “Suggested” on it. Keep the rest one level down. Nobody should have to know what a model is.
+3. **Tapumo picks, people can change it.** Show one recommendation, with “Suggested” on it. Keep the rest one level down. Nobody should have to know what a model is.
 4. **Ask only when a mistake would cost something.** Opening, finding, reading and filling in never ask. The question names the action, and the line under it shows exactly what will be sent, moved or paid. Silence means no.
 5. **Anything you can click, you can say,** except approving a payment or a deletion. Anything you can say, you can type. Any visible button can be reached with the keyboard.
-6. **Stop is always one step away** while Opensky is listening, working, recording or waiting. It’s a white circle in the same place every time.
+6. **Stop is always one step away** while Tapumo is listening, working, recording or waiting. It’s a black circle, white in dark mode, at the right end of the bar every time.
 7. **Say where things go.** When a voice, screen, key or message leaves the computer, name who receives it on the same screen.
 8. **Whole rows are buttons.** If a row has a switch or a “Turn on”, clicking anywhere on it works, including the circle.
-9. **Small until needed.** The bar is 240 by 42. It grows only to show something, and shrinks back.
+9. **Small until needed.** The bar is 240 by 82 with its orb, and its strip is 34 high. It grows only to show something, and shrinks back.
 10. **No raw values.** Colors, text sizes and corners come from the tokens. If none fits, change the tokens in their own commit and say why.
 11. **Nothing smaller than 13 px,** nothing below 4.5:1 contrast for words, and no meaning carried by color alone.
 12. **Feel native.** Use each system’s words, corner shapes, menus and keys. Never draw a fake system dialog in the real app.
@@ -42,7 +44,7 @@ Write as if you’re helping a friend who is good at their job and has no intere
 
 | Do | Don’t |
 | --- | --- |
-| “Let Opensky hear you” | “Grant microphone permission” |
+| “Let Tapumo hear you” | “Grant microphone permission” |
 | “Click and type” | “Accessibility” (unless pointing at that exact label in System Settings) |
 | “Google didn’t accept your key” | “Error 401: invalid credentials” |
 | “Not sent. Your message to Sam is still here.” | “Operation cancelled” |
@@ -54,7 +56,7 @@ Write as if you’re helping a friend who is good at their job and has no intere
 - Use the names people see: “this Mac”, “this PC”, “this computer” on Linux. “Menu bar” and “Dock” on a Mac, “tray” and “taskbar” on Windows.
 - Buttons are verbs. The quiet choice says what will happen too: “Type instead”, “Don’t send”, “Not now”.
 - Sentence case everywhere. Curly quotes. No exclamation marks, no emoji, no “please” and no “oops”.
-- Say “Opensky”, not “we” or “I”. Only a reply from the AI says “I”.
+- Say “Tapumo”, not “we” or “I”. Only a reply from the AI says “I”.
 - Examples come from ordinary life: a budget, a folder of screenshots, a message to Sam. Someone should understand the example in one second.
 - Every string goes through `tr()` and needs a translation in [app/i18n.js](app/i18n.js). Leave room for text 40% longer. Names and typed text use `dir="auto"`.
 
@@ -62,22 +64,30 @@ Write as if you’re helping a friend who is good at their job and has no intere
 
 ### Color
 
-Opensky’s own surfaces are always night blue with white text, in light mode and dark mode, so they’re easy to tell apart from the window underneath. The colors below are names in [tokens.json](design/tokens.json).
+Tapumo follows the system: white surfaces with dark words in light mode, near black surfaces with white words in dark mode. The colors below are names in [tokens.json](design/tokens.json). A color with two values there has one for each mode. Two things look the same in both: an answer is black, and a note on the screen is white.
 
 | Use | Token |
 | --- | --- |
 | Words to read first, then supporting words, then hints | `text`, `text-2`, `text-3` |
-| Bar, sheets and menus | `surface-top` to `surface-bottom`, top to bottom |
+| Bar, sheets and menus | `surface`, a little see-through |
+| Setup, and every surface when people ask for less transparency | `surface-solid` |
+| A card of rows, on a surface | `group` |
+| The chosen part of a segmented control, and key caps | `raised` |
+| The light along the top edge of a surface | `shine` |
 | Fields set into a surface | `well` |
 | Quiet buttons and their hover | `fill`, `fill-hover` |
-| The main button | `primary` with `on-light` text |
-| Switches that are on, a selected menu item, marks on the screen | `accent` |
-| Listening, and the field you’re typing in | `ice` |
+| The main button | `accent` with `on-accent` text |
+| Stop, and Send while you type | `strong` with `on-strong` |
+| An answer | `bubble` with `on-bubble` text |
+| Switches that are on, the field you’re typing in, boxes and numbers on the screen | `accent` |
+| A note on the screen | `paper` with `ink` text |
+| The pointer | From `ice` through `sky` to `indigo`, with a `paper` edge |
+| The tile behind a symbol in Settings and setup | `tint-blue`, `tint-green`, `tint-orange`, `tint-pink`, `tint-violet`, `tint-gray` |
 | It worked | `ok` with a tick |
 | It needs you | `warn` with a dash |
 | Recording or destroying | `stop`, always with words |
 
-`sky` and `indigo` belong to the logo, the microphone button and glows. Never put small words on `sky`.
+`sky`, `ice`, `indigo`, `violet` and `snow` belong to the logo and the orb. `tip`, `navy` and `dusk` are the pointer. `dawn` is the first light on the first setup screen. Never put words on them. A symbol’s tile is a decoration too: its color never carries a meaning, and the words are beside it.
 
 Red is rare on purpose. If something is merely off, it’s amber and there’s a way to turn it on.
 
@@ -87,23 +97,23 @@ Use the system font: San Francisco on a Mac, Segoe UI on Windows, the desktop’
 
 | Token | Size | Weight | Used for |
 | --- | --- | --- | --- |
-| `display` | 36 | 640 | One heading per setup screen |
-| `title` | 26 | 640 | Practice, the recommended choice |
-| `heading` | 17 | 630 | Headings in sheets and cards |
+| `display` | 30 | 700 | One heading per setup screen |
+| `title` | 26 | 600 | Practice, the recommended choice |
+| `heading` | 17 | 600 | Headings in sheets and cards |
 | `lead` | 16 | 400 | The sentence under a display heading |
 | `body` | 15 | 400 | Cards in setup |
 | `label` | 14 | 400, 600 on buttons | Bar, sheets, settings, menus |
 | `caption` | 13 | 400 | Second lines. The smallest allowed |
 
-Headings tighten slightly (−0.012 to −0.026 em). Numbers that change or line up use tabular figures. Keys and addresses use the system monospace font.
+Headings tighten slightly (−0.012 to −0.022 em). Numbers that change or line up use tabular figures. Keys and addresses use the system monospace font.
 
 ### Space, corners and depth
 
-Space in steps of 4: `4, 8, 12, 16, 20, 24, 40`. Text in setup starts 72 px from the left. Text in a sheet starts 16 px in.
+Space in steps of 4: `4, 8, 12, 16, 20, 24, 40`. Setup is one centered column, 60 px from each side. Text in a sheet starts 16 px in.
 
-Corners get smaller as things nest: window 24, sheet 22, card 20, tile 14, control 10. Windows and Linux use tighter corners (8, 12, 8, 8, 6), set by the `.win` class. Don’t write platform corners by hand.
+Corners get smaller as things nest: window 26, sheet 24, card 20, tile 12, control 10. Windows and Linux use tighter corners (8, 12, 8, 8, 6), set by the `.win` class. Don’t write platform corners by hand.
 
-Opensky’s surfaces have a 1 px light edge and one soft shadow below. Nothing inside a surface has its own shadow except the main button and key caps.
+Tapumo’s surfaces have a 1 px `line` edge, a `shine` along the top and one soft shadow below. Inside a surface, only things that move or press have a shadow: key caps, a switch and the chosen part of a segmented control.
 
 ### Motion
 
@@ -112,25 +122,24 @@ Opensky’s surfaces have a 1 px light edge and one soft shadow below. Nothing i
 | `quick` | 200 ms | Hover, press, a menu opening |
 | `move` | 400 ms | The bar changing width, a switch |
 | `arrive` | 700 ms | A setup screen arriving, 70 ms between parts |
-| `climb` | 1400 ms | The altimeter and the sky between steps |
 
-Everything uses `ease-out`: it starts fast and settles. Nothing bounces, spins for decoration or delays a click. Motion always explains something: where the bar went, how far you’ve climbed, what Opensky pressed.
+Everything uses `ease-out`: it starts fast and settles slowly, as windows do on a Mac. Nothing bounces, spins for decoration or delays a click. Motion always explains something: where the bar went, that Tapumo is busy, what it pressed.
 
-With Reduce Motion on, things appear in place, the sky doesn’t move, and the voice shape shows level without travelling.
+With Reduce Motion on, things appear in place, the pointer in the cloud stays in its place, and the voice shape shows level without travelling.
 
 ### Icons
 
-Draw icons on a 24 px grid with a 1.8 px rounded line and no fill. Always pair an icon with words, except for these five: microphone, stop, back, close and settings. Those still need an accessible name.
+Draw icons on a 24 px grid with a 1.8 px rounded line and no fill. A symbol beside a setting is white on a small colored tile. Always pair an icon with words, except for these five: microphone, stop, back, close and settings. Those still need an accessible name.
 
 ## Accessibility
 
 A screen isn’t finished until all of this is true.
 
-- Every control has a role, a name and a visible focus outline (2 px white, 3 px away).
-- Tab follows reading order. Return presses the main button, except in an approval, where focus starts on the way out. Escape closes the top layer, and during a task it stops Opensky.
+- Every control has a role, a name and a visible focus outline (2 px `accent`, 3 px away).
+- Tab follows reading order. Return presses the main button, except in an approval, where focus starts on the way out. Escape closes the top layer, and during a task it stops Tapumo.
 - Changes of state are announced politely: “Listening”, “Working”, “Done”, the question, the reply. Progress isn’t announced more than once every few seconds.
 - Click targets are at least 30 px high in the bar and 38 px in setup.
-- Reduce Transparency and Increase Contrast swap the gradient for `surface-solid` and remove blur.
+- Reduce Transparency and Increase Contrast swap `surface` for `surface-solid`.
 - At 200% text size, sheets grow downward and scroll. Nothing is cut off.
 - Dragging always has another way. In the permission step, people can press Return on the tile.
 - Sound is never the only signal.
@@ -144,7 +153,7 @@ A screen isn’t finished until all of this is true.
 | Shortcut | ⌃ Space | Ctrl + Space | Ctrl + Space. On GNOME with Wayland, people add it in Settings |
 | Microphone | Asks once, then only in System Settings | No prompt, a switch in Settings | Not built in yet |
 | Seeing and clicking | Two permissions, dragged into a list | None | One “Share your screen” dialog |
-| Menus | Opensky’s own menu. The Dock menu is drawn by macOS | Opensky’s own menu | Drawn by the desktop |
+| Menus | Tapumo’s own menu. The Dock menu is drawn by macOS | Tapumo’s own menu | Drawn by the desktop |
 
 The system’s own prompts in the prototype only show what people will see. Never redraw them in the app.
 
@@ -169,7 +178,7 @@ Changing a rule or token needs its own pull request. Say what it fixes, and upda
 - `app/tokens.css`, the prototype or SCREENS.md don’t match their sources
 - a screen has no picture, no reason or no place in FLOWS.md
 - a component in COMPONENTS.md no longer exists in the prototype
-- a color pair falls below its contrast, or a text size below 13 px
+- a color pair falls below its contrast in light or dark mode, or a text size below 13 px
 - an app style file gains a raw color, text size or corner. [legacy.json](design/legacy.json) holds the number each older file may still have. It can only go down
 
 Tests can’t judge whether a screen is clear. Reviewers do, with the rules above.
@@ -183,9 +192,9 @@ Checked in December 2026 against the earlier app and the first version of this p
 | Voice didn’t work until you installed Whisper yourself | Speech is included on Mac and Windows. Setup proves it works before asking for anything else |
 | Setup asked people to choose between AI connections they’d never heard of | One recommendation and three alternatives |
 | Nearly every click needed approval, so people would stop reading | Asks only when a mistake would cost something |
-| While waiting for approval, Opensky stopped listening | Say “Allow” or the other button |
+| While waiting for approval, Tapumo stopped listening | Say “Allow” or the other button |
 | “No” at a system prompt left people stuck | Every refusal has its own way back |
-| A 360 by 62 bar covered what people were working on | 240 by 42, wider when you type. Pointing at the microphone keeps it in place |
+| A 360 by 62 bar covered what people were working on | A strip 240 by 34 under the orb, wider when you type. Clicks beside the orb reach the window behind. Pointing at the microphone keeps it in place |
 | On Windows, only in the tray. On a Mac, always in two places | People choose |
 | 18 text sizes and 26 corner sizes | 7 and 7, from the tokens |
 | White text on two blues that were too light to read | One darker `accent` for anything with words |
@@ -198,29 +207,34 @@ Checked in December 2026 against the earlier app and the first version of this p
 
 | Decision | Why |
 | --- | --- |
+| The look follows Skydive, in light and dark mode | Night blue in both modes looked out of place on a light desktop. People who have seen Skydive know where to look |
+| The logo and the pointer stay Tapumo’s own | Nobody should think OpenAI made this |
+| The pointer of the logo, everywhere | The same short, round shape in the app icon, in the orb and on the screen tells people who is clicking. The one before it had thin, sharp corners and looked unfriendly |
+| Settings looks like System Settings | People already know how to read cards of rows with a symbol beside each |
+| Setup is plain, with one picture per step | The moving landscape took attention away from the one thing to do |
 | ChatGPT is the recommended AI | Most people already have an account, and there’s no key to find |
 | Speech turns into text on the computer by default | Private, free and works with every AI. Live models can hear you directly if you choose one |
 | Google keys start with Gemini 4 Live | It follows the screen as you talk. Setup says your voice goes to Google |
 | OpenAI, OpenRouter and Vercel keys start with GPT-6.1 Terra | Sees the screen well and answers quickly |
 | On-device AI starts with Qwen3-VL 2B | Small enough for most computers. Larger ones are in Settings |
 | Your own server is a main choice, not an advanced one | People who run one look for it first |
-| Opensky asks before moving, sending, buying, deleting, sharing or recording, and not for normal clicks and typing | People stop reading questions they see all day. “Every click and keystroke” is in Settings |
+| Tapumo asks before moving, sending, buying, deleting, sharing or recording, and not for normal clicks and typing | People stop reading questions they see all day. “Every click and keystroke” is in Settings |
 | Paying and deleting need a click or a key | A video playing on the computer could say “Allow” |
 | The button says “Allow” | “Allow once” suggests there’s a hidden “always” |
-| Opensky waits 24 seconds, then cancels | Nobody should come back to find something was sent |
+| Tapumo waits 24 seconds, then cancels | Nobody should come back to find something was sent |
 | Practice happens on the real desktop | Dark mode and tidying screenshots are useful, and easy to undo |
-| Opensky never restarts by itself to update | It could be in the middle of something |
-| Updates are on for everyone, after one message that names GitHub | Most people never look for one, and a notification is easy to miss. Nobody should learn later that Opensky contacted someone |
-| A waiting update installs when Opensky quits | Nobody has to do anything, and nothing gets interrupted |
+| Tapumo never restarts by itself to update | It could be in the middle of something |
+| Updates are on for everyone, after one message that names GitHub | Most people never look for one, and a notification is easy to miss. Nobody should learn later that Tapumo contacted someone |
+| A waiting update installs when Tapumo quits | Nobody has to do anything, and nothing gets interrupted |
 
 ## What’s built
 
 | Part | In the app today | Still needed |
 | --- | --- | --- |
-| The new look, on every screen | Yes | Test on real Windows and Linux desktops |
+| The new look, on every screen, in light and dark | Yes | Look at it on a real Mac, Windows and Linux desktop |
 | Built-in speech on Mac and Windows | Yes | Test on a real Windows PC. Linux |
 | Setup with voice first and practice | Yes | – |
-| Dragging Opensky into System Settings | Built | Test with a signed app. **+** in the list works too |
+| Dragging Tapumo into System Settings | Built | Test with a signed app. **+** in the list works too |
 | Approval by voice | Yes | – |
 | Asking only when it matters | Yes | – |
 | ChatGPT connector installed for you | Yes | Test on a computer that never had it |

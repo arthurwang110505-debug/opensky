@@ -5,18 +5,15 @@ function bubble(text) {
   label.textContent = text;
   return label;
 }
-// The logo's peak points at the exact coordinate. Its label stays off it.
+// The pointer of the logo, small enough to work with. Its white edge ends at
+// 4, 4, and that's the exact place it points at.
+const cursor =
+  '<linearGradient id="ink" x2=".3" y2="1"><stop/><stop offset=".55"/><stop offset="1"/></linearGradient><path d="M10.23 4.01 27.93 11.21A5.1 5.1 0 0 1 27.87 20.68L24.07 22.17Q21.46 23.2 20.35 25.78L18.7 29.64A5.1 5.1 0 0 1 9.13 29.1L3.43 10.2A5.1 5.1 0 0 1 10.23 4.01z"/>';
 function pointer() {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  // Center the outer edge of the stroked peak on the Windows target.
-  svg.setAttribute(
-    "viewBox",
-    navigator.platform.startsWith("Win")
-      ? "14.43 22.727 108 84"
-      : "14.500 22 108 84",
-  );
+  svg.setAttribute("viewBox", "0 0 40 40");
   svg.setAttribute("aria-hidden", "true");
-  svg.innerHTML = '<path d="M18 87 65 29q4-5 7 1l37 57-38-24z"/>';
+  svg.innerHTML = cursor;
   return svg;
 }
 function placeLabel(

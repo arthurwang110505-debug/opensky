@@ -1,14 +1,16 @@
 [← மொழிகள்](README.md) · தமிழ் · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
-# Opensky — OpenAI Skydive-க்கான சிறந்த திறந்த மூல மாற்று
+# Tapumo — OpenAI Skydive-க்கான சிறந்த திறந்த மூல மாற்று
 
-**Opensky என்பது macOS, Windows மற்றும் Linux கணினிகளுக்கான இலவச AI உதவியாளர்.** செயலிகளைத் திறக்கவும் வெவ்வேறு சாளரங்களில் கிளிக் செய்யவும் தட்டச்சு செய்யவும் குரல் அல்லது எழுத்து மூலம் கேட்கலாம். Codex வழியாக [ChatGPT](#connections)-ஐப் பயன்படுத்துங்கள் அல்லது [Gemini Live](#connections)-ஐத் தேர்ந்தெடுங்கள். இணையமின்றி வேலை செய்ய [Ollama](#local) மற்றும் [Whisper](#local)-ஐப் பயன்படுத்துங்கள்.
+**Tapumo என்பது macOS, Windows மற்றும் Linux கணினிகளுக்கான இலவச AI உதவியாளர்.** செயலிகளைத் திறக்கவும் வெவ்வேறு சாளரங்களில் கிளிக் செய்யவும் தட்டச்சு செய்யவும் குரல் அல்லது எழுத்து மூலம் கேட்கலாம். Codex வழியாக [ChatGPT](#connections)-ஐப் பயன்படுத்துங்கள் அல்லது [Gemini Live](#connections)-ஐத் தேர்ந்தெடுங்கள். இணையமின்றி வேலை செய்ய [Ollama](#local) மற்றும் [Whisper](#local)-ஐப் பயன்படுத்துங்கள்.
 
-**[பதிவிறக்கம்](#download)** · [குரல் மூலம் பொருள் வாங்குதல் · 33 s](https://saadkamal.github.io/opensky/#demo) · [விரைவாகத் தொடங்குங்கள்](#quick-start) · [Opensky மற்றும் OpenAI Skydive ஒப்பீடு](#compare)
+Tapumo, Saad Kamal உருவாக்கிய [Opensky](https://github.com/saadkamal/opensky) ஐ அடிப்படையாகக் கொண்டது. விளக்கக் காணொளிகளில் தெரிவது Opensky.
+
+**[பதிவிறக்கம்](#download)** · [குரல் மூலம் பொருள் வாங்குதல் · 33 s](https://saadkamal.github.io/opensky/#demo) · [விரைவாகத் தொடங்குங்கள்](#quick-start) · [Tapumo மற்றும் OpenAI Skydive ஒப்பீடு](#compare)
 
 <p align="center">
   <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="குரல் மூலம் பொருள் வாங்குதல் · 33 s"></a>
@@ -22,17 +24,11 @@
 
 ## பதிவிறக்கம்
 
-[Opensky 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+**Tapumo-க்கு இன்னும் தயாரான நிறுவி இல்லை.** [மூலக் குறியீட்டிலிருந்து உருவாக்குதல்](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-ட்ரேயில் அல்லது **Settings → More → Updates** இல் புதுப்பிப்புகளைத் தேடுங்கள். Opensky தினமும் ஒருமுறை GitHub-இலிருந்து புதிய பதிப்புகளைப் பெற்று, நீங்கள் அதை மூடும்போது நிறுவும். `tar.gz`-ஐ நீங்களே புதுப்பிக்க வேண்டும்.
+ட்ரேயில் அல்லது **Settings → More → Updates** இல் புதுப்பிப்புகளைத் தேடுங்கள். Tapumo தினமும் ஒருமுறை GitHub-இலிருந்து புதிய பதிப்புகளைப் பெற்று, நீங்கள் அதை மூடும்போது நிறுவும். `tar.gz`-ஐ நீங்களே புதுப்பிக்க வேண்டும்.
 
-| OS | பதிவிறக்கம் | நிறுவுதல் |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.9.11 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.zip) | DMG கோப்பைத் திறந்து Opensky ஐ **Applications** கோப்புறைக்கு இழுக்கவும். |
-| Windows · x64 · 0.9.11 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64.zip) | நிறுவியை இயக்கவும். ZIP என்றால் முழுக் கோப்புறையையும் பிரித்த பின் `Opensky.exe` இயக்கவும். |
-| Linux · x64 · 0.9.11 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.tar.gz) | AppImage இயக்க `chmod +x Opensky-0.9.11-linux-x64.AppImage && ./Opensky-0.9.11-linux-x64.AppImage`. **tar.gz** · [டெஸ்க்டாப் கருவிகளை](../linux.md) நிறுவி, கோப்புகளைப் பிரித்து `./opensky` இயக்கவும். |
-
-Mac மற்றும் Windows கோப்புகள் மின்னணுக் கையொப்பம் பெற்றவை. Mac செயலியையும் வட்டு படிமத்தையும் Apple சான்றளித்துள்ளது. Omarchy / Hyprland பயன்படுத்தும்போது ஒரே ஒரு திரையை மட்டும் இயக்கவும். X11 இல் `xdotool` பயன்படுகிறது.
+Omarchy / Hyprland பயன்படுத்தும்போது ஒரே ஒரு திரையை மட்டும் இயக்கவும். X11 இல் `xdotool` பயன்படுகிறது.
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 
@@ -50,18 +46,18 @@ JB Hi-Fi தளத்தில் இளஞ்சிவப்பு Instax Mini 
 
 ## விரைவாகத் தொடங்குங்கள்
 
-1. Opensky-ஐத் திறந்து அமைப்பைப் பின்பற்றுங்கள். அது மைக்ரோஃபோனைச் சோதிக்கும், AI தேர்வு செய்ய உதவும், தேவையான அனுமதியைக் கேட்கும்.
+1. Tapumo-ஐத் திறந்து அமைப்பைப் பின்பற்றுங்கள். அது மைக்ரோஃபோனைச் சோதிக்கும், AI தேர்வு செய்ய உதவும், தேவையான அனுமதியைக் கேட்கும்.
 2. கணக்கு இல்லையா? **Decide later** தேர்ந்தெடுத்து அமைப்பை முடிக்கவும். பிறகு பட்டியில் `label வணக்கம்` எனத் தட்டச்சு செய்து <kbd>Enter</kbd> அழுத்தவும். ஒரு லேபிள் சிறிது நேரம் தோன்றும். [`open downloads`](../commands.md) உங்கள் பதிவிறக்கக் கோப்புறையைத் திறக்கும்.
-3. எதையாவது அனுப்ப, வாங்க, நீக்க, நகர்த்த அல்லது பதிவு செய்யும் முன் Opensky கேட்கும். **Allow** அழுத்துங்கள் அல்லது சொல்லுங்கள். பணம் செலுத்த அல்லது நீக்க, கிளிக் செய்ய வேண்டும் அல்லது விசைகளை அழுத்த வேண்டும்.
+3. எதையாவது அனுப்ப, வாங்க, நீக்க, நகர்த்த அல்லது பதிவு செய்யும் முன் Tapumo கேட்கும். **Allow** அழுத்துங்கள் அல்லது சொல்லுங்கள். பணம் செலுத்த அல்லது நீக்க, கிளிக் செய்ய வேண்டும் அல்லது விசைகளை அழுத்த வேண்டும்.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Tapumo**
 
 Mac மற்றும் Windows இல் குரல் வசதி சேர்ந்தே வருகிறது. அங்கு உங்கள் பேச்சு இயல்பாக உங்கள் கணினியிலேயே உரையாக மாறும். நேரடி உரையாடலில் உங்கள் குரல் அந்த AI-க்குச் செல்லும். **Turn speech into text on this computer** அணைந்திருந்தால் ChatGPT-யும் உங்களை நேரடியாகக் கேட்கும். Linux இல் தொடக்கத்தில் அது அணைந்திருக்கும். பேசுவதற்கு முன் **Settings → Voice** பாருங்கள். மைக்ரோஃபோன் அணைந்திருந்தால் **Settings → Access** திறக்கவும்.
 
 > [!IMPORTANT]
-> பட்டை அல்லது கணினித் தட்டில் **Stop** அமர்வை முடிக்கும். கணினி முழுவதும் குறுக்குவிசை இயங்கினால் <kbd>Esc</kbd> வேலை நிறுத்தும், ஒரு வினாடிக்குள் மீண்டும் அழுத்தினால் பட்டை மறையும். Hyprland இல் <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> உடன் `opensky --stop` இணைக்கலாம். **பேசாத நேரத்திலும் Gemini Live மற்றும் MiniCPM Live மைக்ரோஃபோனையும் முதன்மைத் திரையையும் பகிரும்.** MiniCPM இதே கணினியில் செயலாக்கும். **Start listening when Opensky opens** இருந்தால் செயலியைத் திறந்ததுமே பகிர்வு தொடங்கும். தனிப்பட்ட சாளரங்களை மூடி ஒவ்வொரு செயலையும் கவனிக்கவும். ஏற்கெனவே நடந்த செயலை **Stop** திரும்பப் பெறாது.
+> பட்டை அல்லது கணினித் தட்டில் **Stop** அமர்வை முடிக்கும். கணினி முழுவதும் குறுக்குவிசை இயங்கினால் <kbd>Esc</kbd> வேலை நிறுத்தும், ஒரு வினாடிக்குள் மீண்டும் அழுத்தினால் பட்டை மறையும். Hyprland இல் <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> உடன் `tapumo --stop` இணைக்கலாம். **பேசாத நேரத்திலும் Gemini Live மற்றும் MiniCPM Live மைக்ரோஃபோனையும் முதன்மைத் திரையையும் பகிரும்.** MiniCPM இதே கணினியில் செயலாக்கும். **Start listening when Tapumo opens** இருந்தால் செயலியைத் திறந்ததுமே பகிர்வு தொடங்கும். தனிப்பட்ட சாளரங்களை மூடி ஒவ்வொரு செயலையும் கவனிக்கவும். ஏற்கெனவே நடந்த செயலை **Stop** திரும்பப் பெறாது.
 
-[Opensky · Security](../../SECURITY.md)
+[Tapumo · Security](../../SECURITY.md)
 
 ### தமிழில் பயன்படுத்துதல்
 
@@ -71,9 +67,9 @@ Mac மற்றும் Windows இல் குரல் வசதி சே�
 
 ## திரைப் படங்கள்
 
-| **Ask Opensky** | **Settings** |
+| **Ask Tapumo** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Tapumo](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -81,9 +77,9 @@ Mac மற்றும் Windows இல் குரல் வசதி சே�
 
 <a id="compare"></a>
 
-## Opensky மற்றும் OpenAI Skydive ஒப்பீடு
+## Tapumo மற்றும் OpenAI Skydive ஒப்பீடு
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Tapumo | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | பதிவிறக்கம் | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | இணைப்பும் மாதிரியும் | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -93,9 +89,9 @@ Mac மற்றும் Windows இல் குரல் வசதி சே�
 
 **இணையம் இல்லாமல் குரல் மூலம் இயக்க முடியுமா?** முடியும். **Keep it on this Mac** / **this PC** — ஒருமுறை 1.9 GB பதிவிறக்கிய பிறகு தனிப்பட்டது, இலவசம். [உங்கள் கணினியிலேயே இயக்குதல்](#local)
 
-**Opensky-யிடம் என்ன கேட்கலாம்?** “மைக்ரோஃபோனை முடக்கும் பொத்தானைக் காட்டு.”
+**Tapumo-யிடம் என்ன கேட்கலாம்?** “மைக்ரோஃபோனை முடக்கும் பொத்தானைக் காட்டு.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Tapumo vs. OpenAI Skydive (English)](../../README.md#tapumo-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -105,7 +101,7 @@ Mac மற்றும் Windows இல் குரல் வசதி சே�
 | --- | --- |
 | **Use ChatGPT** | உங்கள் ChatGPT திட்டத்தைப் பயன்படுத்தும். |
 | **Keep it on this Mac** / **this PC** | ஒருமுறை 1.9 GB பதிவிறக்கிய பிறகு தனிப்பட்டது, இலவசம். |
-| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
+| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter · Groq · Agnes AI |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
 
 | **Use an API key** | **Model** | **Live conversation** |
@@ -116,8 +112,10 @@ Mac மற்றும் Windows இல் குரல் வசதி சே�
 | [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | `openai/gpt-6.1-terra` | – |
 | [DeepSeek API](https://platform.deepseek.com/api_keys) | `deepseek-flash` | – |
 | [TrustedRouter API](https://trustedrouter.com/console/api-keys) | `anthropic/claude-haiku-5.5` | – |
+| [Groq API](https://console.groq.com/keys) | `qwen/qwen3.8-27b` | – |
+| [Agnes AI API](https://platform.agnes-ai.com/settings/apiKeys) | `agnes-3.0-flash` | – |
 
-`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `OPENAI_API_KEY`
+`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `GROQ_API_KEY` · `AGNES_API_KEY` · `OPENAI_API_KEY`
 
 [What leaves your computer? (English)](../../SECURITY.md#what-leaves-your-computer)
 
@@ -143,7 +141,7 @@ npm run opensky -- whisper
 
 செயலி எப்போது திரையைப் படம் எடுக்கிறது, பல மாதிரிகள் ஏன் ஒரே தேர்வுப்பெட்டியைத் தவறவிட்டன, நேரலை ஒலி மற்றும் காணொளிச் சோதனையில் என்ன தெரிந்தது என்பவற்றை எழுதியுள்ளேன். [தொழில்நுட்பக் கட்டுரை](https://saadkamal.github.io/opensky/inside-opensky/)
 
-Skydive வேலை செய்யும் போதே பார்க்கும், கேட்கும். முழு டெஸ்க்டாப் அமர்வுக்கான பொதுவான OpenAI API எனக்குக் கிடைக்கவில்லை. Gemini Live செயல் நடக்கும்போதே புதுப்பிக்கும், ஆனால் காணொளி ஒரு வினாடிக்கு ஒரு சட்டகம். Opensky முதலில் உள்ளமைக்கப்பட்ட கட்டளைகளைப் பார்க்கிறது, தேவைக்கேற்ப திரையைப் படம் எடுக்கிறது.
+Skydive வேலை செய்யும் போதே பார்க்கும், கேட்கும். முழு டெஸ்க்டாப் அமர்வுக்கான பொதுவான OpenAI API எனக்குக் கிடைக்கவில்லை. Gemini Live செயல் நடக்கும்போதே புதுப்பிக்கும், ஆனால் காணொளி ஒரு வினாடிக்கு ஒரு சட்டகம். Tapumo முதலில் உள்ளமைக்கப்பட்ட கட்டளைகளைப் பார்க்கிறது, தேவைக்கேற்ப திரையைப் படம் எடுக்கிறது.
 
 பேச்சின் நடுவே போலித் திரையை நீலத்திலிருந்து சிவப்பாக மாற்றினேன். எட்டு முயற்சியிலும் சிவப்பு எனத் தெரிவித்தது. Gemini 4 Live, Gemini 3.8 Live இணைப்பு நடுநிலை 0.83, 3.47 வினாடிகள். பேச்சு முடிவிலிருந்து முதல் செயல் கோரிக்கை 1.31, 1.16 வினாடிகள். செயற்கைக் குரலும் உண்மை API யும் பயன்படுத்தப்பட்டன. கிளிக் அல்லது தட்டச்சு முன்பே அளவீடு முடிந்தது.
 
@@ -165,7 +163,7 @@ MiniCPM Live தயார் நிலையில் ஆறு சோதனை�
 
 ## செலவு
 
-Opensky இலவசம். உள்ளமைக்கப்பட்ட கட்டளைகள், உள்ளூர் மாதிரிகளுக்கு API கட்டணம் இல்லை. ChatGPT Codex ஒதுக்கீட்டைப் பயன்படுத்துகிறது. USD செலவு மதிப்பீடு ஒரு மணி நேரத்திற்கு 6 வினாடி வீதம் 30 கட்டளைகள், ஒவ்வொன்றுக்கும் ஒரு செயலும் தொடர் பதிலும், மூன்று கட்டளைக்கு ஒரு புதிய அமர்வு என்று கணக்கிடப்பட்டது. Gemini Live இரு கணக்கிலும் கட்டளைகள் ஒரே எண்ணிக்கை, பகிர்வு நேரம் வேறு.
+Tapumo இலவசம். உள்ளமைக்கப்பட்ட கட்டளைகள், உள்ளூர் மாதிரிகளுக்கு API கட்டணம் இல்லை. ChatGPT Codex ஒதுக்கீட்டைப் பயன்படுத்துகிறது. USD செலவு மதிப்பீடு ஒரு மணி நேரத்திற்கு 6 வினாடி வீதம் 30 கட்டளைகள், ஒவ்வொன்றுக்கும் ஒரு செயலும் தொடர் பதிலும், மூன்று கட்டளைக்கு ஒரு புதிய அமர்வு என்று கணக்கிடப்பட்டது. Gemini Live இரு கணக்கிலும் கட்டளைகள் ஒரே எண்ணிக்கை, பகிர்வு நேரம் வேறு.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -190,9 +188,9 @@ Opensky இலவசம். உள்ளமைக்கப்பட்ட கட
 
 ## சிக்கல் தீர்வு
 
-Mac மற்றும் Windows இல் குரல் வசதி சேர்ந்தே வருகிறது. அங்கு உங்கள் பேச்சு இயல்பாக உங்கள் கணினியிலேயே உரையாக மாறும். நேரடி உரையாடலில் உங்கள் குரல் அந்த AI-க்குச் செல்லும். **Turn speech into text on this computer** அணைந்திருந்தால் ChatGPT-யும் உங்களை நேரடியாகக் கேட்கும். Linux இல் தொடக்கத்தில் அது அணைந்திருக்கும். பேசுவதற்கு முன் **Settings → Voice** பாருங்கள். மைக்ரோஃபோன் அணைந்திருந்தால் **Settings → Access** திறக்கவும். [GitHub Issues](https://github.com/saadkamal/opensky/issues)
+Mac மற்றும் Windows இல் குரல் வசதி சேர்ந்தே வருகிறது. அங்கு உங்கள் பேச்சு இயல்பாக உங்கள் கணினியிலேயே உரையாக மாறும். நேரடி உரையாடலில் உங்கள் குரல் அந்த AI-க்குச் செல்லும். **Turn speech into text on this computer** அணைந்திருந்தால் ChatGPT-யும் உங்களை நேரடியாகக் கேட்கும். Linux இல் தொடக்கத்தில் அது அணைந்திருக்கும். பேசுவதற்கு முன் **Settings → Voice** பாருங்கள். மைக்ரோஃபோன் அணைந்திருந்தால் **Settings → Access** திறக்கவும். [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
 
-[Linux / Omarchy](../linux.md) · [`opensky.lua`](../../packaging/omarchy/opensky.lua) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -203,7 +201,7 @@ Codex இல் [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gp
 Node.js 24 மற்றும் npm தேவை. Linux இல் முதலில் [டெஸ்க்டாப் கருவிகளை](../linux.md) நிறுவவும்.
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
+git clone https://github.com/arthurwang110505-debug/opensky.git
 cd opensky
 npm ci
 npm start
@@ -213,6 +211,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-Opensky தனித்த திட்டம். [MIT உரிமத்தின்](../../LICENSE) கீழ் பயன்படுத்தலாம், மாற்றலாம், கிளை உருவாக்கலாம். Opensky கணக்கோ தனிச் சேவையகமோ தேவையில்லை. மூன்றாம் தரப்புச் சேவைகளுக்கும் மாதிரிகளுக்கும் தனி விதிகள் உண்டு. [சோதனைகளுக்குப் பங்களித்தவர்கள்](../../demo/README.md#credits).
+Tapumo தனித்த திட்டம். [MIT உரிமத்தின்](../../LICENSE) கீழ் பயன்படுத்தலாம், மாற்றலாம், கிளை உருவாக்கலாம். Tapumo கணக்கோ தனிச் சேவையகமோ தேவையில்லை. மூன்றாம் தரப்புச் சேவைகளுக்கும் மாதிரிகளுக்கும் தனி விதிகள் உண்டு. [சோதனைகளுக்குப் பங்களித்தவர்கள்](../../demo/README.md#credits).
 
 © 2026 Saad Kamal

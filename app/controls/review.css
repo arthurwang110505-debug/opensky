@@ -1,32 +1,41 @@
+/* The same orb and bar as app/bar.css, in the same place, so nothing jumps when
+   the question covers them. */
 main {
-  border-radius: var(--radius-sheet);
-  overflow: hidden;
   width: 352px;
 }
 header {
   align-items: center;
   display: flex;
-  gap: 9px;
-  height: 42px;
-  padding: 0 6px 0 7px;
+  flex-direction: column;
+  height: 82px;
 }
-header img {
-  border-radius: var(--radius-small);
-  height: 28px;
-  width: 28px;
+.orb {
+  z-index: 1;
+}
+#pill {
+  align-items: center;
+  border-radius: var(--radius-pill);
+  display: flex;
+  gap: 8px;
+  height: 34px;
+  margin-top: -8px;
+  max-width: 100%;
+  padding: 0 4px 0 15px;
+}
+#pill .rnd {
+  height: 26px;
+  width: 26px;
 }
 #waiting {
-  flex: 1;
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-#wave {
-  height: 26px;
-  width: 56px;
-}
 section {
-  padding: 4px 16px 16px;
+  border-radius: var(--radius-sheet);
+  margin-top: 8px;
+  padding: 16px;
 }
 #details {
   max-height: 160px;
@@ -51,9 +60,9 @@ section {
   object-fit: contain;
 }
 #ring {
-  border: 3px solid var(--color-sky);
+  border: 3px solid var(--color-accent);
   border-radius: var(--radius-control);
-  box-shadow: 0 0 0 2px var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-paper);
   height: 40px;
   position: absolute;
   transform: translate(-50%, -50%);

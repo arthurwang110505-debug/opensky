@@ -27,6 +27,8 @@ const names = {
   custom: "OpenAI-compatible API",
   openrouter: "OpenRouter",
   trustedrouter: "TrustedRouter",
+  groq: "Groq",
+  agnes: "Agnes AI",
   routerlive: "OpenRouter",
   gemini: "Google",
 };
@@ -40,6 +42,8 @@ const slots = {
   custom: "customSecret",
   openrouter: "routerSecret",
   trustedrouter: "trustedRouterSecret",
+  groq: "groqSecret",
+  agnes: "agnesSecret",
   routerlive: "routerSecret",
   gemini: "geminiSecret",
 };
@@ -49,9 +53,11 @@ const variables = {
   api: "OPENAI_API_KEY",
   vercel: "AI_GATEWAY_API_KEY",
   deepseek: "DEEPSEEK_API_KEY",
-  custom: "OPENSKY_CUSTOM_API_KEY",
+  custom: "TAPUMO_CUSTOM_API_KEY",
   openrouter: "OPENROUTER_API_KEY",
   trustedrouter: "TRUSTEDROUTER_API_KEY",
+  groq: "GROQ_API_KEY",
+  agnes: "AGNES_API_KEY",
   routerlive: "OPENROUTER_API_KEY",
   gemini: "GEMINI_API_KEY",
 };
@@ -60,7 +66,7 @@ const variables = {
 function takeProviderEnvironment(env) {
   const settings = Object.create(null);
   const names = new Set(Object.values(variables));
-  for (const name of [...names, "OPENSKY_CUSTOM_BASE_URL", "OPENSKY_MODEL"]) {
+  for (const name of [...names, "TAPUMO_CUSTOM_BASE_URL", "TAPUMO_MODEL"]) {
     if (env[name] !== undefined) settings[name] = env[name];
   }
   // Windows names are case-insensitive. A spread copy of process.env isn't.
@@ -83,6 +89,8 @@ const defaults = {
   custom: "",
   openrouter: "openai/gpt-6.1-terra",
   trustedrouter: "anthropic/claude-haiku-5.5",
+  groq: "qwen/qwen3.8-27b",
+  agnes: "agnes-3.0-flash",
   gemini: liveModels.gemini[0],
   routerlive: liveModels.routerlive[0],
   here: "qwen3-vl-2b",
@@ -101,21 +109,23 @@ function availableKey(config, env = process.env) {
     "vercel",
     "deepseek",
     "trustedrouter",
+    "groq",
+    "agnes",
   ].find((id) => env[variables[id]] || config[slots[id]]);
 }
 function modelSettings(config, env = process.env) {
   return {
     ...defaults,
     ollama: config.model || defaults.ollama,
-    api: env.OPENSKY_MODEL || defaults.api,
+    api: env.TAPUMO_MODEL || defaults.api,
     ...config.models,
   };
 }
 // A custom key only applies to its configured root, including any tenant path.
 function customEnvRoot(env) {
-  if (!env.OPENSKY_CUSTOM_API_KEY || !env.OPENSKY_CUSTOM_BASE_URL) return "";
+  if (!env.TAPUMO_CUSTOM_API_KEY || !env.TAPUMO_CUSTOM_BASE_URL) return "";
   try {
-    return normalizeBaseUrl(env.OPENSKY_CUSTOM_BASE_URL);
+    return normalizeBaseUrl(env.TAPUMO_CUSTOM_BASE_URL);
   } catch {
     return "";
   }
@@ -231,13 +241,17 @@ function saveConfig(config, prefs, storage, env = process.env) {
         throw Error("Choose Vercel AI Gateway for this key.");
       if (id === "vercel" && /^(sk-|AIza|AQ\.|vcp_)/.test(key))
         throw Error("Use a Vercel AI Gateway API key.");
+      if (id !== "groq" && id !== "custom" && key.startsWith("gsk_"))
+        throw Error("Choose Groq for this key.");
+      if (id === "groq" && !key.startsWith("gsk_"))
+        throw Error("Use a Groq key beginning with gsk_.");
       if (
-        ["openai", "api", "deepseek", "trustedrouter"].includes(id) &&
+        ["openai", "api", "deepseek", "trustedrouter", "agnes"].includes(id) &&
         key.startsWith("sk-or-")
       )
         throw Error("Choose OpenRouter for this key.");
       if (
-        ["deepseek", "trustedrouter"].includes(id) &&
+        ["deepseek", "trustedrouter", "agnes"].includes(id) &&
         key.startsWith("sk-proj-")
       )
         throw Error("Choose OpenAI for this key.");
@@ -246,7 +260,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
       if (["gemini", "google"].includes(id) && key.startsWith("sk-"))
         throw Error("Use a Gemini API key from Google AI Studio.");
       if (
-        ["openai", "api", "deepseek", "trustedrouter"].includes(id) &&
+        ["openai", "api", "deepseek", "trustedrouter", "agnes"].includes(id) &&
         /^(AIza|AQ\.)/.test(key)
       )
         throw Error("Choose Google for this key.");
@@ -257,7 +271,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
       )
         throw Error(
           id === "custom"
-            ? "Unlock the system key store or set both OPENSKY_CUSTOM_BASE_URL and OPENSKY_CUSTOM_API_KEY."
+            ? "Unlock the system key store or set both TAPUMO_CUSTOM_BASE_URL and TAPUMO_CUSTOM_API_KEY."
             : "Unlock the system key store or set " + variables[id] + ".",
         );
       const secret = id === "custom" ? next.customBaseUrl + "\n" + key : key;

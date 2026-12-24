@@ -18,9 +18,11 @@ test("provider settings survive isolation without exposing values to the UI", ()
     OPENROUTER_API_KEY: "synthetic-openrouter",
     TRUSTEDROUTER_API_KEY: "synthetic-trustedrouter",
     DEEPSEEK_API_KEY: "synthetic-deepseek",
-    OPENSKY_CUSTOM_API_KEY: "synthetic-custom",
-    OPENSKY_CUSTOM_BASE_URL: "https://gateway.example.com/team/v1/",
-    OPENSKY_MODEL: "custom-model",
+    GROQ_API_KEY: "synthetic-groq",
+    AGNES_API_KEY: "synthetic-agnes",
+    TAPUMO_CUSTOM_API_KEY: "synthetic-custom",
+    TAPUMO_CUSTOM_BASE_URL: "https://gateway.example.com/team/v1/",
+    TAPUMO_MODEL: "custom-model",
     CODEX_API_KEY: "synthetic-codex",
     PATH: "path",
   };
@@ -36,6 +38,8 @@ test("provider settings survive isolation without exposing values to the UI", ()
     "routerlive",
     "gemini",
     "deepseek",
+    "groq",
+    "agnes",
     "custom",
   ]) {
     const key = readKey(id, config, null, settings);
@@ -73,9 +77,9 @@ test("a program launched after startup does not inherit API keys", () => {
   // environment inheritance, including Windows case-insensitive names.
   const env = {
     OPENAI_API_KEY: "sample",
-    Opensky_Custom_Api_Key: "sample",
+    Tapumo_Custom_Api_Key: "sample",
     OTHER_API_KEY: "sample",
-    OPENSKY_WHISPER_PORT: "9178",
+    TAPUMO_WHISPER_PORT: "9178",
   };
   if (process.platform === "win32") env.SystemRoot = process.env.SystemRoot;
   const probe = `
@@ -83,7 +87,7 @@ test("a program launched after startup does not inherit API keys", () => {
     const { execFileSync } = require("node:child_process");
     const settings = takeProviderEnvironment(process.env);
     if (settings.OPENAI_API_KEY !== "sample") process.exit(1);
-    const child = 'if (Object.keys(process.env).some(n => /_api_key$/i.test(n)) || process.env.OPENSKY_WHISPER_PORT !== "9178") process.exit(1)';
+    const child = 'if (Object.keys(process.env).some(n => /_api_key$/i.test(n)) || process.env.TAPUMO_WHISPER_PORT !== "9178") process.exit(1)';
     execFileSync(process.execPath, ["-e", child]);
   `;
   execFileSync(

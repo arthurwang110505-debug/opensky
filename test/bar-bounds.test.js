@@ -13,7 +13,7 @@ const area = { x: -1440, y: 30, width: 1440, height: 850 };
 test("the bar is compact and Settings opens around the same center", () => {
   const bar = new BarBounds();
   const initial = bar.place(area, null);
-  assert.deepEqual(initial, { x: -840, y: 37, width: 240, height: 42 });
+  assert.deepEqual(initial, { x: -840, y: 37, width: 240, height: 82 });
   const settings = bar.place(area, initial, { width: 352, height: 622 });
   assert.deepEqual(settings, { x: -896, y: 37, width: 352, height: 622 });
   assert.deepEqual(bar.place(area, settings, compact), initial);
@@ -21,7 +21,7 @@ test("the bar is compact and Settings opens around the same center", () => {
 
 test("a reply or Settings near a display edge never loses the dragged position", () => {
   const bar = new BarBounds();
-  const dragged = { x: -240, y: 830, ...compact };
+  const dragged = { x: -240, y: 790, ...compact };
   const reply = bar.place(area, dragged, { width: 352, height: 211 });
   assert.deepEqual(reply, { x: -352, y: 669, width: 352, height: 211 });
   const settings = bar.place(area, reply, { width: 352, height: 622 });
@@ -48,7 +48,7 @@ test("the bar never leaves a small display or takes a broken size", () => {
   assert.deepEqual(large, { x: 0, y: 29, width: 320, height: 490 });
   const tiny = bar.place(small, null, { width: 1, height: -5 });
   assert.equal(tiny.width, 180);
-  assert.equal(tiny.height, 42);
+  assert.equal(tiny.height, 82);
 });
 
 const primary = {
@@ -64,8 +64,8 @@ test("display changes don't grow the bar when Windows rounds its bounds", () => 
   const bar = new BarBounds();
   const screen = { getDisplayMatching: () => primary };
   const initial = bar.place(primary.workArea, null);
-  // At 175% scaling Electron reports 241 by 44 for a 240 by 42 bar.
-  const rounded = { ...initial, width: 241, height: 44 };
+  // At 175% scaling Electron reports 241 by 84 for a 240 by 82 bar.
+  const rounded = { ...initial, width: 241, height: 84 };
   assert.deepEqual(bar.fit(screen, rounded), initial);
   const dragged = { ...rounded, x: 320, y: 120 };
   assert.deepEqual(bar.fit(screen, dragged), { x: 320, y: 120, ...compact });
@@ -119,7 +119,7 @@ test("a disconnected display resets the bar to the primary only when fully offsc
 });
 
 test("a Dock or taskbar that makes room isn't a changed display", () => {
-  // Opening an app can do this, also when Opensky opens it.
+  // Opening an app can do this, also when Tapumo opens it.
   assert.equal(onlyRoom(["workArea"]), true);
   for (const metrics of [
     ["bounds", "workArea"],
@@ -200,7 +200,7 @@ test("the bar opens on the display in use until somebody drags it", () => {
     x: 1440 + 960 - 120,
     y: 7,
     width: 240,
-    height: 42,
+    height: 82,
   });
   const back = layout.open(main, layout.last);
   assert.deepEqual(back, first);
@@ -220,7 +220,7 @@ test("a wrong place right after the bar appears isn’t a drag", () => {
     getDisplayMatching: ({ x }) => (x < 0 ? secondary : primary),
   };
   const corner = { x: 0, y: 0, ...compact };
-  const wide = { width: 372, height: 42 };
+  const wide = { width: 372, height: 82 };
   const start = bar.place(primary.workArea, null);
   const there = bar.open(secondary.workArea, start);
   assert.deepEqual(bar.fit(screen, there), there);

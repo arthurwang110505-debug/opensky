@@ -1,14 +1,16 @@
 [← Kielet](README.md) · suomi · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
-# Opensky — Paras avoimen lähdekoodin vaihtoehto OpenAI Skydive -sovellukselle
+# Tapumo — Paras avoimen lähdekoodin vaihtoehto OpenAI Skydive -sovellukselle
 
-**Opensky on maksuton tekoälyagentti macOS:lle, Windowsille ja Linuxille.** Pyydä sitä puhumalla tai kirjoittamalla avaamaan sovelluksia, napsauttamaan painikkeita ja syöttämään tekstiä eri ikkunoihin. Käytä [ChatGPT](#connections):tä Codexin kautta tai valitse [Gemini Live](#connections). [Ollama](#local)n ja [Whisper](#local)in avulla voit työskennellä ilman verkkoyhteyttä.
+**Tapumo on maksuton tekoälyagentti macOS:lle, Windowsille ja Linuxille.** Pyydä sitä puhumalla tai kirjoittamalla avaamaan sovelluksia, napsauttamaan painikkeita ja syöttämään tekstiä eri ikkunoihin. Käytä [ChatGPT](#connections):tä Codexin kautta tai valitse [Gemini Live](#connections). [Ollama](#local)n ja [Whisper](#local)in avulla voit työskennellä ilman verkkoyhteyttä.
 
-**[Lataus ja asennus](#download)** · [Esittely · 33 s](https://saadkamal.github.io/opensky/#demo) · [Ensimmäinen käynnistys](#quick-start) · [Openskyn ja OpenAI Skydiven vertailu](#compare)
+Tapumo perustuu Saad Kamalin projektiin [Opensky](https://github.com/saadkamal/opensky). Esittelyvideoissa näkyy Opensky.
+
+**[Lataus ja asennus](#download)** · [Esittely · 33 s](https://saadkamal.github.io/opensky/#demo) · [Ensimmäinen käynnistys](#quick-start) · [Tapumon ja OpenAI Skydiven vertailu](#compare)
 
 <p align="center">
   <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Esittely · 33 s"></a>
@@ -22,23 +24,17 @@
 
 ## Lataus ja asennus
 
-[Opensky 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Kääntäminen lähdekoodista](#build-from-source)
+**Tapumolle ei ole vielä valmiita asennustiedostoja.** [Kääntäminen lähdekoodista](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-| Alusto | Lasketaan | Asennus |
-| --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.zip) | Avaa Macissa DMG-tiedosto ja vedä Opensky kansioon **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64.zip) | Suorita Windowsissa `Setup.exe`. Lähetettävän ZIP:n osalta otetaan koko kansion ja käynnistetään `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.9.11-linux-x64.AppImage` → `./Opensky-0.9.11-linux-x64.AppImage`. **tar.gz** — Asenna Linuxissa tarvittavat työkalut, pura paketti ja suorita `./opensky`. [Linux-ohje](../linux.md) |
+Etsi päivityksiä ilmaisinalueelta tai kohdasta **Settings → More → Updates**. Tapumo hakee uudet versiot GitHubista kerran päivässä ja asentaa ne, kun suljet sen. Päivitä `tar.gz` itse.
 
-Etsi päivityksiä ilmaisinalueelta tai kohdasta **Settings → More → Updates**. Opensky hakee uudet versiot GitHubista kerran päivässä ja asentaa ne, kun suljet sen. Päivitä `tar.gz` itse.
-
-macOS- ja Windows-lataukset on allekirjoitettu. Apple on vahvistanut Mac-sovelluksen ja levykuvan notarointipalvelussaan. Asenna X11:tä varten `xdotool`. Käytä Omarchyssa Hyprlandin kanssa vain yhtä aktiivista näyttöä. [Omarchy / Hyprland](../linux.md)
+Asenna X11:tä varten `xdotool`. Käytä Omarchyssa Hyprlandin kanssa vain yhtä aktiivista näyttöä. [Omarchy / Hyprland](../linux.md)
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Esittely
 
-[![Opensky ostaa äänen kautta Linuxissa](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Tapumo ostaa äänen kautta Linuxissa](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 Esittelyssä Opensky löytää JB Hi-Fi -kaupasta vaaleanpunaisen Instax Mini 13 -kameran, avaa arvostelun ja lisää kameran pyydettäessä ostoskoriin. Tallenne tehtiin Linuxissa ChatGPT:llä ja GPT-6.3 Astran Fast-tilalla. Suoritus kesti 73 sekuntia. 33 sekunnin videosta on poistettu taukoja ja siihen on lisätty synteettinen kertojaääni ja musiikkia. [Katso tekstitettynä](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
@@ -50,18 +46,18 @@ Esittelyssä Opensky löytää JB Hi-Fi -kaupasta vaaleanpunaisen Instax Mini 13
 
 ## Ensimmäinen käynnistys
 
-1. Avaa Opensky ja seuraa käyttöönottoa. Se kokeilee mikrofonia, auttaa valitsemaan tekoälyn ja pyytää tarvitsemansa luvat.
+1. Avaa Tapumo ja seuraa käyttöönottoa. Se kokeilee mikrofonia, auttaa valitsemaan tekoälyn ja pyytää tarvitsemansa luvat.
 2. Eikö sinulla ole tiliä? Valitse **Decide later** ja vie käyttöönotto loppuun. Kirjoita sitten palkkiin `label Hei` ja paina <kbd>Enter</kbd>. Näkyviin tulee hetkeksi selite. [`open downloads`](../commands.md) avaa latauskansion.
-3. Opensky kysyy ennen kuin se lähettää, ostaa, poistaa, siirtää tai tallentaa mitään. Paina tai sano **Allow**. Maksaminen ja poistaminen vaativat napsautuksen tai näppäimet.
+3. Tapumo kysyy ennen kuin se lähettää, ostaa, poistaa, siirtää tai tallentaa mitään. Paina tai sano **Allow**. Maksaminen ja poistaminen vaativat napsautuksen tai näppäimet.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Tapumo**
 
 Puhe kuuluu Mac- ja Windows-versioihin. Niissä puheesi muuttuu oletuksena tekstiksi omalla tietokoneellasi. Live-keskustelussa äänesi menee kyseiselle tekoälylle. Myös ChatGPT kuulee sinut suoraan, jos **Turn speech into text on this computer** on pois päältä, kuten se Linuxissa aluksi on. Katso **Settings → Voice** ennen kuin puhut. Jos mikrofoni on pois päältä, avaa **Settings → Access**.
 
 > [!IMPORTANT]
-> **Stop** — Lopeta istunto palkista tai ilmaisinalueen valikosta. Gemini Live ja MiniCPM Live lähettävät mikrofonin ääntä ja ensisijaisen näytön kuvaa myös hiljaisuuden aikana. MiniCPM käsittelee lähetteen paikallisesti. **Start listening when Opensky opens** — Kun asetus on käytössä, jakaminen alkaa heti Opensky-sovelluksen avautuessa. Sulje yksityiset ikkunat ja seuraa toimintoja. [Yksityisyys ja tietolähteet](../../SECURITY.md)
+> **Stop** — Lopeta istunto palkista tai ilmaisinalueen valikosta. Gemini Live ja MiniCPM Live lähettävät mikrofonin ääntä ja ensisijaisen näytön kuvaa myös hiljaisuuden aikana. MiniCPM käsittelee lähetteen paikallisesti. **Start listening when Tapumo opens** — Kun asetus on käytössä, jakaminen alkaa heti Tapumo-sovelluksen avautuessa. Sulje yksityiset ikkunat ja seuraa toimintoja. [Yksityisyys ja tietolähteet](../../SECURITY.md)
 
-<kbd>Esc</kbd> — Keskeytä tehtävä painamalla kerran ja piilota palkki painamalla uudelleen sekunnin sisällä. Omarchyssa käytä oppaan kelluvan ikkunan sääntöjä ja pikanäppäimiä. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `opensky --stop` · [Hyprland](../../packaging/omarchy/opensky.lua)
+<kbd>Esc</kbd> — Keskeytä tehtävä painamalla kerran ja piilota palkki painamalla uudelleen sekunnin sisällä. Omarchyssa käytä oppaan kelluvan ikkunan sääntöjä ja pikanäppäimiä. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `tapumo --stop` · [Hyprland](../../packaging/omarchy/tapumo.lua)
 
 ### Kieli ja paikalliset komennot
 
@@ -86,9 +82,9 @@ Kirjoita käsky suoraan baariin, jotta voit ohittaa mallin. Pysäyttäkää kaik
 
 Pitemmät pyynnöt riippuvat mallista. Käytä monikielistä Whisperia offline-puheessa, kun se tukee kieltä. Kuiskaus voi väärin kuulla puhetta ja tunnettava käsky voi toimia välittömästi, joten pysy näppärillä. [Whisper](../benchmarks/whisper.md)
 
-| **Ask Opensky** | **Settings** |
+| **Ask Tapumo** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Tapumo](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -96,9 +92,9 @@ Pitemmät pyynnöt riippuvat mallista. Käytä monikielistä Whisperia offline-p
 
 <a id="compare"></a>
 
-## Openskyn ja OpenAI Skydiven vertailu
+## Tapumon ja OpenAI Skydiven vertailu
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Tapumo | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Lataus ja asennus | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Yhteyden valinta | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -108,9 +104,9 @@ Pitemmät pyynnöt riippuvat mallista. Käytä monikielistä Whisperia offline-p
 
 **Toimiiko ääniohjaus ilman verkkoyhteyttä?** Kyllä. **Keep it on this Mac** / **this PC** — Yksityinen ja maksuton yhden 1.9 GB:n latauksen jälkeen. [Paikalliset mallit](#local)
 
-**Mitä voin pyytää Openskyltä?** ”Näytä mikrofonin mykistyspainike.”
+**Mitä voin pyytää Tapumolta?** ”Näytä mikrofonin mykistyspainike.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Tapumo vs. OpenAI Skydive (English)](../../README.md#tapumo-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -120,7 +116,7 @@ Pitemmät pyynnöt riippuvat mallista. Käytä monikielistä Whisperia offline-p
 | --- | --- |
 | **Use ChatGPT** | Käyttää ChatGPT-tilaustasi. |
 | **Keep it on this Mac** / **this PC** | Yksityinen ja maksuton yhden 1.9 GB:n latauksen jälkeen. |
-| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter |
+| **Use an API key** | OpenAI · Google · OpenRouter · Vercel · DeepSeek · TrustedRouter · Groq · Agnes AI |
 | **Connect your own server** | [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · LM Studio · vLLM · Azure OpenAI |
 
 | **Use an API key** | **Model** | **Live conversation** |
@@ -131,8 +127,10 @@ Pitemmät pyynnöt riippuvat mallista. Käytä monikielistä Whisperia offline-p
 | [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | `openai/gpt-6.1-terra` | – |
 | [DeepSeek API](https://platform.deepseek.com/api_keys) | `deepseek-flash` | – |
 | [TrustedRouter API](https://trustedrouter.com/console/api-keys) | `anthropic/claude-haiku-5.5` | – |
+| [Groq API](https://console.groq.com/keys) | `qwen/qwen3.8-27b` | – |
+| [Agnes AI API](https://platform.agnes-ai.com/settings/apiKeys) | `agnes-3.0-flash` | – |
 
-`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `OPENAI_API_KEY`
+`GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `TRUSTEDROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `DEEPSEEK_API_KEY` · `GROQ_API_KEY` · `AGNES_API_KEY` · `OPENAI_API_KEY`
 
 [What leaves your computer? (English)](../../SECURITY.md#what-leaves-your-computer)
 
@@ -156,7 +154,7 @@ npm run opensky -- whisper
 
 ## Viive ja arkkitehtuuri
 
-Opensky käsittelee paikallisia käskyjä suoraan. Muissa pyyntöissä se kuvaa näyttöä, kun valittu yhteys tarvitsee kuvan. Tekniikan artikkelissa selitetään näytösvalintapäätöstä, miksi useat mallit näyttivät unohtaneen saman tarkistuslaatikon ja miten live-audio- ja videotestit suoritettiin. [Sisällä Opensky](https://saadkamal.github.io/opensky/inside-opensky/)
+Tapumo käsittelee paikallisia käskyjä suoraan. Muissa pyyntöissä se kuvaa näyttöä, kun valittu yhteys tarvitsee kuvan. Tekniikan artikkelissa selitetään näytösvalintapäätöstä, miksi useat mallit näyttivät unohtaneen saman tarkistuslaatikon ja miten live-audio- ja videotestit suoritettiin. [Sisällä Opensky](https://saadkamal.github.io/opensky/inside-opensky/)
 
 Simuloidun työpöydän tausta vaihtui sinisestä punaiseksi kesken äänitteen. Gemini Live vastasi kaikissa kahdeksassa kokeessa punainen, neljä kertaa mallia kohti. Taulukossa ovat oikeiden API-kutsujen mediaanit synteettistä puhetta käyttäen. Yhteys avataan kerran istunnossa. Toinen aika alkaa puheen päättyessä ja päättyy ensimmäiseen toimintopyyntöön ennen napsautusta tai näppäinpainallusta.
 
@@ -169,7 +167,7 @@ Google rajoittaa Gemini Liven videon yhteen kuvaan sekunnissa. Testeissä ensimm
 
 Kun Whisper oli jo valmiiksi ladattu 48 Gt:n M3 Max -koneella, vierityskomento vei puheen lopusta toimintopyyntöön 369 ms ja toistossa 309 ms. Kuvakaappausta ei tarvittu. Avoimella palkilla 20 `label`-ajon mediaani Apple Siliconilla oli 7,7 ms ja 95. persentiili 10,1 ms kerroksen päivitykseen asti, ennen näytön virkistymistä.
 
-Seuraavassa olevissa testeissä vaadittiin näkömalleja osoittamaan seitsemän ohjausta. Aika alkaa muistissa olevasta kuvasta ja päättyy, kun Opensky tarkistaa ehdotetun merkkin. Myös kohteen ohi menneet yritykset lasketaan mukaan.
+Seuraavassa olevissa testeissä vaadittiin näkömalleja osoittamaan seitsemän ohjausta. Aika alkaa muistissa olevasta kuvasta ja päättyy, kun Tapumo tarkistaa ehdotetun merkkin. Myös kohteen ohi menneet yritykset lasketaan mukaan.
 
 | Näynmalli | Keskimääräinen sekunnissa | Merkit kohteen sisällä |
 | --- | ---: | ---: |
@@ -185,7 +183,7 @@ MiniCPM Live tunnisti toisessa testissä uuden värin kaikilla kuudella yritykse
 
 ## Kustannukset
 
-Opensky on ilmainen. Paikallisista malleista ja sisäisistä komennoista ei peritä API-maksuja. ChatGPT käyttää Codex-kiintiötäsi. Arviot ovat Yhdysvaltain dollareina. Oletuksena on 30 kuuden sekunnin puhekomentoa tunnissa, yksi toiminto ja jatkopäivitys komentoa kohti sekä uusi istunto kolmen komennon välein.
+Tapumo on ilmainen. Paikallisista malleista ja sisäisistä komennoista ei peritä API-maksuja. ChatGPT käyttää Codex-kiintiötäsi. Arviot ovat Yhdysvaltain dollareina. Oletuksena on 30 kuuden sekunnin puhekomentoa tunnissa, yksi toiminto ja jatkopäivitys komentoa kohti sekä uusi istunto kolmen komennon välein.
 
 | Yhteys | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |
@@ -201,7 +199,7 @@ Molemmilla Gemini Live -riveillä on samat 30 komentoa. Hinta riippuu siitä, ku
 ## Vianmääritys ja tietosuoja
 
 - Jos panee ei avaudu, tarkista näppäilylähdytys laatikossa. Hyprland voi havaita oletus avaimet. Seuraa Omarchy- oppaan ja testaa pysäyttämispisteen ennen työpöytätoimien siirtämistä. [Linux-ohje](../linux.md)
-- Jos klikkaukset, kirjoittaminen tai tallentaminen epäonnistuvat, tarkista käyttöoikeudet macOSissa ja tarvittavat työpöydän työkalut Linuxissa. Kokeile tyhjässä asiakirjassa ja tarkista näyttölaitteen asennus, jos näytön mittakaava käytetään. Linuxissa Opensky voi havaita osoittajan liikkuvuutta tehtävän aikana, mutta ei voi luotettavasti havaita, kun aloitat kirjoittaa.
+- Jos klikkaukset, kirjoittaminen tai tallentaminen epäonnistuvat, tarkista käyttöoikeudet macOSissa ja tarvittavat työpöydän työkalut Linuxissa. Kokeile tyhjässä asiakirjassa ja tarkista näyttölaitteen asennus, jos näytön mittakaava käytetään. Linuxissa Tapumo voi havaita osoittajan liikkuvuutta tehtävän aikana, mutta ei voi luotettavasti havaita, kun aloitat kirjoittaa.
 - Pilvipalveluntarjoajat voivat vastaanottaa näytön, äänen tai transkriptien, riippuen yhteydestä. Paikalliset palvelut käyttävät kierroksen osoitteita. Muita tietokoneen ohjelmistoja voi esittää paikallista palvelimen, ja pysähtynyt MiniCPM-prosessi voi jättää väliaikaisia media-tiedostoja. [Turvallisuus ja yksityisyys](../../SECURITY.md)
 
 <a name="build-from-source"></a>
@@ -215,7 +213,7 @@ Sovellus, testit ja paketit tehtiin Codexissa [GPT-6.3 Astra](https://developers
 Käytä Node.js 24 ja npm. Linuxissa asennetaan ensin työpöytävälineet. [Linux-ohje](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
+git clone https://github.com/arthurwang110505-debug/opensky.git
 cd opensky
 npm ci
 npm start
@@ -230,10 +228,10 @@ npm start
 | `npm run pack` | Rakenna ja tarkista pakattu sovellus nykyiseen käyttöjärjestelmään. |
 | `npm run dist` | Rakenna asentajat ja arkistoja kohdejärjestelmälle. |
 
-Ilmoittaessasi virheen, sisälly operaatiosysteemisi, yritetty sisällö ja mitä tapahtui. Toimittajan oppaan sisältyvä ohje selittää työpöytäpotilaita, käskyn tunnistamista, mallien istuntoja ja vapautuskontrolloja. [Ilmoittakaa ongelma](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [Toimittajan ohje](../../CONTRIBUTING.md)
+Ilmoittaessasi virheen, sisälly operaatiosysteemisi, yritetty sisällö ja mitä tapahtui. Toimittajan oppaan sisältyvä ohje selittää työpöytäpotilaita, käskyn tunnistamista, mallien istuntoja ja vapautuskontrolloja. [Ilmoittakaa ongelma](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Toimittajan ohje](../../CONTRIBUTING.md)
 
 ## Lisenssi
 
-MIT-lisenssi sallii Opensky-sovelluksen käytön, muokkaamisen ja omien versioiden tekemisen. Opensky-tiliä tai yksityistä taustapalvelua ei tarvita. Kolmansien osapuolten palveluihin ja malleihin sovelletaan niiden omia ehtoja. [MIT](../../LICENSE) · [Vertailukrediitit](../../demo/README.md#credits)
+MIT-lisenssi sallii Tapumo-sovelluksen käytön, muokkaamisen ja omien versioiden tekemisen. Tapumo-tiliä tai yksityistä taustapalvelua ei tarvita. Kolmansien osapuolten palveluihin ja malleihin sovelletaan niiden omia ehtoja. [MIT](../../LICENSE) · [Vertailukrediitit](../../demo/README.md#credits)
 
 Copyright 2026 Saad Kamal and Opensky contributors.

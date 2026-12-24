@@ -2,7 +2,6 @@
 // Every “no” and every failure has a way back.
 const $ = (id) => document.getElementById(id);
 const view = $("view");
-const scene = new Sky($("sky"));
 $("close").append(draw("close"));
 
 let prefs,
@@ -27,20 +26,6 @@ const here = () =>
         ? "this PC"
         : "this computer",
   );
-const heights = {
-  welcome: 0,
-  mic: 0.12,
-  voice: 0.12,
-  ai: 0.24,
-  chatgpt: 0.24,
-  local: 0.24,
-  key: 0.24,
-  server: 0.24,
-  access: 0.36,
-  shortcut: 0.47,
-  practice: 0.56,
-  ready: 1,
-};
 const path = () => [
   "welcome",
   "mic",
@@ -59,25 +44,12 @@ const place = {
 };
 const at = (name) => path().indexOf(place[name] || name);
 
-function rail() {
-  const last = path().length - 1;
-  const now = at(step) / last;
-  const ticks = [];
-  for (let i = 0; i <= last * 4; i++) {
-    const part = i / (last * 4);
-    const classes = [i % 4 ? "" : "tall", part <= now ? "done" : ""];
-    ticks.push(
-      h("i", {
-        class: classes.join(" ").trim() || null,
-        style: `top:${(1 - part) * 368}px`,
-      }),
-    );
-  }
-  const before = $("needle")?.style.top || "368px";
-  const needle = h("i", { id: "needle", style: "top:" + before });
-  $("rail").replaceChildren(...ticks, needle);
-  needle.getBoundingClientRect();
-  needle.style.top = (1 - now) * 368 - 0.7 + "px";
+// Dots at the top show how far along this is. Screen readers hear it in words.
+function steps() {
+  $("steps").hidden = single;
+  $("steps").replaceChildren(
+    ...path().map((_, i) => h(i === at(step) ? "i.now" : "i")),
+  );
 }
 const announce = (text) => ($("live").textContent = text);
 function copy(title, text, top) {
@@ -102,7 +74,6 @@ const foot = (...right) =>
     null,
     !(step === "welcome" || (single && step === start)) &&
       round("back", tr("Back"), "back", goBack),
-    h("span.gap"),
     ...right,
   );
 // Nodes for one screen. A canvas left on the last one must stop drawing.
@@ -125,6 +96,7 @@ const line = (state, title, detail, right) => {
   };
   return node;
 };
+const picture = () => h("img.logo.in", { src: "../assets/icon.svg", alt: "" });
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let start;
@@ -133,9 +105,8 @@ function go(next, problem = "") {
   trouble = problem;
   step = next;
   if (next !== "access" || problem) accessChecked = false;
-  scene.climb(heights[next]);
-  $("win").classList.toggle("bright", next === "ready");
-  rail();
+  $("win").dataset.step = next;
+  steps();
   sky.send("step", next);
   screens[next]();
   // Keyboard and screen reader start at the heading, then the main button.
@@ -176,27 +147,30 @@ const screens = {
     const text = h("span");
     const mark = h("i.st");
     const canvas = h("canvas");
+    const orb = h(
+      ".orb",
+      null,
+      h("img", { src: "../assets/pointer.svg", alt: "" }),
+      canvas,
+    );
     const stop = h("i.rnd.stop", { "aria-hidden": "true" }, draw("stop"));
     const bar = h(
-      ".sample.surface",
+      ".sample",
       { "aria-hidden": "true" },
-      h("img", { src: "../assets/icon.svg", alt: "" }),
-      text,
-      canvas,
-      mark,
-      stop,
+      orb,
+      h(".pill.surface", null, text, mark, stop),
     );
     show(
-      h(".stage.in", null, bar),
+      h(".stage.desk.in", null, bar),
       copy(
         tr("Your computer, by voice"),
         tr(
-          "Say what you want, or type it. Opensky sees your screen and does the clicking.",
+          "Say what you want, or type it. Tapumo sees your screen and does the clicking.",
         ),
       ),
-      foot(primary(tr("Set up Opensky"), after)),
+      foot(primary(tr("Set up Tapumo"), after)),
     );
-    demo(text, canvas, mark, stop);
+    demo(text, orb, canvas, mark, stop);
   },
   mic(ready = false) {
     if (prefs.platform === "linux" && !prefs.packagedVoice && !ready) {
@@ -260,12 +234,12 @@ const screens = {
               tr("The microphone is off"),
               tr(
                 mac()
-                  ? "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Opensky takes you straight to it."
-                  : "Windows keeps the switch in Settings. Opensky takes you straight to it.",
+                  ? "Wrong button? Easy to fix. macOS only asks once, so the switch is now in System Settings. Tapumo takes you straight to it."
+                  : "Windows keeps the switch in Settings. Tapumo takes you straight to it.",
               ),
             )
           : copy(
-              tr("Let Opensky hear you"),
+              tr("Let Tapumo hear you"),
               tr(
                 mac()
                   ? "Press the button, then choose Allow when your Mac asks. Your speech turns into text right on this Mac."
@@ -337,7 +311,7 @@ const screens = {
         "button.way" + (kind ? "." + kind : ""),
         { onclick: () => go(next) },
         badge && h("em", null, badge),
-        draw(icon),
+        tint(icon),
         h("span", null, h("strong", null, title), h("small", null, text)),
       );
     show(
@@ -353,7 +327,7 @@ const screens = {
         null,
         way(
           "big",
-          "chat",
+          ["chat", "blue"],
           tr("Use ChatGPT"),
           tr(
             "Sign in with the account you have. Requests count toward your plan.",
@@ -363,21 +337,21 @@ const screens = {
         ),
         way(
           "",
-          "here",
+          ["here", "gray"],
           tr("Keep it on {computer}", { computer: here() }),
           tr("Private and free. One 1.9 GB download."),
           "local",
         ),
         way(
           "",
-          "key",
+          ["key", "orange"],
           tr("Use an API key"),
           tr("OpenAI, Google, OpenRouter, Vercel and more."),
           "key",
         ),
         way(
           "",
-          "server",
+          ["server", "violet"],
           tr("Connect your own server"),
           tr("On your network or online, if it’s OpenAI compatible."),
           "server",
@@ -428,7 +402,7 @@ const screens = {
     show(
       copy(
         tr("Connecting ChatGPT"),
-        tr("Opensky handles each of these for you."),
+        tr("Tapumo handles each of these for you."),
         true,
       ),
       h(".card.in.d2", null, add, progress, sign, pick),
@@ -469,7 +443,7 @@ const screens = {
       pick.state("ok", modelName(best.id));
       view.querySelector("h1").textContent = tr("ChatGPT is connected");
       $("sub").textContent = tr(
-        "Opensky picked {model}. You can change it in Settings.",
+        "Tapumo picked {model}. You can change it in Settings.",
         { model: modelName(best.id) },
       );
       next.disabled = false;
@@ -577,7 +551,7 @@ const screens = {
         );
         if (!state.supported) {
           $("sub").textContent = tr(
-            "This needs the Opensky app for macOS or Windows. Connect Ollama or another server instead.",
+            "This needs the Tapumo app for macOS or Windows. Connect Ollama or another server instead.",
           );
           next.textContent = tr("Choose another way");
           next.onclick = () => go("ai");
@@ -683,14 +657,14 @@ const screens = {
     function privacy() {
       note.replaceChildren(
         safe(
-          service?.name === "Google"
+          service?.learns
             ? tr(
-                "Encrypted on {computer}. Only ever sent to Google. On its free plan, Google may use what you send to improve its products.",
-                { computer: here() },
+                "Encrypted on {computer}. Only ever sent to {service}. On its free plan, {service} may use what you send to improve its products.",
+                { computer: here(), service: service.name },
               )
             : service
               ? tr(
-                  "Encrypted on {computer}. Only ever sent to {service}, never to Opensky.",
+                  "Encrypted on {computer}. Only ever sent to {service}, never to Tapumo.",
                   { computer: here(), service: service.name },
                 )
               : tr(
@@ -738,7 +712,7 @@ const screens = {
           ".from",
           null,
           known.unknown
-            ? tr("Opensky doesn’t recognize this key. It works with keys from")
+            ? tr("Tapumo doesn’t recognize this key. It works with keys from")
             : tr("Works with keys from these. Choose one to get a key."),
           h(
             ".chips",
@@ -762,7 +736,7 @@ const screens = {
       copy(
         tr("Paste your API key"),
         tr(
-          "Opensky works out who it’s from and suggests a model. You’ll find more in Settings.",
+          "Tapumo works out who it’s from and suggests a model. You’ll find more in Settings.",
         ),
         true,
       ),
@@ -1015,17 +989,25 @@ const screens = {
       state === "ready" || (state === "test" && accessChecked);
     const all = fine(input) && fine(screen);
     const help = (fine(input) ? screen : input) === "help";
-    const row = (kind, title, text, state, off) => {
-      if (fine(state)) return line("ok", title, text, tr("On"));
+    const row = (kind, symbol, title, text, state, off) => {
+      if (fine(state))
+        return h(
+          ".ln",
+          null,
+          tint(symbol),
+          words(title, text),
+          h("span.r", null, h("span.st.ok"), tr("On")),
+        );
       const skipped = trouble === "later" || state === "help";
       return h(
         "button.ln",
         { onclick: () => openAccess(kind) },
-        h("span.st" + (skipped ? ".no" : "")),
+        tint(symbol),
         words(title, skipped ? off : text),
         h(
           "span.r",
           null,
+          skipped && h("span.st.no"),
           h("span.btn.sec.sm", null, tr(state === "help" ? "Help" : "Turn on")),
         ),
       );
@@ -1033,7 +1015,7 @@ const screens = {
     const heading = all
       ? [
           "You’re in control",
-          "Say or press Stop at any time to end what Opensky is doing.",
+          "Say or press Stop at any time to end what Tapumo is doing.",
         ]
       : trouble === "later"
         ? [
@@ -1041,12 +1023,12 @@ const screens = {
             "You can turn it on now, or carry on and do it later.",
           ]
         : [
-            "Let Opensky help on screen",
+            "Let Tapumo help on screen",
             mac()
-              ? "macOS asks you to allow two things. Drag Opensky into each list and you’re done."
+              ? "macOS asks you to allow two things. Drag Tapumo into each list and you’re done."
               : prefs.gnome
                 ? "Your desktop asks once. Pick a screen, turn on remote interaction, then press Share."
-                : "Opensky checks one picture of your screen on this computer, then discards it.",
+                : "Tapumo checks one picture of your screen on this computer, then discards it.",
           ];
     show(
       copy(tr(heading[0]), tr(heading[1]), true),
@@ -1055,17 +1037,19 @@ const screens = {
         null,
         row(
           "ctl",
+          ["pointer", "blue"],
           tr("Click and type"),
           tr("Only when you ask for something"),
           input,
-          tr("Off. Opensky can explain and point, but can’t click."),
+          tr("Off. Tapumo can explain and point, but can’t click."),
         ),
         row(
           "scr",
+          ["screen", "violet"],
           tr("See your screen"),
           tr("To find the right button, and to check its work"),
           screen,
-          tr("Off. Opensky can’t find things on your screen."),
+          tr("Off. Tapumo can’t find things on your screen."),
         ),
       ),
       all
@@ -1093,6 +1077,7 @@ const screens = {
     const keys = prefs.shortcutKeys;
     if (!keys.length) {
       show(
+        picture(),
         copy(
           tr(mac() ? "Open it from the menu bar" : "Open it from the tray"),
           tr(
@@ -1123,6 +1108,7 @@ const screens = {
   },
   practice() {
     show(
+      picture(),
       copy(tr("Try it for real"), tr("Follow the panel on your desktop.")),
       foot(primary(tr("Continue"), () => go("ready"))),
     );
@@ -1164,7 +1150,22 @@ const screens = {
     };
     const keys = prefs.shortcutKeys;
     show(
-      h("img.logo", { src: "../assets/icon.svg", alt: "" }),
+      picture(),
+      copy(
+        tr("Tapumo is ready"),
+        keys.length
+          ? tr(
+              mac()
+                ? "Press {keys} whenever you need it. It’s also in your menu bar and Dock."
+                : "Press {keys} whenever you need it. It’s also in your tray and taskbar.",
+              { keys: spelled(keys) },
+            )
+          : tr(
+              mac()
+                ? "Open it from the menu bar whenever you need it."
+                : "Open it from the tray whenever you need it.",
+            ),
+      ),
       h(
         ".sum.in.d3",
         null,
@@ -1182,42 +1183,28 @@ const screens = {
             : off(tr("Screen access is off."), "access")),
         keys.length > 0 && on(keys.join(mac() ? " " : " + ")),
       ),
-      copy(
-        tr("Opensky is ready"),
-        keys.length
-          ? tr(
-              mac()
-                ? "Press {keys} whenever you need it. It’s also in your menu bar and Dock."
-                : "Press {keys} whenever you need it. It’s also in your tray and taskbar.",
-              { keys: spelled(keys) },
-            )
-          : tr(
-              mac()
-                ? "Open it from the menu bar whenever you need it."
-                : "Open it from the tray whenever you need it.",
-            ),
-      ),
       foot(
         prefs.startAtLoginAvailable && toggle,
-        primary(tr("Start using Opensky"), () => sky.invoke("setup", "finish")),
+        primary(tr("Start using Tapumo"), () => sky.invoke("setup", "finish")),
       ),
     );
   },
 };
 
 /* The three requests on the first screen. They stop when it is left. */
-async function demo(text, canvas, mark, stop) {
+async function demo(text, orb, canvas, mark, stop) {
   const mine = token;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   wave = new Wave(canvas);
-  const ridge = wave;
+  const shape = wave;
   const set = (state) => {
     canvas.hidden = state !== "talk";
-    mark.hidden = state === "talk";
-    stop.hidden = state !== "work";
-    mark.className = "st " + (state === "done" ? "ok" : "go");
-    if (state === "talk") ridge.start();
-    else ridge.stop();
+    mark.hidden = state !== "done";
+    mark.className = "st ok";
+    stop.hidden = state === "done";
+    orb.classList.toggle("busy", state === "work");
+    if (state === "talk") shape.start();
+    else shape.stop();
   };
   const list = [
     ["Put my screenshots in a folder", "Moved 9 screenshots"],
@@ -1232,7 +1219,7 @@ async function demo(text, canvas, mark, stop) {
     for (let n = 1; n <= parts.length; n++) {
       if (mine !== token) return;
       text.textContent = still ? ask : parts.slice(0, n).join(glue);
-      ridge.set(0.35 + 0.5 * Math.abs(Math.sin(n * 2.1)));
+      shape.set(0.35 + 0.5 * Math.abs(Math.sin(n * 2.1)));
       if (!still) await pause(glue ? 190 : 80);
     }
     for (const [state, words, ms] of [
@@ -1241,7 +1228,7 @@ async function demo(text, canvas, mark, stop) {
       ["done", answer, 1800],
     ]) {
       if (mine !== token) return;
-      ridge.set(0.1);
+      shape.set(0.1);
       set(state);
       text.textContent = words;
       await pause(ms);
@@ -1375,14 +1362,14 @@ const tasks = [
   {
     ask: "How do I make text bigger?",
     text: "Ask how, and it shows you where to click.",
-    done: ["There it is", "Click it yourself, or ask Opensky to do it."],
+    done: ["There it is", "Click it yourself, or ask Tapumo to do it."],
   },
   {
     ask: "Put my screenshots in a folder",
     text: "Before it moves, sends or buys anything, it checks with you.",
     done: [
       "That’s all it takes",
-      "Opensky always asks before a step like that.",
+      "Tapumo always asks before a step like that.",
     ],
   },
 ];

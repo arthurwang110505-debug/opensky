@@ -1,21 +1,26 @@
-/* The names and values follow design/tokens.json, so the site and app match. */
+/* The bars, notes and marks follow design/tokens.json, in its light colors. The
+   view around them belongs to this page. */
 :root {
   --night: #050a1c;
   --text: #fff;
   --text-2: #c3d2ea;
   --ink: #0a2350;
   --ink-2: #2b4a76;
-  --surface: linear-gradient(#22365f, #101c3a);
   --line: #ffffff1f;
   --fill: #ffffff1c;
   --fill-hover: #ffffff30;
-  --accent: #1763e6;
+  --accent: #0071e3;
+  --paper: #fff;
+  --words: #1d1d1f;
+  --words-2: #58585d;
+  --bubble: #0f0f0f;
   --sky: #268bff;
   --ice: #66d7ff;
   --indigo: #3844df;
-  --ok: #4fe0b0;
+  --violet: #6a5cff;
+  --ok: #1b7437;
   --daylight: #ecf7ff;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
   --gap: clamp(88px, 11vw, 168px);
 }
 * {
@@ -64,7 +69,7 @@ figure {
 }
 h1,
 h2 {
-  font-weight: 640;
+  font-weight: 600;
   letter-spacing: -0.032em;
   line-height: 1.04;
   text-wrap: balance;
@@ -74,7 +79,7 @@ h2 {
 }
 h3 {
   font-size: 23px;
-  font-weight: 630;
+  font-weight: 600;
   letter-spacing: -0.018em;
   line-height: 1.25;
 }
@@ -157,7 +162,7 @@ nav {
   align-items: center;
   display: flex;
   font-size: 15px;
-  font-weight: 560;
+  font-weight: 500;
   gap: 30px;
   padding: 22px 0;
 }
@@ -174,7 +179,7 @@ footer a:hover {
   align-items: center;
   display: flex;
   font-size: 20px;
-  font-weight: 650;
+  font-weight: 600;
   gap: 10px;
   letter-spacing: -0.02em;
   margin-right: auto;
@@ -190,63 +195,140 @@ footer a.brand:hover {
   padding: 24px;
   place-items: center;
 }
+/* The orb and the bar below it, as in the app */
 .bar {
-  background: var(--surface);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    0 24px 60px #020715a6;
+  align-items: center;
+  color: var(--words);
+  display: flex;
+  flex-direction: column;
+}
+/* The cloud of the logo with its pointer inside. */
+.orb {
+  --level: 0;
+  flex: none;
+  height: 3.8em;
+  position: relative;
+  width: 5.157em;
+  z-index: 1;
+}
+.orb > * {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+.orb::before {
+  background: url("cloud.svg") center / contain no-repeat;
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+.talking .orb::before,
+.orb canvas {
+  opacity: 0;
+}
+.talking .orb canvas {
+  opacity: 1;
+}
+.orb img {
+  scale: calc(1 + var(--level) * 0.14);
+  translate: 0 calc(var(--level) * -4%);
+  z-index: 1;
+}
+/* While it works, the pointer moves about in the cloud. */
+.bar:not(.talking, .finished, .resting, .open) .orb img {
+  animation: roam 3.2s var(--ease) infinite;
+}
+@keyframes roam {
+  0%,
+  8% {
+    scale: 1;
+    translate: 0 0;
+  }
+  26%,
+  30%,
+  42%,
+  46% {
+    scale: 1;
+    translate: 8% -6%;
+  }
+  35% {
+    scale: 0.82;
+    translate: 8% -6%;
+  }
+  66%,
+  70%,
+  82%,
+  86% {
+    scale: 1;
+    translate: -8% 4%;
+  }
+  75% {
+    scale: 0.82;
+    translate: -8% 4%;
+  }
+  100% {
+    scale: 1;
+    translate: 0 0;
+  }
+}
+.pill {
+  align-items: center;
+  background: var(--paper);
+  border-radius: 999px;
+  box-shadow: 0 14px 40px #02071580;
+  display: flex;
+  gap: 0.6em;
+  height: 2.4em;
+  margin-top: -0.55em;
+  max-width: 100%;
+  padding: 0 0.3em 0 1.1em;
 }
 .hero .bar {
-  align-items: center;
-  border-radius: 999px;
-  display: flex;
   font-size: clamp(18px, 1.9vw, 25px);
-  gap: 0.6em;
-  padding: 0.42em 0.55em;
-  transition: width 400ms var(--ease);
-  width: min(100%, 21em);
-}
-.bar img {
-  border-radius: 24%;
-  flex: none;
-}
-.hero .bar img {
-  height: 1.75em;
-  width: 1.75em;
 }
 .words {
   flex: 1;
+  font-weight: 500;
   letter-spacing: -0.01em;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.wave {
+.stop {
+  background: var(--words);
+  border-radius: 50%;
+  display: grid;
   flex: none;
-  height: 26px;
-  width: 62px;
+  height: 1.85em;
+  place-items: center;
+  width: 1.85em;
 }
-.hero .wave {
-  height: 1.25em;
-  width: 3.4em;
+.stop::after {
+  background: var(--paper);
+  border-radius: 25%;
+  content: "";
+  height: 0.6em;
+  width: 0.6em;
 }
 .done {
   animation: arrive 400ms var(--ease);
   background: var(--ok);
   border-radius: 50%;
-  color: #06281d;
+  color: #fff;
   display: none;
   flex: none;
-  height: 24px;
+  height: 1.35em;
+  margin-right: 0.5em;
   stroke-width: 2.4;
-  width: 24px;
+  width: 1.35em;
 }
 .finished .done {
   display: block;
 }
-.finished .wave,
-.resting .wave {
+.finished .stop,
+.resting .stop {
   display: none;
 }
 @keyframes arrive {
@@ -283,7 +365,7 @@ h1 {
   box-shadow: 0 10px 34px #7cc4ff59;
   color: var(--ink);
   font-size: 18px;
-  font-weight: 620;
+  font-weight: 600;
   padding: 15px 28px;
   text-decoration: none;
   transition: background 200ms;
@@ -293,7 +375,7 @@ h1 {
 }
 .quiet {
   color: #fff;
-  font-weight: 560;
+  font-weight: 500;
 }
 .pitch .fits {
   font-size: 15px;
@@ -368,7 +450,7 @@ h1 {
 .asks b {
   display: block;
   font-size: 19px;
-  font-weight: 620;
+  font-weight: 600;
   letter-spacing: -0.014em;
 }
 .asks span {
@@ -387,29 +469,23 @@ h1 {
   position: relative;
 }
 #desk-bar {
-  border-radius: 22px;
   font-size: 15px;
   left: 50%;
-  overflow: hidden;
   position: absolute;
-  top: 22px;
+  top: 18px;
   transform: translateX(-50%);
   width: min(100% - 32px, 352px);
   z-index: 2;
 }
-.top {
-  align-items: center;
-  display: flex;
-  gap: 10px;
-  height: 44px;
-  padding: 0 10px 0 8px;
-}
 .resting .words {
-  color: #c9dcf8b8;
+  color: var(--words-2);
+  padding-right: 3em;
 }
 .sheet {
   display: grid;
   grid-template-rows: 0fr;
+  margin-top: 8px;
+  max-width: 100%;
   transition: grid-template-rows 400ms var(--ease);
 }
 .sheet > div {
@@ -423,12 +499,21 @@ h1 {
 .open .sheet > div {
   visibility: visible;
 }
+/* An answer is a black bubble. A question is a white card. */
 .answer,
 .approve {
-  padding: 4px 16px 16px;
+  border-radius: 22px;
 }
-.sheet p,
-.sheet li {
+.answer {
+  background: var(--bubble);
+  padding: 13px 20px 14px;
+}
+.approve {
+  background: var(--paper);
+  padding: 14px 16px 16px;
+}
+.answer p,
+.answer li {
   color: #fff;
 }
 .sheet ul {
@@ -439,7 +524,7 @@ h1 {
   font-size: 17px;
 }
 .approve p {
-  color: var(--text-2);
+  color: var(--words-2);
   margin: 4px 0 14px;
 }
 .two {
@@ -448,24 +533,24 @@ h1 {
   grid-template-columns: 1fr 1fr;
 }
 .two button {
-  background: var(--fill);
+  background: #0f121a0f;
   border: 0;
   border-radius: 999px;
-  color: #fff;
+  color: inherit;
   cursor: pointer;
   font: inherit;
   font-weight: 600;
   min-height: 38px;
 }
 .two button:hover {
-  background: var(--fill-hover);
+  background: #0f121a1f;
 }
 .two [data-say="yes"] {
-  background: #fff;
-  color: var(--ink);
+  background: var(--accent);
+  color: #fff;
 }
 .two [data-say="yes"]:hover {
-  background: #d7e7fa;
+  background: #0063c9;
 }
 .window {
   background: #fbfdff;
@@ -479,7 +564,7 @@ h1 {
   background: #dfe7f2;
   display: flex;
   font-size: 14px;
-  font-weight: 560;
+  font-weight: 500;
   gap: 8px;
   height: 42px;
   padding: 0 16px;
@@ -523,7 +608,7 @@ th:first-child {
 thead th,
 .total th,
 .total td {
-  font-weight: 640;
+  font-weight: 600;
 }
 .over td:last-child {
   background: #fdeaea;
@@ -539,11 +624,14 @@ thead th,
   position: absolute;
 }
 .mark span {
-  background: var(--accent);
-  border-radius: 999px;
-  color: #fff;
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px #0f121a1f,
+    0 10px 26px -6px #02071580;
+  color: var(--words);
   font-size: 15px;
-  font-weight: 620;
+  font-weight: 600;
   left: -3px;
   padding: 7px 15px;
   position: absolute;
@@ -600,7 +688,7 @@ details {
 }
 summary {
   cursor: pointer;
-  font-weight: 580;
+  font-weight: 500;
 }
 .film details p {
   font-size: 15px;
@@ -687,7 +775,7 @@ summary {
 }
 dt {
   font-size: 21px;
-  font-weight: 630;
+  font-weight: 600;
   letter-spacing: -0.016em;
 }
 dd {
@@ -709,7 +797,7 @@ dd + dt {
   color: #fff;
   font-size: clamp(84px, 11.5vw, 156px);
   font-variant-numeric: tabular-nums;
-  font-weight: 640;
+  font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 1;
   margin-bottom: 18px;
@@ -831,40 +919,20 @@ code {
   color: #104fc0;
   text-decoration-color: #104fc066;
 }
-.downloads {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 30px;
-}
-.downloads a {
+.commands {
   background: #fff;
   border-radius: 20px;
   box-shadow: 0 10px 34px #0a235024;
   color: var(--ink);
-  padding: 20px 24px;
-  text-decoration: none;
-  transition: box-shadow 200ms;
-}
-.downloads a:hover {
-  box-shadow: 0 14px 42px #0a235047;
-}
-.downloads b {
-  display: block;
-  font-size: 24px;
-  font-weight: 640;
-  letter-spacing: -0.02em;
-}
-.downloads span {
-  color: var(--ink-2);
   font-size: 15px;
+  line-height: 1.7;
+  margin-top: 30px;
+  overflow-x: auto;
+  padding: 20px 24px;
 }
-.downloads .yours {
-  background: var(--accent);
-  color: #fff;
-}
-.downloads .yours span {
-  color: #fff;
+.commands code {
+  background: none;
+  padding: 0;
 }
 .landing .also {
   font-size: 15px;
@@ -875,7 +943,7 @@ footer {
   display: flex;
   flex-wrap: wrap;
   font-size: 15px;
-  font-weight: 560;
+  font-weight: 500;
   gap: 12px 28px;
   margin-top: 44px;
   padding-top: 20px;
@@ -945,9 +1013,6 @@ footer {
   }
   .choice {
     padding: 24px 22px;
-  }
-  .downloads {
-    grid-template-columns: 1fr;
   }
   .landing {
     margin-top: 60vh;

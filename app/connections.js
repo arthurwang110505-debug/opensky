@@ -19,10 +19,17 @@ const checks = {
   openrouter: () => ["https://openrouter.ai/api/v1/key"],
   vercel: () => ["https://ai-gateway.vercel.sh/v1/credits"],
   deepseek: () => ["https://api.deepseek.com/models"],
+  groq: () => ["https://api.groq.com/openai/v1/models"],
 };
 checks.api = checks.openai;
 checks.google = checks.gemini;
 checks.routerlive = checks.openrouter;
+// Only a real request can tell. TrustedRouter lists its models to anyone, and
+// Agnes also lists the ones an account can't use.
+const requests = {
+  trustedrouter: "https://api.trustedrouter.com/v1/chat/completions",
+  agnes: "https://apihub.agnes-ai.com/v1/chat/completions",
+};
 
 class Refused extends Error {
   constructor(text, values) {
@@ -62,9 +69,8 @@ async function googleRejection(body, signal) {
 async function checkKey(id, model, key, request = fetch) {
   const service = serviceName(id);
   const values = { service };
-  // TrustedRouter lists its models to anyone, so only a real request can tell.
   const [url, header] = checks[id]?.(encodeURIComponent(model)) || [
-    "https://api.trustedrouter.com/v1/chat/completions",
+    requests[id],
   ];
   const init = checks[id]
     ? {}
@@ -98,12 +104,18 @@ async function checkKey(id, model, key, request = fetch) {
     (await googleRejection(response.body, signal));
   response.body?.cancel().catch(() => {});
   if (location) throw new Refused(location);
-  if (status === 401 || status === 403 || (header && status === 400))
+  // Agnes answers 401 to a wrong key, and 403 to a model the account can't use.
+  const model403 = id === "agnes" && status === 403;
+  if (
+    status === 401 ||
+    (status === 403 && !model403) ||
+    (header && status === 400)
+  )
     throw new Refused(
       "{service} didn’t accept this key. Copy the whole key and try again.",
       values,
     );
-  if (status === 404)
+  if (status === 404 || model403)
     throw new Refused(
       "This key can’t use that model. Choose another one.",
       values,

@@ -1,6 +1,6 @@
 {
-  "name": "opensky",
-  "productName": "Opensky",
+  "name": "tapumo",
+  "productName": "Tapumo",
   "version": "0.9.11",
   "private": true,
   "description": "Control your desktop by voice or text",
@@ -8,9 +8,9 @@
   "main": "app/main.js",
   "scripts": {
     "start": "node scripts/start.js",
-    "cli": "node bin/opensky-cli.js",
+    "cli": "node bin/tapumo-cli.js",
     "test": "node --test",
-    "pack": "npm run servers && electron-builder --dir --config.appId=app.opensky.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"Opensky Dev\"",
+    "pack": "npm run servers && electron-builder --dir --config.appId=app.tapumo.desktop.dev --config.mac.extendInfo.CFBundleDisplayName=\"Tapumo Dev\"",
     "dist": "npm run servers && electron-builder",
     "servers": "node scripts/whisper.js && node scripts/llama.js && node scripts/windows-helper.js",
     "whisper": "node scripts/whisper.js",
@@ -25,7 +25,7 @@
     "design": "node scripts/design.js",
     "design:screens": "node scripts/start.js scripts/design-screens.js",
     "audit:deps": "node scripts/check-dependencies.js && npm audit --include=dev --include=optional --include=peer --audit-level=moderate && npm audit signatures",
-    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='Opensky-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='Tapumo-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
     "test:chatgpt": "node scripts/start.js scripts/check-chatgpt.js",
     "test:gnome": "node scripts/start.js scripts/check-gnome.js",
     "test:gemini": "node scripts/check-gemini.js",
@@ -42,7 +42,7 @@
     "costs": "node scripts/costs.js"
   },
   "build": {
-    "appId": "app.opensky.desktop",
+    "appId": "app.tapumo.desktop",
     "files": [
       "app/**",
       "assets/**",
@@ -51,7 +51,7 @@
     "npmRebuild": false,
     "publish": {
       "provider": "generic",
-      "url": "https://github.com/saadkamal/opensky/releases/latest/download/",
+      "url": "https://github.com/arthurwang110505-debug/opensky/releases/latest/download/",
       "publisherName": [
         "Monstar Lab Pte Ltd"
       ]
@@ -87,7 +87,7 @@
         "\\.(pak|bin|dat|car|asar|icns)$"
       ],
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Opensky listens while voice control is active."
+        "NSMicrophoneUsageDescription": "Tapumo listens while voice control is active."
       },
       "files": [
         "app/**",
@@ -121,7 +121,7 @@
           "from": "vendor/controls/win-${arch}",
           "to": "controls",
           "filter": [
-            "opensky-controls.exe"
+            "tapumo-controls.exe"
           ]
         }
       ],
@@ -156,7 +156,7 @@
         "tar.gz"
       ],
       "category": "Utility",
-      "executableName": "opensky",
+      "executableName": "tapumo",
       "files": [
         "app/**",
         "assets/**",
@@ -165,11 +165,11 @@
         "!node_modules/@koromix/**"
       ],
       "extraResources": [
-        "packaging/omarchy/opensky.lua",
+        "packaging/omarchy/tapumo.lua",
         "assets/icon.png"
       ]
     },
-    "artifactName": "Opensky-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Tapumo-${version}-${os}-${arch}.${ext}",
     "extraResources": [
       "LICENSE"
     ],
@@ -181,7 +181,7 @@
       "oneClick": true,
       "perMachine": false,
       "packElevateHelper": false,
-      "artifactName": "Opensky-${version}-win-${arch}-Setup.exe"
+      "artifactName": "Tapumo-${version}-win-${arch}-Setup.exe"
     }
   },
   "devDependencies": {
@@ -202,11 +202,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saadkamal/opensky.git"
+    "url": "git+https://github.com/arthurwang110505-debug/opensky.git"
   },
-  "homepage": "https://github.com/saadkamal/opensky",
+  "homepage": "https://github.com/arthurwang110505-debug/opensky",
   "bugs": {
-    "url": "https://github.com/saadkamal/opensky/issues"
+    "url": "https://github.com/arthurwang110505-debug/opensky/issues"
   },
   "engines": {
     "node": ">=22.13.0"

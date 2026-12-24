@@ -9,33 +9,32 @@
     <link rel="stylesheet" href="../tokens.css" />
     <link rel="stylesheet" href="../ui.css" />
     <link rel="stylesheet" href="review.css" />
-    <title>Opensky</title>
+    <title>Tapumo</title>
   </head>
   <body>
-    <main
-      class="surface"
-      role="alertdialog"
-      aria-labelledby="title"
-      aria-describedby="details"
-    >
+    <main role="alertdialog" aria-labelledby="title" aria-describedby="details">
       <header>
-        <img alt="" src="../../assets/icon.svg" />
-        <span id="waiting"></span>
-        <canvas id="wave" hidden></canvas>
-        <button id="stop" class="rnd stop" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect
-              x="7"
-              y="7"
-              width="10"
-              height="10"
-              rx="2.5"
-              fill="currentColor"
-            />
-          </svg>
-        </button>
+        <div class="orb">
+          <img alt="" src="../../assets/pointer.svg" />
+          <canvas id="wave" hidden></canvas>
+        </div>
+        <div id="pill" class="surface">
+          <span id="waiting"></span>
+          <button id="stop" class="rnd stop" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect
+                x="7"
+                y="7"
+                width="10"
+                height="10"
+                rx="2.5"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+        </div>
       </header>
-      <section>
+      <section class="surface">
         <h1 id="title" class="sh" dir="auto"></h1>
         <p id="details" class="sp2" dir="auto" tabindex="0"></p>
         <div id="picture" hidden>

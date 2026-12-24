@@ -1,25 +1,46 @@
-/* The bar and the sheet that opens below it. See design/COMPONENTS.md. */
+/* The orb, the bar below it and the sheet that opens under both. Everything
+   between them is clear and lets clicks through. See design/COMPONENTS.md. */
 #bar {
-  --command-height: 42px;
-  border-radius: var(--radius-sheet);
+  --command-height: 82px;
+  --gap: 8px;
   margin: 0 auto;
-  overflow: hidden;
-  transition: width var(--motion-move) var(--ease-out);
   width: 240px;
 }
 #command {
   align-items: center;
   display: flex;
-  gap: 9px;
+  flex-direction: column;
   height: var(--command-height);
-  padding: 0 6px 0 7px;
 }
-#command img {
+#orb {
   -webkit-app-region: drag;
-  border-radius: var(--radius-small);
-  flex: none;
-  height: 28px;
-  width: 28px;
+  z-index: 1;
+}
+#pill {
+  align-items: center;
+  border-radius: var(--radius-pill);
+  display: flex;
+  gap: 8px;
+  height: 34px;
+  /* The orb rests on the bar. */
+  margin-top: -8px;
+  overflow: hidden;
+  padding: 0 4px 0 15px;
+  transition: width var(--motion-move) var(--ease-out);
+  width: 240px;
+}
+#pill .rnd:not(#gear) {
+  height: 26px;
+  width: 26px;
+}
+#pill .rnd:not(.stop, :hover) {
+  background: none;
+}
+#pill .btn {
+  min-height: 26px;
+}
+#mark {
+  margin-right: 6px;
 }
 #prompt {
   background: none;
@@ -27,6 +48,7 @@
   flex: 1;
   min-width: 0;
   outline: 0;
+  padding: 0;
   text-overflow: ellipsis;
   user-select: text;
 }
@@ -36,22 +58,11 @@
 }
 #words {
   flex: 1;
-  letter-spacing: -0.01em;
+  font-weight: 500;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-#wave {
-  flex: none;
-  height: 26px;
-  width: 104px;
-}
-.listening:not(.heard) #wave {
-  flex: 1;
-}
-.heard #wave {
-  width: 56px;
 }
 #rec {
   background: var(--color-stop);
@@ -64,7 +75,8 @@
 /* Always in the Tab order, but it takes no room until it’s needed. Then it
    takes room from the field, so the bar and the microphone stay put. */
 #gear {
-  margin-left: -9px;
+  height: 26px;
+  margin-left: -8px;
   opacity: 0;
   overflow: hidden;
   transition:
@@ -77,7 +89,7 @@
 #gear:focus-visible {
   margin-left: 0;
   opacity: 1;
-  width: 30px;
+  width: 26px;
 }
 #carry {
   white-space: nowrap;
@@ -85,33 +97,53 @@
 
 #sheet,
 #settings {
-  max-height: calc(var(--room) - var(--command-height));
+  border-radius: var(--radius-sheet);
+  margin-top: var(--gap);
+  max-height: calc(var(--room) - var(--command-height) - var(--gap));
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 4px 16px 16px;
+  padding: 16px;
+}
+/* An answer is a bubble of its own, as wide as its words. */
+#sheet[data-kind="reply"] {
+  background: var(--color-bubble);
+  color: var(--color-on-bubble);
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  padding: 11px 18px 12px;
+  width: fit-content;
 }
 #settings {
   /* Each page restores its own scroll position when its contents change. */
   overflow-anchor: none;
-  padding-bottom: 8px;
+  padding: 12px;
 }
 /* The same page change hides the command and frees its space for the list. */
 #bar.paged {
   --command-height: 0px;
+  --gap: 0px;
 }
 .paged #command {
   display: none;
 }
+/* The heading stays put while the page scrolls under it. */
+.paged #settings {
+  background: var(--color-surface-solid);
+  padding-top: 4px;
+}
 .head {
   align-items: center;
   background: inherit;
+  /* Inside the card's corners, so its background doesn't cover their edge. */
+  border-radius: var(--radius-tile) var(--radius-tile) 0 0;
   display: flex;
   font-size: var(--size-heading);
-  font-weight: 630;
+  font-weight: 600;
   gap: 8px;
   height: 46px;
   letter-spacing: -0.012em;
-  margin-left: -8px;
+  margin: 0 -5px;
 }
 .head .rnd {
   background: none;
@@ -119,7 +151,11 @@
 .head .rnd:hover {
   background: var(--color-fill);
 }
+.head [role="heading"] {
+  flex: 1;
+}
 .reply {
+  font-size: var(--size-body);
   line-height: 1.45;
   max-height: 262px;
   overflow: auto;
@@ -137,15 +173,19 @@
   margin-top: 4px;
 }
 .reply a {
-  color: var(--color-ice);
+  color: var(--color-link);
   cursor: pointer;
+}
+.cmds {
+  background: var(--color-group);
+  border-radius: var(--radius-tile);
 }
 .cmds > div {
   border-top: 1px solid var(--color-line);
   display: flex;
-  font-weight: 560;
+  font-weight: 500;
   gap: 12px;
-  padding: 8px 0;
+  padding: 9px 12px;
 }
 .cmds > div:first-child {
   border: 0;
