@@ -27,6 +27,9 @@
   --color-indigo: #3844df;
   --color-snow: #ffffff;
   --color-violet: #6a5cff;
+  --color-tip: #0b6f92;
+  --color-navy: #0a3a96;
+  --color-dusk: #170b70;
   --color-dawn: #ffc7a1;
   --color-ok: light-dark(#1b7437, #30d158);
   --color-on-ok: light-dark(#ffffff, #04240e);
