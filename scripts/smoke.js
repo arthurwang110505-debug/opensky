@@ -1077,8 +1077,8 @@ app
     const tip = await overlay.webContents.executeJavaScript(`(() => {
       const all = document.querySelectorAll(".pointer");
       const path = all[0].querySelector("path");
-      // Where the two edges meet at the top of the drawing.
-      const at = new DOMPoint(68, 26).matrixTransform(path.getScreenCTM());
+      // Its white edge ends at 4, 4 in the drawing.
+      const at = new DOMPoint(4, 4).matrixTransform(path.getScreenCTM());
       return [all.length, at.x - innerWidth / 2, at.y - innerHeight * 0.4];
     })()`);
     assert.equal(tip[0], 1);
