@@ -99,7 +99,7 @@ const article = marked
   .replace("<!-- explorer -->", explore);
 if (position !== names.length || !article.includes("observations"))
   throw Error("Update post navigation or interactive figure");
-const brand = `<a class="brand" href="../"><img src="../icon.svg" width="32" height="32" alt="">Opensky</a>`;
+const brand = `<a class="brand" href="../"><img src="../icon.svg" width="32" height="32" alt="">Tapumo</a>`;
 save(
   "index.html",
   `<!doctype html>
@@ -135,11 +135,12 @@ save(
 ${names.map((n, i) => `<a href="#${slugs[i]}">${n}</a>`).join("\n")}
 <a class="source" href="${repo}/tree/main/docs/benchmarks">Get the data ↗</a></nav></aside>
 <article>
+<p class="note">Saad Kamal wrote this about <a href="${repo}">Opensky</a>, the app Tapumo is based on.</p>
 <div class="lead">${marked.parse(first)}</div>
 ${article}
 </article>
 </main>
-<footer>${brand}<a href="${repo}/releases/latest">Download Opensky ↓</a><a href="#top">Back to top ↑</a></footer>
+<footer>${brand}<a href="../#download">Get Tapumo ↓</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
 `,

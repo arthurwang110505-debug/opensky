@@ -80,7 +80,7 @@ test("learning, editing and discarding need the bar, even on a typo", async (t) 
     "review workflow",
     "please review workflow {oops",
     "cancel workflow",
-    "Hey, Open Sky, could you learn workflow a!",
+    "Hey, Tapu Mo, could you learn workflow a!",
   ]) {
     assert.equal(isWorkflow(input), true);
     await assert.rejects(run(input, true), /Type/);
@@ -815,12 +815,12 @@ test("locally transcribed workflows stay out of provider requests and history", 
       assert.fail,
     );
     for (const text of [
-      "Hey Opensky, please list workflows.",
+      "Hey Tapumo, please list workflows.",
       "Could you run workflow sample with Apples?",
-      "Hey, Open Sky, can you please run workflow sample with My  File?",
+      "Hey, Tapu Mo, can you please run workflow sample with My  File?",
       "Please run workflow missing with private input.",
-      "Opensky, please delete workflow sample.",
-      "Hey Opensky, could you save workflow test []?",
+      "Tapumo, please delete workflow sample.",
+      "Hey Tapumo, could you save workflow test []?",
       "Learn workflow test",
       "Please review workflow.",
       "Cancel workflow",

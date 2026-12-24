@@ -1,14 +1,16 @@
 [← Språk](README.md) · svenska · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
-# Opensky — Det bästa alternativet till OpenAI Skydive med öppen källkod
+# Tapumo — Det bästa alternativet till OpenAI Skydive med öppen källkod
 
-**Opensky är en kostnadsfri AI-agent för macOS, Windows och Linux.** Säg eller skriv vilka appar den ska öppna, var den ska klicka och vad den ska skriva i olika fönster. Använd [ChatGPT](#connections) via Codex eller välj [Gemini Live](#connections). Med [Ollama](#local) och [Whisper](#local) kan du arbeta utan internetanslutning.
+**Tapumo är en kostnadsfri AI-agent för macOS, Windows och Linux.** Säg eller skriv vilka appar den ska öppna, var den ska klicka och vad den ska skriva i olika fönster. Använd [ChatGPT](#connections) via Codex eller välj [Gemini Live](#connections). Med [Ollama](#local) och [Whisper](#local) kan du arbeta utan internetanslutning.
 
-**[Nedladdning och installation](#download)** · [Demonstration · 33 s](https://saadkamal.github.io/opensky/#demo) · [Första starten](#quick-start) · [Jämförelse mellan Opensky och OpenAI Skydive](#compare)
+Tapumo bygger på [Opensky](https://github.com/saadkamal/opensky) av Saad Kamal. Demovideorna visar Opensky.
+
+**[Nedladdning och installation](#download)** · [Demonstration · 33 s](https://saadkamal.github.io/opensky/#demo) · [Första starten](#quick-start) · [Jämförelse mellan Tapumo och OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Demonstration · 33 s"></a>
@@ -22,23 +24,17 @@
 
 ## Nedladdning och installation
 
-[Opensky 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Bygg från källkoden](#build-from-source)
+**Det finns inga färdiga installationsfiler för Tapumo ännu.** [Bygg från källkoden](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-| Plattform | Ladda ner | Installation |
-| --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.zip) | Öppna DMG-filen på Mac och dra Opensky till **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64.zip) | Kör `Setup.exe` i Windows. För den bärbara ZIP, ta ut hela mappen och starta `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.9.11-linux-x64.AppImage` → `./Opensky-0.9.11-linux-x64.AppImage`. **tar.gz** — På Linux installerar du verktygen, packar upp arkivet och kör `./opensky`. [Linux-guide](../linux.md) |
+Sök efter uppdateringar i systemfältet eller under **Settings → More → Updates**. Tapumo hämtar nya versioner från GitHub en gång om dagen och installerar dem när du avslutar. Du uppdaterar `tar.gz`-arkivet själv.
 
-Sök efter uppdateringar i systemfältet eller under **Settings → More → Updates**. Opensky hämtar nya versioner från GitHub en gång om dagen och installerar dem när du avslutar. Du uppdaterar `tar.gz`-arkivet själv.
-
-Nedladdningarna för macOS och Windows är signerade. Apple har notariserat både Mac-appen och skivavbilden. Installera `xdotool` för X11. Använd bara en aktiv skärm i Omarchy med Hyprland. [Omarchy / Hyprland](../linux.md)
+Installera `xdotool` för X11. Använd bara en aktiv skärm i Omarchy med Hyprland. [Omarchy / Hyprland](../linux.md)
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Demonstration
 
-[![Opensky shopping via röst på Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Tapumo shopping via röst på Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 I demonstrationen hittar Opensky en rosa Instax Mini 13 hos JB Hi-Fi, öppnar en recension och lägger på begäran kameran i varukorgen. Inspelningen gjordes på Linux med ChatGPT och GPT-6.3 Astra i Fast-läge. Körningen tog 73 sekunder. Klippet på 33 sekunder har kortare pauser och har fått syntetisk berättarröst och musik. [Se med undertexter](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
@@ -50,18 +46,18 @@ I demonstrationen hittar Opensky en rosa Instax Mini 13 hos JB Hi-Fi, öppnar en
 
 ## Första starten
 
-1. Öppna Opensky och följ guiden. Den provar mikrofonen, hjälper dig att välja en AI och ber om den åtkomst som behövs.
+1. Öppna Tapumo och följ guiden. Den provar mikrofonen, hjälper dig att välja en AI och ber om den åtkomst som behövs.
 2. Inget konto? Välj **Decide later** och slutför guiden. Skriv sedan `label Hej` i fältet och tryck på <kbd>Enter</kbd>. En etikett visas en kort stund. [`open downloads`](../commands.md) öppnar mappen Hämtade filer.
-3. Opensky frågar innan det skickar, köper, raderar, flyttar eller spelar in något. Tryck på **Allow** eller säg det. För att betala eller radera måste du klicka eller trycka på tangenterna.
+3. Tapumo frågar innan det skickar, köper, raderar, flyttar eller spelar in något. Tryck på **Allow** eller säg det. För att betala eller radera måste du klicka eller trycka på tangenterna.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Tapumo**
 
 Röst ingår på Mac och Windows. Där blir tal som standard text på din egen dator. I ett livesamtal går din röst till den AI:n. ChatGPT hör dig också direkt om **Turn speech into text on this computer** är avstängt, som det är från början på Linux. Titta under **Settings → Voice** innan du pratar. Är mikrofonen avstängd öppnar du **Settings → Access**.
 
 > [!IMPORTANT]
-> **Stop** — Avsluta sessionen från kommandofältet eller menyn i systemfältet. Gemini Live och MiniCPM Live delar mikrofonljud och huvudskärmen även när du är tyst. MiniCPM bearbetar strömmen lokalt. **Start listening when Opensky opens** — När inställningen är på startar delningen så fort du öppnar Opensky. Stäng privata fönster och följ de åtgärder som utförs. [Privatliv och dataflöden](../../SECURITY.md)
+> **Stop** — Avsluta sessionen från kommandofältet eller menyn i systemfältet. Gemini Live och MiniCPM Live delar mikrofonljud och huvudskärmen även när du är tyst. MiniCPM bearbetar strömmen lokalt. **Start listening when Tapumo opens** — När inställningen är på startar delningen så fort du öppnar Tapumo. Stäng privata fönster och följ de åtgärder som utförs. [Privatliv och dataflöden](../../SECURITY.md)
 
-<kbd>Esc</kbd> — Tryck en gång medan en uppgift pågår för att avbryta och igen inom en sekund för att dölja fältet. Använd reglerna och kortkommandona för det flytande fönstret i Omarchy-guiden. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `opensky --stop` · [Hyprland](../../packaging/omarchy/opensky.lua)
+<kbd>Esc</kbd> — Tryck en gång medan en uppgift pågår för att avbryta och igen inom en sekund för att dölja fältet. Använd reglerna och kortkommandona för det flytande fönstret i Omarchy-guiden. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `tapumo --stop` · [Hyprland](../../packaging/omarchy/tapumo.lua)
 
 ### Språk och lokala kommandon
 
@@ -86,9 +82,9 @@ Skriv ett kommando direkt i baren för att hoppa över modellen. Sluta live sess
 
 Längre förfrågningar beror på modellen. För offline tal använd flerspråkig Whisper när det stöder språket. Whisper kan misslyckas och ett erkänt kommando kan agera omedelbart, så stanna vid tangentbordet. [Whisper](../benchmarks/whisper.md)
 
-| **Ask Opensky** | **Settings** |
+| **Ask Tapumo** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Tapumo](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -96,9 +92,9 @@ Längre förfrågningar beror på modellen. För offline tal använd flerspråki
 
 <a id="compare"></a>
 
-## Jämförelse mellan Opensky och OpenAI Skydive
+## Jämförelse mellan Tapumo och OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Tapumo | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Nedladdning och installation | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Välj en anslutning | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -108,9 +104,9 @@ Längre förfrågningar beror på modellen. För offline tal använd flerspråki
 
 **Fungerar röststyrning utan internet?** Ja. **Keep it on this Mac** / **this PC** — Privat och gratis efter en nedladdning på 1.9 GB. [Lokala modeller](#local)
 
-**Vad kan jag be Opensky om?** ”Visa mig knappen för att stänga av mikrofonen.”
+**Vad kan jag be Tapumo om?** ”Visa mig knappen för att stänga av mikrofonen.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Tapumo vs. OpenAI Skydive (English)](../../README.md#tapumo-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -158,7 +154,7 @@ npm run opensky -- whisper
 
 ## Svarstider och arkitektur
 
-Opensky hanterar lokala befäl direkt. För andra förfrågningar fångar den skärmen när den valda anslutningen behöver en bild. Ingeniörsartikeln förklarar skärmskärmbeslutet, varför flera modeller tycktes sakna samma checkbox och hur de levande ljud- och videotesterna kördes. [Inuti Opensky](https://saadkamal.github.io/opensky/inside-opensky/)
+Tapumo hanterar lokala befäl direkt. För andra förfrågningar fångar den skärmen när den valda anslutningen behöver en bild. Ingeniörsartikeln förklarar skärmskärmbeslutet, varför flera modeller tycktes sakna samma checkbox och hur de levande ljud- och videotesterna kördes. [Inuti Opensky](https://saadkamal.github.io/opensky/inside-opensky/)
 
 På ett simulerat skrivbord ändrades bakgrunden från blå till röd mitt i röstklippet. Gemini Live svarade rött i alla åtta försök, fyra per modell. Tiderna är medianer från riktiga API-anrop med syntetiskt tal. Anslutningen upprättas en gång per session. Den andra tiden mäts från talets slut till första begäran om en åtgärd, före klick eller tangenttryckning.
 
@@ -171,7 +167,7 @@ Google begränsar videon i Gemini Live till en bildruta per sekund. I testerna k
 
 Med Whisper redan inläst på en M3 Max med 48 GB minne tog rullningen 369 ms från talets slut till åtgärdsbegäran och 309 ms vid upprepning. Ingen skärmbild krävdes. I 20 försök med `label` på Apple Silicon och öppet kommandofält var medianen 7,7 ms och den 95:e percentilen 10,1 ms till överläggets uppdatering, före bildskärmens uppdatering.
 
-I de nedanstående provningarna krävdes att synmodellerna pekade på sju kontroller. Timing börjar med bilden i minnet och slutar när Opensky kontrollerar det föreslagna märket. Även misslyckade försök räknas.
+I de nedanstående provningarna krävdes att synmodellerna pekade på sju kontroller. Timing börjar med bilden i minnet och slutar när Tapumo kontrollerar det föreslagna märket. Även misslyckade försök räknas.
 
 | Modell för syn | Median i sekunder | Märken inne i målet |
 | --- | ---: | ---: |
@@ -187,7 +183,7 @@ I ett annat försök identifierade MiniCPM Live den nya färgen i alla sex körn
 
 ## Kostnader
 
-Opensky är kostnadsfritt. Inbyggda kommandon och lokala modeller har inga API-avgifter. ChatGPT använder din Codex-kvot. Uppskattningarna i amerikanska dollar utgår från 30 röstkommandon på sex sekunder per timme, en åtgärd och en följdfråga per kommando och en ny session vart tredje kommando.
+Tapumo är kostnadsfritt. Inbyggda kommandon och lokala modeller har inga API-avgifter. ChatGPT använder din Codex-kvot. Uppskattningarna i amerikanska dollar utgår från 30 röstkommandon på sex sekunder per timme, en åtgärd och en följdfråga per kommando och en ny session vart tredje kommando.
 
 | Förbindelse | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |
@@ -203,7 +199,7 @@ Båda raderna för Gemini Live räknar med samma 30 kommandon. Kostnaden beror p
 ## Felsökning och integritet
 
 - Om gänget inte öppnas, använd menyn i tallriken för att kontrollera tangentbordets genväg. Hyprland kan upptäcka standardnycklarna. Följ Omarchy- guiden och testa stoppskortvägen innan du delegerar skrivbordsaktioner. [Linux-guide](../linux.md)
-- Om klick, skrivning eller fånga misslyckas, kontrollera behörigheter på macOS och de nödvändiga skrivbordsinstrumenten på Linux. Testa mot ett tomt dokument och kontrollera pekarjusteringen om du använder skärmskalering. På Linux kan Opensky märka pekar rörelse under en uppgift men kan inte på ett tillförlitligt sätt upptäcka när du börjar skriva.
+- Om klick, skrivning eller fånga misslyckas, kontrollera behörigheter på macOS och de nödvändiga skrivbordsinstrumenten på Linux. Testa mot ett tomt dokument och kontrollera pekarjusteringen om du använder skärmskalering. På Linux kan Tapumo märka pekar rörelse under en uppgift men kan inte på ett tillförlitligt sätt upptäcka när du börjar skriva.
 - Cloud-leverantörer kan ta emot skärmfångor, ljud eller transkriptioner, beroende på anslutningen. Lokala tjänster använder löpbackadresser. Andra programvara på datorn kan låtsas vara en lokal server, och en stoppad MiniCPM-process kan lämna tillfälliga mediafiler bakom sig. [Säkerhet och integritet](../../SECURITY.md)
 
 <a name="build-from-source"></a>
@@ -217,7 +213,7 @@ Appen, testerna och paketen byggdes med [GPT-6.3 Astra](https://developers.opena
 Använd Node.js 24 och npm. På Linux installerar du verktygen först. [Linux-guide](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
+git clone https://github.com/arthurwang110505-debug/opensky.git
 cd opensky
 npm ci
 npm start
@@ -232,10 +228,10 @@ npm start
 | `npm run pack` | Skapa och kontrollera en upppackad app för det nuvarande operativsystemet. |
 | `npm run dist` | Bygg installerare och arkiv för målsystemet. |
 
-När du rapporterar ett fel, inkludera ditt operativsystem, den ingång du försökte och vad som hände. Den bidragande guiden förklarar skrivbordsdrivarna, kommandoerkännandet, modellsessionerna och release-kontrollen. [Rapportera ett problem](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [Bidragsriktning](../../CONTRIBUTING.md)
+När du rapporterar ett fel, inkludera ditt operativsystem, den ingång du försökte och vad som hände. Den bidragande guiden förklarar skrivbordsdrivarna, kommandoerkännandet, modellsessionerna och release-kontrollen. [Rapportera ett problem](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Bidragsriktning](../../CONTRIBUTING.md)
 
 ## Licens
 
-MIT-licensen ger dig rätt att använda, ändra och skapa egna versioner av Opensky. Du behöver inget Opensky-konto eller någon privat server. Tredjepartstjänster och modeller har egna villkor. [MIT](../../LICENSE) · [Referenspoäng](../../demo/README.md#credits)
+MIT-licensen ger dig rätt att använda, ändra och skapa egna versioner av Tapumo. Du behöver inget Tapumo-konto eller någon privat server. Tredjepartstjänster och modeller har egna villkor. [MIT](../../LICENSE) · [Referenspoäng](../../demo/README.md#credits)
 
 Copyright 2026 Saad Kamal and Opensky contributors.

@@ -433,24 +433,3 @@ for (const link of $$(".chapters a"))
     video.currentTime = Number(link.hash.slice(3));
     video.play();
   };
-
-// Offer the right file first. This stays in the browser.
-const agent = navigator.userAgent;
-const system = /Android|iPhone|iPad|Mobile/.test(agent)
-  ? null
-  : /Mac/.test(agent)
-    ? "mac"
-    : /Windows/.test(agent)
-      ? "win"
-      : /Linux/.test(agent) && "linux";
-const file = system && $(`[data-os="${system}"]`);
-if (file) {
-  file.classList.add("yours");
-  $("#get").href = file.href;
-  $("#get").textContent = `Download for ${$("b", file).textContent}`;
-  $(".fits").textContent = {
-    mac: "Free and open source. For Macs with Apple silicon.",
-    win: "Free and open source. For 64-bit Windows PCs.",
-    linux: "Free and open source. For x64 computers.",
-  }[system];
-}

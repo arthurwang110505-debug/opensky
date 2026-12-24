@@ -919,40 +919,16 @@ code {
   color: #104fc0;
   text-decoration-color: #104fc066;
 }
-.downloads {
-  display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 30px;
-}
-.downloads a {
+.commands {
   background: #fff;
   border-radius: 20px;
   box-shadow: 0 10px 34px #0a235024;
   color: var(--ink);
-  padding: 20px 24px;
-  text-decoration: none;
-  transition: box-shadow 200ms;
-}
-.downloads a:hover {
-  box-shadow: 0 14px 42px #0a235047;
-}
-.downloads b {
-  display: block;
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-.downloads span {
-  color: var(--ink-2);
   font-size: 15px;
-}
-.downloads .yours {
-  background: var(--accent);
-  color: #fff;
-}
-.downloads .yours span {
-  color: #fff;
+  line-height: 1.7;
+  margin-top: 30px;
+  overflow-x: auto;
+  padding: 20px 24px;
 }
 .landing .also {
   font-size: 15px;
@@ -1033,9 +1009,6 @@ footer {
   }
   .choice {
     padding: 24px 22px;
-  }
-  .downloads {
-    grid-template-columns: 1fr;
   }
   .landing {
     margin-top: 60vh;

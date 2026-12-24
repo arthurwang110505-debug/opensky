@@ -1,4 +1,4 @@
-// Corner shapes follow the system, as in Opensky's other windows.
+// Corner shapes follow the system, as in Tapumo's other windows.
 if (!/Mac/.test(navigator.platform))
   document.documentElement.classList.add("win");
 // The full-screen window can be a fraction of a DIP wider than the monitor.
@@ -38,7 +38,7 @@ function drawLine(el, x, y, w, h) {
   svg.innerHTML = '<line x2="100%" y2="100%"/>';
   el.append(svg);
 }
-// Opensky's own pointer, the one in its logo. The tip is the exact place. It
+// Tapumo's own pointer, the one in its logo. The tip is the exact place. It
 // glides there from where it last was, leaning into the way it goes, and dips
 // as it presses. It only ever turns around its tip.
 let arrow, from;

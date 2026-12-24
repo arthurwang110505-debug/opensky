@@ -21,7 +21,7 @@ Every component needs a hover, pressed, focused and disabled state, and works wi
 
 `.bar` holds `.pill` · see `bar`, `bar-typing`, `bar-listening`, `bar-working`
 
-Opensky’s home. Everything in daily use grows out of it and returns to it.
+Tapumo’s home. Everything in daily use grows out of it and returns to it.
 
 ```
                     [ orb 56 ]
@@ -39,7 +39,7 @@ Opensky’s home. Everything in daily use grows out of it and returns to it.
 
 | State | Words | Right end |
 | --- | --- | --- |
-| Idle | “Ask Opensky…” in `text-3` | Microphone |
+| Idle | “Ask Tapumo…” in `text-3` | Microphone |
 | Pointed at or typing | Their words | Settings, then the microphone, or Send once there are words |
 | Listening | “Listening”. The orb shows the voice shape | Stop |
 | Working | What it’s doing, such as “Reading your budget”, or “Working”. The pointer moves about in the orb | Stop |
@@ -50,7 +50,7 @@ Opensky’s home. Everything in daily use grows out of it and returns to it.
 
 **Behavior.** Width changes in `move` from the center, so the middle never jumps. The settings button has no size until it’s needed, but is always in the Tab order. When you point at the bar or tab to Settings, the button takes room from the field. The width stays the same and the microphone stays under the pointer. Stop replaces the microphone at the same end, in `strong`: black in light mode, white in dark mode.
 
-**Accessibility.** The field is labelled “Ask Opensky”. State changes go to one polite live region.
+**Accessibility.** The field is labelled “Ask Tapumo”. State changes go to one polite live region.
 
 **In the app.** `app/bar.html`, `app/bar.js`, `app/bar-bounds.js`. Resize the window before growing and after shrinking, so nothing is cut off during the animation. The clear areas beside the orb let clicks through on Mac and Windows. On Linux the whole window takes them.
 
@@ -58,9 +58,9 @@ Opensky’s home. Everything in daily use grows out of it and returns to it.
 
 `.orb` · see `bar`, `bar-working`, `ready`
 
-The cloud of Opensky’s logo, made of glass, with its pointer inside. The glass goes from `ice` through `sky` to `indigo`, with `violet` light at the bottom and a bright rim. Its flat bottom rests on the strip. 76 by 56 in the bar and 136 by 100 on the first setup step. The menu and the last setup step show the app icon, at 32 and 116.
+The cloud of Tapumo’s logo, made of glass, with its pointer inside. The glass goes from `ice` through `sky` to `indigo`, with `violet` light at the bottom and a bright rim. Its flat bottom rests on the strip. 76 by 56 in the bar and 136 by 100 on the first setup step. The menu and the last setup step show the app icon, at 32 and 116.
 
-The pointer rests in the cloud when Opensky is idle. When it listens, the cloud becomes the [voice shape](#voice-shape). When it works, the pointer goes from place to place in the cloud with a small press at each, 3.2 seconds a round. Meanwhile the cloud brightens a little, 1.6 seconds each way. Reduce Motion: both stay as they are. Drag it to move the bar. It’s decorative to a screen reader, because the words below it say the same thing.
+The pointer rests in the cloud when Tapumo is idle. When it listens, the cloud becomes the [voice shape](#voice-shape). When it works, the pointer goes from place to place in the cloud with a small press at each, 3.2 seconds a round. Meanwhile the cloud brightens a little, 1.6 seconds each way. Reduce Motion: both stay as they are. Drag it to move the bar. It’s decorative to a screen reader, because the words below it say the same thing.
 
 **In the app.** `.orb` in `app/ui.css` shows `assets/cloud.svg` with `assets/pointer.svg` over it. The app icon is `assets/icon.svg` and the tray picture is `assets/tray.svg`, the cloud without its tile. `scripts/assets.js` makes the PNG files from them.
 
@@ -96,17 +96,17 @@ A sheet that asks one question, below the bar with “Waiting for you” in it. 
 
 1. **The question**, `heading`. It names the action and what it touches: “Send this to Sam?”, “Pay $95.00?”
 2. **Exactly what**, `label` in `text-2`. The real words, amount or place. Never a summary by the AI of its own plan.
-3. **A picture**, 104 high, when Opensky will click something whose name might mislead. It’s a crop of the real screen with the target ringed.
+3. **A picture**, 104 high, when Tapumo will click something whose name might mislead. It’s a crop of the real screen with the target ringed.
 4. **Two buttons**, equal width. The way out is on the left and says what it does: “Don’t send”. **Allow** is on the right.
 5. **What to say**, when voice is on: “Say ‘Allow’ or ‘Don’t send’”. Paying and deleting say “Click Allow to pay. Voice can’t approve this.”
 
-**Behavior.** Focus starts on the way out, so a stray Return can’t approve anything. The buttons ignore clicks for the first 400 ms. Escape and 24 seconds of silence mean no. If what’s on the screen changes while it’s open, the question closes and Opensky looks again.
+**Behavior.** Focus starts on the way out, so a stray Return can’t approve anything. The buttons ignore clicks for the first 400 ms. Escape and 24 seconds of silence mean no. If what’s on the screen changes while it’s open, the question closes and Tapumo looks again.
 
 **Security.** Text from a page or from the AI is shown as plain text, with line breaks and hidden characters made visible. It can’t change the question, the buttons or the size of the sheet. Long text scrolls, and Allow stays off until its end has been reached.
 
 **Accessibility.** `alertdialog`, labelled by the question and described by the details.
 
-**In the app.** `app/controls/review.html`, `review.js` and `question.js`. It’s a separate window that covers the bar, so nothing in the bar can answer. It never takes the keyboard from the app you’re using. Running a command and clicking something Opensky can’t read need a hand too, like paying and deleting.
+**In the app.** `app/controls/review.html`, `review.js` and `question.js`. It’s a separate window that covers the bar, so nothing in the bar can answer. It never takes the keyboard from the app you’re using. Running a command and clicking something Tapumo can’t read need a hand too, like paying and deleting.
 
 ## Notice
 
@@ -120,7 +120,7 @@ The same sheet with a heading, one or two sentences and two buttons. For anythin
 
 A black bubble below the bar, as wide as its words and 352 at most: `bubble` with `on-bubble` text, the same in light and dark mode. `body` at 1.45 line height, 11 above, 18 at the sides. Bold only for the answer itself. Lists and paragraphs are 10 apart. Grows to 262 high, then scrolls. If the answer is about something visible, ring it on the screen at the same time. Text can be selected and copied. Links open in the browser after showing where they go.
 
-When the answer is complete and Opensky is idle, **Close** stays in the bar above the scrolling text. It clears the answer and hides the bar. While Opensky is listening, working or waiting, **Stop** stays available.
+When the answer is complete and Tapumo is idle, **Close** stays in the bar above the scrolling text. It clears the answer and hides the bar. While Tapumo is listening, working or waiting, **Stop** stays available.
 
 ## Settings page
 
@@ -140,9 +140,9 @@ Rows that belong together share a card: `group` with corner `tile`, 12 from the 
 | Item | 28 high, 10 padding, corner `control`, text `label` |
 | Shortcut hint | `caption` in `text-3`, right aligned |
 | Selected item | `accent` with `on-accent` words, as in a Mac menu |
-| Top | The app icon at 32, “Opensky”, and its state with a colored dot |
+| Top | The app icon at 32, “Tapumo”, and its state with a colored dot |
 
-Order: the fix if something is off, Stop if busy, then Ask Opensky, Start listening, a line, Settings, Check for updates, a line, Quit. Leave out what can’t be used now. Don’t gray it out.
+Order: the fix if something is off, Stop if busy, then Ask Tapumo, Start listening, a line, Settings, Check for updates, a line, Quit. Leave out what can’t be used now. Don’t gray it out.
 
 **Behavior.** Opens next to its icon and stays 10 inside the screen. Closes on a click elsewhere, Escape or a choice. Up, Down, Home, End and the first letter move through it.
 
@@ -211,7 +211,7 @@ Keys in `fill` with a side you can see. Labels match the keyboard: “control”
 
 Floats below System Settings. Left: a 74 tile to drag. Right: the instruction, what it turns on, **Not now** and two dots for the two permissions. A faint copy of the tile flies toward the list every 2.8 seconds until it’s dragged.
 
-**Behavior.** Opensky checks the permission twice a second and moves on by itself. It should follow the System Settings window, and hide if that window closes. Return on the tile shows Opensky in Finder as another way to add it.
+**Behavior.** Tapumo checks the permission twice a second and moves on by itself. It should follow the System Settings window, and hide if that window closes. Return on the tile shows Tapumo in Finder as another way to add it.
 
 **In the app.** `app/helper.html` and `drag` in `app/setup-window.js`, with `webContents.startDrag`. It stays at the bottom of the screen for now. A development copy shows up in the list as Electron, so test this with a packaged app.
 
@@ -285,7 +285,7 @@ Real progress only, with numbers beside it: “0.9 of 1.9 GB”. If there’s no
 
 `.safe` · see `key`, `server-done`
 
-A small lock and one sentence that says who receives what. Green when it stays private. Amber, `.safe.warn`, when others could see it. It sits right below the field it’s about, and its name changes as soon as Opensky knows the service.
+A small lock and one sentence that says who receives what. Green when it stays private. Amber, `.safe.warn`, when others could see it. It sits right below the field it’s about, and its name changes as soon as Tapumo knows the service.
 
 ## Marks
 
@@ -300,7 +300,7 @@ Drawn over other apps, so they need to stand out on any background and look the 
 | Underline | 4 px | Just under the words |
 | Number | 27 square or wider | Beside the target when there’s room, otherwise on its edge |
 
-They appear in 500 ms, take no clicks and are left out of Opensky’s own screenshots. Labels stay on one line up to 280 wide, then wrap.
+They appear in 500 ms, take no clicks and are left out of Tapumo’s own screenshots. Labels stay on one line up to 280 wide, then wrap.
 
 **In the app.** `app/overlay.html`, `app/overlay.js`, `app/label.css`, `app/controls/numbers.js`.
 
@@ -308,11 +308,11 @@ They appear in 500 ms, take no clicks and are left out of Opensky’s own screen
 
 `#cur` · see `practice-1`, `bar-pointer`
 
-The pointer of Opensky’s logo, 28 across in a drawing of 40. Short, with three round corners, `tip` through `navy` to `dusk`, a white edge and a soft blue shadow, so nobody mistakes it for their own. It’s a little slimmer than in the app icon, so it still reads as a pointer when it’s small. It fades in just below the first target and glides there before the click. On the way its tail trails behind by up to 12 degrees. As it presses it dips, and a thin ring spreads from its tip. The tip never leaves its place, so it always shows the exact spot.
+The pointer of Tapumo’s logo, 28 across in a drawing of 40. Short, with three round corners, `tip` through `navy` to `dusk`, a white edge and a soft blue shadow, so nobody mistakes it for their own. It’s a little slimmer than in the app icon, so it still reads as a pointer when it’s small. It fades in just below the first target and glides there before the click. On the way its tail trails behind by up to 12 degrees. As it presses it dips, and a thin ring spreads from its tip. The tip never leaves its place, so it always shows the exact spot.
 
-People keep their own pointer and can use it while Opensky works. Moving the mouse never stops anything. The pointer stays between steps and leaves just after the last one. It’s left out of screenshots. With Reduce Motion it appears in place.
+People keep their own pointer and can use it while Tapumo works. Moving the mouse never stops anything. The pointer stays between steps and leaves just after the last one. It’s left out of screenshots. With Reduce Motion it appears in place.
 
-A Mac and Windows have one real pointer. When a button can’t be pressed directly, Opensky borrows it for a moment, clicks, and puts it back. On Linux it still drives the real one, so there’s no second pointer. It waits until the mouse rests before it clicks.
+A Mac and Windows have one real pointer. When a button can’t be pressed directly, Tapumo borrows it for a moment, clicks, and puts it back. On Linux it still drives the real one, so there’s no second pointer. It waits until the mouse rests before it clicks.
 
 **In the app.** `app/pointer.js`, `app/overlay.js`, `app/label.css`.
 

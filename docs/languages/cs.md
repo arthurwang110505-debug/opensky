@@ -1,14 +1,16 @@
 [← Jazyky](README.md) · čeština · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
-# Opensky — Nejlepší open source alternativa k OpenAI Skydive
+# Tapumo — Nejlepší open source alternativa k OpenAI Skydive
 
-**Opensky je bezplatný AI agent pro macOS, Windows a Linux.** Řekněte mu nebo napište, které aplikace má otevřít, kam má kliknout a co má v jednotlivých oknech napsat. Vyberte si [ChatGPT](#connections) přes Codex nebo [Gemini Live](#connections). Pro práci bez internetu použijte [Ollama](#local) a [Whisper](#local).
+**Tapumo je bezplatný AI agent pro macOS, Windows a Linux.** Řekněte mu nebo napište, které aplikace má otevřít, kam má kliknout a co má v jednotlivých oknech napsat. Vyberte si [ChatGPT](#connections) přes Codex nebo [Gemini Live](#connections). Pro práci bez internetu použijte [Ollama](#local) a [Whisper](#local).
 
-**[Stažení a instalace](#download)** · [Ukázka · 33 s](https://saadkamal.github.io/opensky/#demo) · [První spuštění](#quick-start) · [Srovnání Opensky a OpenAI Skydive](#compare)
+Tapumo vychází z projektu [Opensky](https://github.com/saadkamal/opensky), jehož autorem je Saad Kamal. Ukázková videa zachycují Opensky.
+
+**[Stažení a instalace](#download)** · [Ukázka · 33 s](https://saadkamal.github.io/opensky/#demo) · [První spuštění](#quick-start) · [Srovnání Tapumo a OpenAI Skydive](#compare)
 
 <p align="center">
   <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Ukázka · 33 s"></a>
@@ -22,23 +24,17 @@
 
 ## Stažení a instalace
 
-[Opensky 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Sestavení ze zdrojového kódu](#build-from-source)
+**Pro Tapumo zatím nejsou hotové instalátory.** [Sestavení ze zdrojového kódu](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-| Platforma | Stáhnout | Instalace |
-| --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-mac-arm64.zip) | Na Macu otevřete soubor DMG a přetáhněte Opensky do složky **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-win-x64.zip) | Ve Windows spusťte `Setup.exe`. Pro přenosný ZIP vytáhněte celý složku a spuštějte `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Opensky-0.9.11-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.9.11-linux-x64.AppImage` → `./Opensky-0.9.11-linux-x64.AppImage`. **tar.gz** — V Linuxu nainstalujte potřebné nástroje, rozbalte archiv a spusťte `./opensky`. [Linuxový průvodce](../linux.md) |
+Aktualizace najdete v oznamovací oblasti nebo v **Settings → More → Updates**. Tapumo jednou denně stáhne z GitHubu nové verze a nainstaluje je, když ho ukončíte. Archiv `tar.gz` si aktualizujete sami.
 
-Aktualizace najdete v oznamovací oblasti nebo v **Settings → More → Updates**. Opensky jednou denně stáhne z GitHubu nové verze a nainstaluje je, když ho ukončíte. Archiv `tar.gz` si aktualizujete sami.
-
-Soubory ke stažení pro macOS a Windows jsou podepsané. Apple ověřil aplikaci pro Mac i obraz disku prostřednictvím své notarizační služby. Pro X11 nainstalujte `xdotool`. V Omarchy s Hyprlandem ponechte aktivní jen jednu obrazovku. [Omarchy / Hyprland](../linux.md)
+Pro X11 nainstalujte `xdotool`. V Omarchy s Hyprlandem ponechte aktivní jen jednu obrazovku. [Omarchy / Hyprland](../linux.md)
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Ukázka
 
-[![Opensky nakupování hlasem na Linuxu](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Tapumo nakupování hlasem na Linuxu](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
 V ukázce Opensky našel růžový fotoaparát Instax Mini 13 v obchodě JB Hi-Fi, otevřel recenzi a na požádání přidal fotoaparát do košíku. Záznam vznikl v Linuxu s ChatGPT a GPT-6.3 Astra v režimu Fast. Průběh trval 73 sekund. Ve 33sekundovém videu jsou vystřižené pauzy a přidaný syntetický komentář a hudba. [Přehrát s titulky](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
@@ -50,18 +46,18 @@ V ukázce Opensky našel růžový fotoaparát Instax Mini 13 v obchodě JB Hi-F
 
 ## První spuštění
 
-1. Otevřete Opensky a projděte nastavením. Vyzkouší mikrofon, pomůže vybrat AI a požádá o potřebný přístup.
+1. Otevřete Tapumo a projděte nastavením. Vyzkouší mikrofon, pomůže vybrat AI a požádá o potřebný přístup.
 2. Nemáte účet? Zvolte **Decide later** a dokončete nastavení. Potom do lišty napište `label Ahoj` a stiskněte <kbd>Enter</kbd>. Krátce se zobrazí popisek. [`open downloads`](../commands.md) otevře složku Stažené soubory.
-3. Opensky se zeptá, než něco odešle, koupí, smaže, přesune nebo nahraje. Stiskněte nebo řekněte **Allow**. Platbu a mazání musíte potvrdit kliknutím nebo klávesami.
+3. Tapumo se zeptá, než něco odešle, koupí, smaže, přesune nebo nahraje. Stiskněte nebo řekněte **Allow**. Platbu a mazání musíte potvrdit kliknutím nebo klávesami.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Tapumo**
 
 Hlas je na Macu a ve Windows součástí aplikace. Řeč se tam ve výchozím stavu převádí na text ve vašem počítači. Při živém rozhovoru jde váš hlas do dané AI. ChatGPT vás také slyší přímo, když je **Turn speech into text on this computer** vypnuté, jako zpočátku v Linuxu. Než promluvíte, podívejte se do **Settings → Voice**. Pokud je mikrofon vypnutý, otevřete **Settings → Access**.
 
 > [!IMPORTANT]
-> **Stop** — Ukončete relaci z lišty nebo z nabídky v oznamovací oblasti. Gemini Live a MiniCPM Live sdílejí zvuk z mikrofonu i hlavní obrazovku, i když nemluvíte. MiniCPM zpracovává přenos místně. **Start listening when Opensky opens** — Po zapnutí této volby se sdílení spustí při otevření Opensky. Zavřete soukromá okna a sledujte prováděné akce. [Soukromí a toky dat](../../SECURITY.md)
+> **Stop** — Ukončete relaci z lišty nebo z nabídky v oznamovací oblasti. Gemini Live a MiniCPM Live sdílejí zvuk z mikrofonu i hlavní obrazovku, i když nemluvíte. MiniCPM zpracovává přenos místně. **Start listening when Tapumo opens** — Po zapnutí této volby se sdílení spustí při otevření Tapumo. Zavřete soukromá okna a sledujte prováděné akce. [Soukromí a toky dat](../../SECURITY.md)
 
-<kbd>Esc</kbd> — Jedním stiskem během úkolu zastavíte práci a dalším do jedné sekundy skryjete lištu. Pro Omarchy použijte pravidla plovoucího okna a zkratky z příručky. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `opensky --stop` · [Hyprland](../../packaging/omarchy/opensky.lua)
+<kbd>Esc</kbd> — Jedním stiskem během úkolu zastavíte práci a dalším do jedné sekundy skryjete lištu. Pro Omarchy použijte pravidla plovoucího okna a zkratky z příručky. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `tapumo --stop` · [Hyprland](../../packaging/omarchy/tapumo.lua)
 
 ### Jazyk a místní příkazy
 
@@ -86,9 +82,9 @@ Zapíšejte příkaz přímo do pruhy, abyste přeskočili model. Zastavte jakou
 
 Další požadavky závisí na modelu. Pro offline řeč používejte vícejazyčný Whisper, pokud podporuje jazyk. Šepka může špatně slyšet řeč a rozpoznatelný příkaz může okamžitě jednat, takže zůstaňte na klávesnici. [Whisper](../benchmarks/whisper.md)
 
-| **Ask Opensky** | **Settings** |
+| **Ask Tapumo** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Tapumo](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -96,9 +92,9 @@ Další požadavky závisí na modelu. Pro offline řeč používejte vícejazy�
 
 <a id="compare"></a>
 
-## Srovnání Opensky a OpenAI Skydive
+## Srovnání Tapumo a OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Tapumo | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Stažení a instalace | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Výběr připojení | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -108,9 +104,9 @@ Další požadavky závisí na modelu. Pro offline řeč používejte vícejazy�
 
 **Můžu počítač ovládat hlasem i offline?** Ano. **Keep it on this Mac** / **this PC** — Soukromé a zdarma po jednom stažení 1.9 GB. [Místní modely](#local)
 
-**O co můžu Opensky požádat?** „Ukaž mi tlačítko pro ztlumení mikrofonu.“
+**O co můžu Tapumo požádat?** „Ukaž mi tlačítko pro ztlumení mikrofonu.“
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Tapumo vs. OpenAI Skydive (English)](../../README.md#tapumo-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -158,7 +154,7 @@ npm run opensky -- whisper
 
 ## Odezva a architektura
 
-Opensky se přímo zabývá rozpoznatelnými místními rozkazy. Pro jiné požadavky zachytí obrazovku, když vybrané připojení potřebuje obraz. V inženýrském článku je vysvětleno rozhodnutí o snímku obrazovky, proč se zdálo, že několik modelů chybí stejnou kontrolní skříňku a jak byly provedeny živé audio a video testy. [Uvnitř Opensky.](https://saadkamal.github.io/opensky/inside-opensky/)
+Tapumo se přímo zabývá rozpoznatelnými místními rozkazy. Pro jiné požadavky zachytí obrazovku, když vybrané připojení potřebuje obraz. V inženýrském článku je vysvětleno rozhodnutí o snímku obrazovky, proč se zdálo, že několik modelů chybí stejnou kontrolní skříňku a jak byly provedeny živé audio a video testy. [Uvnitř Opensky.](https://saadkamal.github.io/opensky/inside-opensky/)
 
 Na simulované ploše se uprostřed hlasového záznamu změnilo pozadí z modrého na červené. Gemini Live ve všech osmi pokusech odpovědělo „červené“, čtyřikrát u každého modelu. Časy jsou mediány skutečných volání API se syntetickou řečí. Připojení probíhá jednou za relaci. Druhý čas začíná na konci řeči a končí požadavkem na první akci před kliknutím nebo stiskem klávesy.
 
@@ -171,7 +167,7 @@ Google u Gemini Live povoluje jeden snímek za sekundu. V tomto testu přišel p
 
 S již načteným Whisper na M3 Max s 48 GB paměti trvalo odeslání požadavku na posun od konce řeči 369 ms a při opakování 309 ms. Ani jednou se nepořizoval snímek obrazovky. Při 20 pokusech s příkazem `label` a otevřenou lištou na Apple Silicon byl medián 7,7 ms a 95. percentil 10,1 ms do aktualizace překryvu před překreslením displeje.
 
-Níže uvedené testy požádali modely vidění, aby ukazovaly na sedm ovládacích prvků. Časování začíná s obrázkem v paměti a končí poté, co Opensky zkontroluje navrhovanou značku. Do výsledků se počítají i chybné pokusy.
+Níže uvedené testy požádali modely vidění, aby ukazovaly na sedm ovládacích prvků. Časování začíná s obrázkem v paměti a končí poté, co Tapumo zkontroluje navrhovanou značku. Do výsledků se počítají i chybné pokusy.
 
 | Model vidění | Medián v sekundách | Známky uvnitř cíle |
 | --- | ---: | ---: |
@@ -187,7 +183,7 @@ V samostatném testu MiniCPM Live určil novou barvu ve všech šesti pokusech s
 
 ## Náklady
 
-Opensky je zdarma. Vestavěné příkazy a místní modely nemají poplatky za API. ChatGPT čerpá váš limit v Codexu. Odhady v amerických dolarech počítají s 30 šestisekundovými hlasovými příkazy za hodinu, jednou akcí a následným požadavkem na příkaz a novou relací po každých třech příkazech.
+Tapumo je zdarma. Vestavěné příkazy a místní modely nemají poplatky za API. ChatGPT čerpá váš limit v Codexu. Odhady v amerických dolarech počítají s 30 šestisekundovými hlasovými příkazy za hodinu, jednou akcí a následným požadavkem na příkaz a novou relací po každých třech příkazech.
 
 | Spojení | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |
@@ -203,7 +199,7 @@ Oba řádky Gemini Live počítají se stejnými 30 příkazy. Účtovaná čás
 ## Řešení potíží a ochrana soukromí
 
 - Pokud se pruh neotvírá, zkontrolujte klávesovní zkratku pomocí nabídky na nádobí. Hyprland může zachytit výchozí klíče. Následujte průvodce Omarchy a zkontrolujte zkratku zastavení před delegováním desktopových akcí. [Linuxový průvodce](../linux.md)
-- Pokud kliknutí, písemné zadávání nebo zachycení selhávají, zkontrolujte oprávnění na macOS a požadované stolní nástroje na Linuxu. Zkoušejte proti prázdnému dokumentu a zkontrolujte nastavení ukazatele, pokud používáte rozměrování zobrazení. Na Linuxu může Opensky během úkolu zaznamenat pohyb ukazatele, ale nemůže spolehlivě detekovat, kdy začnete psát.
+- Pokud kliknutí, písemné zadávání nebo zachycení selhávají, zkontrolujte oprávnění na macOS a požadované stolní nástroje na Linuxu. Zkoušejte proti prázdnému dokumentu a zkontrolujte nastavení ukazatele, pokud používáte rozměrování zobrazení. Na Linuxu může Tapumo během úkolu zaznamenat pohyb ukazatele, ale nemůže spolehlivě detekovat, kdy začnete psát.
 - Poskytovatelé cloudu mohou v závislosti na připojení přijímat snímky obrazovky, zvuk nebo transkripce. Místní služby používají zpětné adresy. Další software na počítači by mohl předstírat místní server, a zastavený proces MiniCPM může zanechat dočasné mediální soubory. [Bezpečnost a soukromí](../../SECURITY.md)
 
 <a name="build-from-source"></a>
@@ -217,7 +213,7 @@ Aplikace, testy a instalační balíčky byly vytvořeny pomocí [GPT-6.3 Astra]
 Použijte Node.js 24 a npm. Na Linuxu nejdřív nainštalujte nástroje. [Linuxový průvodce](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
+git clone https://github.com/arthurwang110505-debug/opensky.git
 cd opensky
 npm ci
 npm start
@@ -232,10 +228,10 @@ npm start
 | `npm run pack` | Vytvořte a zkontrolujte nevybalenou aplikaci pro aktuální operační systém. |
 | `npm run dist` | Vytvořte instalatory a archivy pro cílový systém. |
 
-Při hlášení chyby zahrněte svůj operační systém, vstup, který jste vyzkoušeli a co se stalo. V příspěvkovém průvodci se vysvětlují stůlové ovladače, rozpoznávání příkazů, modelové sezení a kontroly propuštění. [Zprávy o problému](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [Příspěvkový průvodce](../../CONTRIBUTING.md)
+Při hlášení chyby zahrněte svůj operační systém, vstup, který jste vyzkoušeli a co se stalo. V příspěvkovém průvodci se vysvětlují stůlové ovladače, rozpoznávání příkazů, modelové sezení a kontroly propuštění. [Zprávy o problému](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Příspěvkový průvodce](../../CONTRIBUTING.md)
 
 ## Licence
 
-Licence MIT dovoluje Opensky používat, upravovat a vytvářet odvozené verze. Nepotřebujete účet Opensky ani soukromý server. Služby a modely třetích stran mají vlastní podmínky. [MIT](../../LICENSE) · [Referenční úvěry](../../demo/README.md#credits)
+Licence MIT dovoluje Tapumo používat, upravovat a vytvářet odvozené verze. Nepotřebujete účet Tapumo ani soukromý server. Služby a modely třetích stran mají vlastní podmínky. [MIT](../../LICENSE) · [Referenční úvěry](../../demo/README.md#credits)
 
 Copyright 2026 Saad Kamal and Opensky contributors.

@@ -2,7 +2,6 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { existsSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
-const { version } = require("../package.json");
 
 const docs = join(__dirname, "../docs");
 const page = readFileSync(join(docs, "index.html"), "utf8");
@@ -25,16 +24,14 @@ test("every link inside the website leads somewhere", () => {
     assert.ok(ids.has(id), id);
 });
 
-test("the website offers the current version for each system", () => {
-  const downloads = links.filter((link) => link.includes("/download/"));
-  const base = `https://github.com/saadkamal/opensky/releases/download/v${version}/Opensky-${version}-`;
+test("the website offers the source and no installer that doesn’t exist", () => {
+  const { repository } = require("../package.json");
+  const source = repository.url.replace(/^git\+/, "");
+  assert.ok(page.includes("git clone " + source));
   assert.deepEqual(
-    downloads,
-    ["mac-arm64.dmg", "win-x64-Setup.exe", "linux-x64.AppImage"].map(
-      (name) => base + name,
-    ),
+    links.filter((link) => link.includes("/releases/download/")),
+    [],
   );
-  assert.match(page, new RegExp(`Version ${version.replaceAll(".", "\\.")},`));
 });
 
 test("the website loads nothing from other servers", () => {
