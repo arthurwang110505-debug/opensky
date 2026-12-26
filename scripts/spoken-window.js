@@ -11,6 +11,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { setTimeout: wait } = require("node:timers/promises");
 const { app, BrowserWindow, nativeImage, screen } = require("electron");
+const { compact } = require("../app/bar-bounds");
 
 const profile = process.argv[2];
 const mac = process.platform === "darwin";
@@ -207,23 +208,24 @@ async function verify() {
 
   let editor = { x: 200, y: 460 };
   const other = { x: 660, y: 460 };
-  const button = async (id) => {
+  const part = async (id, atX = 0.5, atY = 0.5) => {
     const at = await until(
       () =>
         run(`(() => {
           const r = document.getElementById("${id}").getBoundingClientRect();
-          return r.width && { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+          return r.width && {
+            x: r.x + r.width * ${atX},
+            y: r.y + r.height * ${atY},
+          };
         })()`),
       id,
     );
     const { x, y } = bar.getBounds();
     return { x: Math.round(x + at.x), y: Math.round(y + at.y) };
   };
-  // A part of the bar without a button.
-  const middle = () => {
-    const { x, y } = bar.getBounds();
-    return { x: x + 60, y: y + 21 };
-  };
+  // A part of the bar without a button. The old fixed point was in the clear
+  // room beside the orb, so the click went through to the window behind it.
+  const middle = () => part("pill", 0.2);
   const speak = async (ms = 700) => {
     log("speaks");
     await run("voiceLevel.gain.value = 0.6; 0");
@@ -241,7 +243,7 @@ async function verify() {
     await quiet();
     await person.click(from);
     await wait(500);
-    await person.click(await button("go"));
+    await person.click(await part("go"));
     await until(
       () => run('voice && audioReady && mode === "listening"'),
       "the microphone",
@@ -307,7 +309,7 @@ async function verify() {
   );
   await scenario("clicking the bar before speaking", {}, async () => {
     await listen();
-    await person.click(middle());
+    await person.click(await middle());
     await wait(400);
     await speak();
   });
@@ -316,7 +318,7 @@ async function verify() {
     await listen();
     const said = speak(1200);
     await wait(500);
-    await person.click(middle());
+    await person.click(await middle());
     await said;
   });
   words = "See you at 5 tomorrow";
@@ -324,7 +326,7 @@ async function verify() {
     await listen();
     await speak();
     await wait(150);
-    await person.click(middle());
+    await person.click(await middle());
   });
   await scenario("moving the mouse all the time", {}, async () => {
     await listen();
@@ -398,7 +400,7 @@ async function verify() {
     await quiet();
     await person.click(editor);
     await wait(300);
-    await person.click(middle());
+    await person.click(await middle());
     await wait(200);
     await type("Fill in the greeting");
   });
@@ -443,7 +445,7 @@ async function verify() {
       await thinking();
       await until(() => bar.isVisible(), "the bar with Stop");
       await wait(300);
-      await person.click(middle());
+      await person.click(await middle());
     },
   );
   // What the AI saw changes once while it's thinking, and nobody did that.
@@ -568,7 +570,8 @@ async function verify() {
       await wait(300);
       const { x, height } = bar.getBounds();
       assert(x >= bounds.x && x < bounds.x + bounds.width, "It's elsewhere");
-      assert(height <= 43, `It's ${height} high`);
+      // Electron can round the native height up at fractional scale.
+      assert(height <= compact.height + 2, `It's ${height} high`);
       await type("Fill in the greeting");
     });
     steps = clickAt(await count(), second);
