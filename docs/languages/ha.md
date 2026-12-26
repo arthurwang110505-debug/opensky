@@ -1,7 +1,7 @@
 [← Harsuna](README.md) · Hausa · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Mafi kyawun madadin OpenAI Skydive mai buɗaɗɗen lambar tushe
@@ -194,7 +194,7 @@ Tapumo kyauta ne. Umarnin cikin kwamfuta da samfuran gida ba su da kuɗin API. C
 
 ## Magance matsala
 
-Murya tana ciki a Mac da Windows. A can, yawanci ana mayar da maganarka rubutu a kwamfutarka. A hirar kai tsaye, muryarka tana zuwa wurin wannan AI. ChatGPT ma yana jin ka kai tsaye idan **Turn speech into text on this computer** a kashe yake, kamar yadda yake da farko a Linux. Duba **Settings → Voice** kafin ka yi magana. Idan makirufo a kashe yake, buɗe **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Murya tana ciki a Mac da Windows. A can, yawanci ana mayar da maganarka rubutu a kwamfutarka. A hirar kai tsaye, muryarka tana zuwa wurin wannan AI. ChatGPT ma yana jin ka kai tsaye idan **Turn speech into text on this computer** a kashe yake, kamar yadda yake da farko a Linux. Duba **Settings → Voice** kafin ka yi magana. Idan makirufo a kashe yake, buɗe **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
 <a id="build-from-source"></a>
 
@@ -205,7 +205,7 @@ An yi manhajar, gwaje-gwaje da fakitoci da [GPT-6.3 Astra](https://developers.op
 Yi amfani da Node.js 24 da npm. A Linux fara da [kayan aikin tebur](../linux.md).
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -215,6 +215,6 @@ Yi `npm run check` don duba tsari da gwajin ba intanet, `npm run smoke` don gwaj
 
 ## Gudummawa da lasisi
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 Tapumo aikin zaman kansa ne ƙarƙashin lasisin MIT. Za ka iya amfani da shi, gyara shi ko yin naka kwafin. Babu buƙatar asusun Tapumo ko sabar sirri. Sauran ayyuka da samfura suna da sharuddan kansu. Haƙƙin mallaka 2026 Saad Kamal da masu ba Opensky gudummawa.

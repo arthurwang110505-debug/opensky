@@ -1,7 +1,7 @@
 [← ભાષાઓ](README.md) · ગુજરાતી · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — OpenAI Skydive નો શ્રેષ્ઠ ઓપન સોર્સ વિકલ્પ
@@ -188,9 +188,9 @@ Tapumo મફત છે. બિલ્ટ-ઇન આદેશ અને સ્થ
 
 ## સમસ્યા ઉકેલો
 
-Mac અને Windows પર અવાજ સામેલ છે. ત્યાં તમારી વાત ડિફૉલ્ટ રૂપે તમારા કમ્પ્યુટર પર જ લખાણમાં ફેરવાય છે. લાઇવ વાતચીતમાં તમારો અવાજ તે AI પાસે જાય છે. **Turn speech into text on this computer** બંધ હોય ત્યારે ChatGPT પણ તમને સીધું સાંભળે છે, Linux પર શરૂઆતમાં તે બંધ હોય છે. બોલતાં પહેલાં **Settings → Voice** જુઓ. માઇક્રોફોન બંધ હોય તો **Settings → Access** ખોલો. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Mac અને Windows પર અવાજ સામેલ છે. ત્યાં તમારી વાત ડિફૉલ્ટ રૂપે તમારા કમ્પ્યુટર પર જ લખાણમાં ફેરવાય છે. લાઇવ વાતચીતમાં તમારો અવાજ તે AI પાસે જાય છે. **Turn speech into text on this computer** બંધ હોય ત્યારે ChatGPT પણ તમને સીધું સાંભળે છે, Linux પર શરૂઆતમાં તે બંધ હોય છે. બોલતાં પહેલાં **Settings → Voice** જુઓ. માઇક્રોફોન બંધ હોય તો **Settings → Access** ખોલો. [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
-[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -201,7 +201,7 @@ Codex માં [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gp
 Node.js 24 અને npm લો. Linux પર પહેલાં [ડેસ્કટોપ ટૂલ્સ](../linux.md) ઇન્સ્ટૉલ કરો.
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start

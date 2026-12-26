@@ -1,7 +1,7 @@
 [← Mitauro](README.md) · chiShona · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Chirongwa chakanakisisa chine kodhi yakavhurika chinotsiva OpenAI Skydive
@@ -194,7 +194,7 @@ Tapumo ndeyemahara. Mirayiro nemodhi dzemukombiyuta hazvina muripo weAPI. ChatGP
 
 ## Kugadzirisa matambudziko
 
-Inzwi rinosanganisirwa paMac neWindows. Ipapo, zvaunotaura zvinowanzoshandurwa kuita mavara pakombiyuta yako. Muhurukuro yepanguva iyoyo, inzwi rako rinoenda kuAI iyoyo. ChatGPT inokunzwawo zvakananga kana **Turn speech into text on this computer** yakadzimwa, sezvazviri pakutanga paLinux. Tarisa **Settings → Voice** usati wataura. Kana maikorofoni yakadzimwa, vhura **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Inzwi rinosanganisirwa paMac neWindows. Ipapo, zvaunotaura zvinowanzoshandurwa kuita mavara pakombiyuta yako. Muhurukuro yepanguva iyoyo, inzwi rako rinoenda kuAI iyoyo. ChatGPT inokunzwawo zvakananga kana **Turn speech into text on this computer** yakadzimwa, sezvazviri pakutanga paLinux. Tarisa **Settings → Voice** usati wataura. Kana maikorofoni yakadzimwa, vhura **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
 <a id="build-from-source"></a>
 
@@ -205,7 +205,7 @@ Chirongwa, miedzo nemapakeji zvakagadzirwa muCodex ne [GPT-6.3 Astra](https://de
 Shandisa Node.js 24 nenpm. PaLinux tanga ne [maturusi edesktop](../linux.md).
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -215,6 +215,6 @@ Shandisa `npm run check` kuongorora fomati nemiedzo isina indaneti, `npm run smo
 
 ## Mupiro nerezinesi
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 Tapumo ipurojekiti yakazvimirira ine rezinesi reMIT. Unogona kuishandisa, kuichinja kana kuita kopi yako. Hapadiwi akaundi yeTapumo kana sevha yakavanzika. Mamwe mamodhi nemasevhisi ane mitemo yawo. Kodzero dzekutsikisa 2026 Saad Kamal nevabatsiri veOpensky.

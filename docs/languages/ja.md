@@ -1,7 +1,7 @@
 [← 言語一覧](README.md) · 日本語 · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — OpenAI Skydive に代わる最高のオープンソースアプリ
@@ -188,9 +188,9 @@ Tapumo は無料で、組み込み指示とローカルモデルに API 料金�
 
 ## うまく動かないとき
 
-Mac と Windows では音声機能が含まれています。標準では、話した内容はお使いのパソコンで文字になります。ライブ会話では、声がその AI に送られます。**Turn speech into text on this computer** がオフのときは ChatGPT も声を直接聞きます。Linux では最初オフです。話す前に **Settings → Voice** を確認してください。マイクがオフの場合は **Settings → Access** を開きます。 [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Mac と Windows では音声機能が含まれています。標準では、話した内容はお使いのパソコンで文字になります。ライブ会話では、声がその AI に送られます。**Turn speech into text on this computer** がオフのときは ChatGPT も声を直接聞きます。Linux では最初オフです。話す前に **Settings → Voice** を確認してください。マイクがオフの場合は **Settings → Access** を開きます。 [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
-[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -201,7 +201,7 @@ Mac と Windows では音声機能が含まれています。標準では、話�
 Node.js 24 と npm を使います。Linux では先に[デスクトップ用ツール](../linux.md)を入れてください。
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start

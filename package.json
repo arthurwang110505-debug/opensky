@@ -51,7 +51,7 @@
     "npmRebuild": false,
     "publish": {
       "provider": "generic",
-      "url": "https://github.com/arthurwang110505-debug/opensky/releases/latest/download/",
+      "url": "https://github.com/arthurwang110505-debug/tapumo/releases/latest/download/",
       "publisherName": [
         "Monstar Lab Pte Ltd"
       ]
@@ -203,11 +203,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/arthurwang110505-debug/opensky.git"
+    "url": "git+https://github.com/arthurwang110505-debug/tapumo.git"
   },
-  "homepage": "https://github.com/arthurwang110505-debug/opensky",
+  "homepage": "https://github.com/arthurwang110505-debug/tapumo",
   "bugs": {
-    "url": "https://github.com/arthurwang110505-debug/opensky/issues"
+    "url": "https://github.com/arthurwang110505-debug/tapumo/issues"
   },
   "engines": {
     "node": ">=22.13.0"

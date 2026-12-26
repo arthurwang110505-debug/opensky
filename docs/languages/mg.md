@@ -1,7 +1,7 @@
 [← Fiteny](README.md) · Malagasy · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Ny safidy tsara indrindra misy kaody misokatra ho solon’ny OpenAI Skydive
@@ -194,7 +194,7 @@ Maimaim-poana ny Tapumo. Tsy misy sarany API ny baiko sy modely eo an-toerana. M
 
 ## Famahana olana
 
-Tafiditra ao amin’ny Mac sy Windows ny feo. Any, ny fitenenanao dia lasa soratra ao amin’ny solosainanao raha tsy ovainao. Amin’ny resaka mivantana, mandeha any amin’io AI io ny feonao. Mandre anao mivantana koa ny ChatGPT raha maty ny **Turn speech into text on this computer**, toy ny amin’ny voalohany ao amin’ny Linux. Jereo ny **Settings → Voice** alohan’ny hitenenanao. Raha maty ny mikrô, sokafy ny **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Tafiditra ao amin’ny Mac sy Windows ny feo. Any, ny fitenenanao dia lasa soratra ao amin’ny solosainanao raha tsy ovainao. Amin’ny resaka mivantana, mandeha any amin’io AI io ny feonao. Mandre anao mivantana koa ny ChatGPT raha maty ny **Turn speech into text on this computer**, toy ny amin’ny voalohany ao amin’ny Linux. Jereo ny **Settings → Voice** alohan’ny hitenenanao. Raha maty ny mikrô, sokafy ny **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
 <a id="build-from-source"></a>
 
@@ -205,7 +205,7 @@ Ny rindranasa, fitsapana sy fonosana dia natao tamin’ny [GPT-6.3 Astra](https:
 Ampiasao Node.js 24 sy npm. Amin’ny Linux apetraho aloha ireo [fitaovana ho an’ny birao](../linux.md).
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -215,6 +215,6 @@ Ampiasao `npm run check` amin’ny endriky ny kaody sy fitsapana tsy mila aterin
 
 ## Fandraisana anjara sy fahazoan-dalana
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 Tetikasa mahaleo tena manana fahazoan-dalana MIT i Tapumo. Azonao ampiasaina, ovana na anaovana dika manokana. Tsy ilaina ny kaonty Tapumo na mpizara manokana. Manana fitsipika manokana ny tolotra sy modely avy amin’ny hafa. Zon’ny mpamorona 2026 Saad Kamal sy ny mpandray anjara amin’i Opensky.

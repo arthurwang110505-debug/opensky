@@ -1,7 +1,7 @@
 [← 语言列表](README.md) · 简体中文 · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — OpenAI Skydive 的最佳开源替代方案
@@ -207,9 +207,9 @@ DeepSeek 的估算采用非高峰费率。周一至周五（中国法定节假�
 
 **Windows 上响应慢？** 打开一个能向下滚动的长网页，把鼠标指针放在正文上，在指令栏输入 `scroll down`，按 <kbd>Enter</kbd>。这一步无需语音识别或模型。如果这一步也慢，反馈时请注明。若只有使用模型时慢，请附上连接方式、模型、输入方式（文字或语音）以及等到第一个动作的大致时间。
 
-Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的电脑上转成文字。使用实时对话时，声音会发送给该 AI。在 **设置 → 语音**（Settings → Voice）查看谁能听到你的声音。关闭本地转写时，支持语音的 ChatGPT 模型会收到语音片段。Linux 默认关闭本地转写。如果麦克风已关闭，请打开 **设置 → 权限**（Settings → Access）。 [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的电脑上转成文字。使用实时对话时，声音会发送给该 AI。在 **设置 → 语音**（Settings → Voice）查看谁能听到你的声音。关闭本地转写时，支持语音的 ChatGPT 模型会收到语音片段。Linux 默认关闭本地转写。如果麦克风已关闭，请打开 **设置 → 权限**（Settings → Access）。 [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
-[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -220,7 +220,7 @@ Mac 和 Windows 已内置语音。在这两个系统上，语音默认在你的�
 请使用 Node.js 24 和 npm。Linux 上先安装[桌面工具](../linux.md)。
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start

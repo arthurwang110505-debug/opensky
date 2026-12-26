@@ -1,7 +1,7 @@
 [← भाषा](README.md) · मराठी · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — OpenAI Skydive साठी सर्वोत्तम मुक्तस्रोत पर्याय
@@ -188,9 +188,9 @@ Tapumo मोफत आहे. अंगभूत आज्ञा आणि स�
 
 ## अडचणी सोडवा
 
-Mac आणि Windows वर आवाज समाविष्ट आहे. तिथे तुमचे बोलणे मुळात तुमच्या संगणकावरच मजकुरात बदलते. थेट संभाषणात तुमचा आवाज त्या AI कडे जातो. **Turn speech into text on this computer** बंद असल्यास ChatGPT देखील तुम्हाला थेट ऐकते. Linux वर सुरुवातीला ते बंद असते. बोलण्याआधी **Settings → Voice** पाहा. मायक्रोफोन बंद असल्यास **Settings → Access** उघडा. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Mac आणि Windows वर आवाज समाविष्ट आहे. तिथे तुमचे बोलणे मुळात तुमच्या संगणकावरच मजकुरात बदलते. थेट संभाषणात तुमचा आवाज त्या AI कडे जातो. **Turn speech into text on this computer** बंद असल्यास ChatGPT देखील तुम्हाला थेट ऐकते. Linux वर सुरुवातीला ते बंद असते. बोलण्याआधी **Settings → Voice** पाहा. मायक्रोफोन बंद असल्यास **Settings → Access** उघडा. [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
-[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -201,7 +201,7 @@ Codex मधील [GPT-6.3 Astra](https://developers.openai.com/api/docs/models
 Node.js 24 आणि npm वापरा. Linux वर आधी [डेस्कटॉप साधने](../linux.md) बसवा.
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start

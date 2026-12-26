@@ -1,7 +1,7 @@
 [← Jezici](README.md) · srpski (latinica) · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Najbolja alternativa otvorenog koda za OpenAI Skydive
@@ -213,7 +213,7 @@ Aplikacija, testovi i paketi napravljeni su uz [GPT-6.3 Astra](https://developer
 Koristite Node.js 24 i npm. Na Linuksu, prvo instalirajte računske alate. [Linuks vodič](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Izgradite i pregledajte nepakovanu aplikaciju za trenutni operativni sistem. |
 | `npm run dist` | Izgradite instalatere i arhive za ciljni sistem. |
 
-Kada prijavite grešku, uključite svoj operativni sistem, ulaz koji ste pokušali i šta se dogodilo. U vodič koji doprinosi objašnjava draйvere za desktop, prepoznavanje komanda, sesije modeli i provere puštanja. [Izvesti problem](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Ulogajući vodič](../../CONTRIBUTING.md)
+Kada prijavite grešku, uključite svoj operativni sistem, ulaz koji ste pokušali i šta se dogodilo. U vodič koji doprinosi objašnjava draйvere za desktop, prepoznavanje komanda, sesije modeli i provere puštanja. [Izvesti problem](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Ulogajući vodič](../../CONTRIBUTING.md)
 
 ## Licenca
 

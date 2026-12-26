@@ -1,7 +1,7 @@
 [← Ngôn ngữ](README.md) · Tiếng Việt · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Lựa chọn mã nguồn mở tốt nhất thay thế OpenAI Skydive
@@ -188,9 +188,9 @@ Thử thêm `next tab`, `zoom in`, `open downloads`, `select all` và `bold the 
 
 ## Xử lý sự cố
 
-Giọng nói có sẵn trên Mac và Windows. Ở đó, theo mặc định, lời nói được chuyển thành văn bản ngay trên máy tính của bạn. Trong cuộc trò chuyện trực tiếp, giọng nói của bạn được gửi tới AI đó. ChatGPT cũng nghe bạn trực tiếp nếu **Turn speech into text on this computer** đang tắt, như lúc đầu trên Linux. Hãy xem **Settings → Voice** trước khi nói. Nếu micrô đang tắt, hãy mở **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Giọng nói có sẵn trên Mac và Windows. Ở đó, theo mặc định, lời nói được chuyển thành văn bản ngay trên máy tính của bạn. Trong cuộc trò chuyện trực tiếp, giọng nói của bạn được gửi tới AI đó. ChatGPT cũng nghe bạn trực tiếp nếu **Turn speech into text on this computer** đang tắt, như lúc đầu trên Linux. Hãy xem **Settings → Voice** trước khi nói. Nếu micrô đang tắt, hãy mở **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
-[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -201,7 +201,7 @@ Tôi dùng [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3
 Dùng Node.js 24 và npm. Cài [công cụ màn hình nền](../linux.md) trước nếu dùng Linux.
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start

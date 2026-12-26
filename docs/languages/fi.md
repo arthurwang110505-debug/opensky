@@ -1,7 +1,7 @@
 [← Kielet](README.md) · suomi · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Paras avoimen lähdekoodin vaihtoehto OpenAI Skydive -sovellukselle
@@ -213,7 +213,7 @@ Sovellus, testit ja paketit tehtiin Codexissa [GPT-6.3 Astra](https://developers
 Käytä Node.js 24 ja npm. Linuxissa asennetaan ensin työpöytävälineet. [Linux-ohje](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Rakenna ja tarkista pakattu sovellus nykyiseen käyttöjärjestelmään. |
 | `npm run dist` | Rakenna asentajat ja arkistoja kohdejärjestelmälle. |
 
-Ilmoittaessasi virheen, sisälly operaatiosysteemisi, yritetty sisällö ja mitä tapahtui. Toimittajan oppaan sisältyvä ohje selittää työpöytäpotilaita, käskyn tunnistamista, mallien istuntoja ja vapautuskontrolloja. [Ilmoittakaa ongelma](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Toimittajan ohje](../../CONTRIBUTING.md)
+Ilmoittaessasi virheen, sisälly operaatiosysteemisi, yritetty sisällö ja mitä tapahtui. Toimittajan oppaan sisältyvä ohje selittää työpöytäpotilaita, käskyn tunnistamista, mallien istuntoja ja vapautuskontrolloja. [Ilmoittakaa ongelma](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Toimittajan ohje](../../CONTRIBUTING.md)
 
 ## Lisenssi
 

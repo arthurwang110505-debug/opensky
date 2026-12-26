@@ -1,7 +1,7 @@
 [← Limbi](README.md) · română · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Cea mai bună alternativă cu sursă deschisă la OpenAI Skydive
@@ -213,7 +213,7 @@ Aplicația, testele și pachetele au fost realizate cu [GPT-6.3 Astra](https://d
 Foloseşte Node.js 24 şi npm. Pe Linux, instalaţi mai întâi instrumentele desktop. [Ghidul Linux](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Construiți și inspectați o aplicație despachetată pentru sistemul de operare actual. |
 | `npm run dist` | Construieşte instalatori şi arhive pentru sistemul ţintă. |
 
-Când raportezi o eroare, include sistemul de operare, intrarea pe care ai încercat-o și ce s-a întâmplat. Ghidul contributiv explică controalele desktop, recunoașterea de comenzi, sesiunile de model și verificările de eliberare. [Raportaţi o problemă](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Ghidul contributiv](../../CONTRIBUTING.md)
+Când raportezi o eroare, include sistemul de operare, intrarea pe care ai încercat-o și ce s-a întâmplat. Ghidul contributiv explică controalele desktop, recunoașterea de comenzi, sesiunile de model și verificările de eliberare. [Raportaţi o problemă](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Ghidul contributiv](../../CONTRIBUTING.md)
 
 ## Licență
 

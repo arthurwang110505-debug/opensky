@@ -1,14 +1,14 @@
 # Contributing to Tapumo
 
-If a click lands a few pixels off on your display or Tapumo cuts you off mid-sentence, please say so. A [bug report](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) with a command to try is a good place to start.
+If a click lands a few pixels off on your display or Tapumo cuts you off mid-sentence, please say so. A [bug report](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) with a command to try is a good place to start.
 
 Tapumo is based on [Opensky](https://github.com/saadkamal/opensky) by Saad Kamal and its contributors. He wrote most of this guide, so “I” means him.
 
 ## Find work and coordinate
 
-- **Found a bug?** [Open an issue](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) with your system, your version and what you did just before it happened. If you know the cause or the fix, explain that too. If it also happens in Opensky, [tell them](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) as well.
-- **Want a new feature?** [Open an issue](https://github.com/arthurwang110505-debug/opensky/issues/new?template=proposal.yml) and explain what you’re trying to do and why it’s hard today.
-- **Want to send a change?** Check the [issues](https://github.com/arthurwang110505-debug/opensky/issues) and [open PRs](https://github.com/arthurwang110505-debug/opensky/pulls) first. A reproduction, test or review on a second desktop is a contribution. Small documentation and translation corrections can go straight to a PR. The [roadmap](ROADMAP.md) is Opensky’s.
+- **Found a bug?** [Open an issue](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) with your system, your version and what you did just before it happened. If you know the cause or the fix, explain that too. If it also happens in Opensky, [tell them](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) as well.
+- **Want a new feature?** [Open an issue](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=proposal.yml) and explain what you’re trying to do and why it’s hard today.
+- **Want to send a change?** Check the [issues](https://github.com/arthurwang110505-debug/tapumo/issues) and [open PRs](https://github.com/arthurwang110505-debug/tapumo/pulls) first. A reproduction, test or review on a second desktop is a contribution. Small documentation and translation corrections can go straight to a PR. The [roadmap](ROADMAP.md) is Opensky’s.
 
 Use [private reporting](SECURITY.md) for vulnerabilities. If a coding assistant helps, have it read [AGENTS.md](AGENTS.md). Review every line yourself and be ready to explain the change. The same safety and testing requirements apply to all contributions.
 

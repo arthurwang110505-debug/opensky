@@ -4,7 +4,7 @@ const { setTimeout: wait } = require("node:timers/promises");
 // The CI step supplies the source repository only for trusted pull requests
 // and pushes to main. Refuse before starting Electron and again in its child.
 function checkRunner({ platform, arch, env }) {
-  const repo = "arthurwang110505-debug/opensky";
+  const repo = "arthurwang110505-debug/tapumo";
   assert(
     platform === "win32" &&
       arch === "x64" &&

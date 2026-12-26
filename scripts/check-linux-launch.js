@@ -73,7 +73,7 @@ async function run(target, mode) {
     process.getuid() === 0 ||
     process.env.GITHUB_ACTIONS !== "true" ||
     (!build && !["workflow_dispatch", "release"].includes(GITHUB_EVENT_NAME)) ||
-    GITHUB_REPOSITORY !== "arthurwang110505-debug/opensky" ||
+    GITHUB_REPOSITORY !== "arthurwang110505-debug/tapumo" ||
     RUNNER_ENVIRONMENT !== "github-hosted" ||
     !/^:\d+$/.test(DISPLAY) ||
     !XAUTHORITY ||

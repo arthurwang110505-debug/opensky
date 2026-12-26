@@ -2,39 +2,39 @@
 
 > The best open-source alternative to OpenAI Skydive for people who want to choose their own model or run offline. Tapumo is a free, MIT-licensed desktop AI agent for macOS, Windows and Linux. Use voice or text to open apps, point to controls, click, scroll and enter text across windows.
 
-Tapumo is an independent project maintained at [arthurwang110505-debug/opensky](https://github.com/arthurwang110505-debug/opensky). It’s based on [Opensky](https://github.com/saadkamal/opensky) by Saad Kamal and its contributors. You can use it without a Tapumo account or a ChatGPT subscription. Built-in commands run locally. Hosted models may use a subscription allowance or incur API charges.
+Tapumo is an independent project maintained at [arthurwang110505-debug/tapumo](https://github.com/arthurwang110505-debug/tapumo). It’s based on [Opensky](https://github.com/saadkamal/opensky) by Saad Kamal and its contributors. You can use it without a Tapumo account or a ChatGPT subscription. Built-in commands run locally. Hosted models may use a subscription allowance or incur API charges.
 
 ## Get started
 
-- [Build from source](https://github.com/arthurwang110505-debug/opensky#build-from-source) — There are no ready-made installers yet. Tapumo builds on macOS, Windows and Linux with Node.js 24.
-- [First command](https://github.com/arthurwang110505-debug/opensky/blob/main/docs/commands.md) — Type `label Hello` in the bar and press Enter. Try `open downloads` next. Neither command needs a model or API key.
-- [Choose a control by number](https://github.com/arthurwang110505-debug/opensky/blob/main/docs/commands.md#choose-a-control-by-number) — Use `show numbers` and review a numbered selection on macOS, Windows or X11.
-- [Save and replay local workflows](https://github.com/arthurwang110505-debug/opensky/blob/main/docs/commands.md#save-and-replay-a-workflow) — Reuse up to eight commands with optional inputs and approval for sensitive steps.
-- [Tapumo vs. OpenAI Skydive](https://github.com/arthurwang110505-debug/opensky#tapumo-vs-openai-skydive) — Platforms, access, model choice and screen sharing.
+- [Build from source](https://github.com/arthurwang110505-debug/tapumo#build-from-source) — There are no ready-made installers yet. Tapumo builds on macOS, Windows and Linux with Node.js 24.
+- [First command](https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/commands.md) — Type `label Hello` in the bar and press Enter. Try `open downloads` next. Neither command needs a model or API key.
+- [Choose a control by number](https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/commands.md#choose-a-control-by-number) — Use `show numbers` and review a numbered selection on macOS, Windows or X11.
+- [Save and replay local workflows](https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/commands.md#save-and-replay-a-workflow) — Reuse up to eight commands with optional inputs and approval for sensitive steps.
+- [Tapumo vs. OpenAI Skydive](https://github.com/arthurwang110505-debug/tapumo#tapumo-vs-openai-skydive) — Platforms, access, model choice and screen sharing.
 
 ## Choose a setup
 
-- [Offline voice control](https://github.com/arthurwang110505-debug/opensky/blob/main/docs/local.md) — Choose “Keep it on this Mac” or “this PC” in setup for one 1.9 GB download, or connect Ollama or MonstarX Studio. After that, speech and screen processing work without internet access.
-- [ChatGPT through Codex](https://github.com/arthurwang110505-debug/opensky/blob/main/docs/local.md#using-whisper-with-a-chatgpt-subscription) — Sign in with ChatGPT. On Mac and Windows, speech becomes text on the computer by default, and requests that need vision send text and a screenshot. If “Turn speech into text on this computer” is off in Settings → Voice, as it is at first on Linux, ChatGPT receives voice clips.
-- [Live voice and screen sharing](https://github.com/arthurwang110505-debug/opensky/blob/main/docs/fast-voice.md) — Gemini Live receives microphone audio and primary-screen updates while listening, including during silence.
-- [All connections](https://github.com/arthurwang110505-debug/opensky#choose-a-connection) — Includes OpenAI Realtime, OpenRouter, TrustedRouter, Vercel AI Gateway, DeepSeek, Groq, Agnes AI and OpenAI-compatible endpoints.
-- [Action review](https://github.com/arthurwang110505-debug/opensky/blob/main/docs/commands.md#reviewing-an-action) — Tapumo asks before steps that could send, pay, delete, move or record something. Built-in commands can act immediately. Supervise the session and use Stop in the bar or tray to end sharing.
+- [Offline voice control](https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/local.md) — Choose “Keep it on this Mac” or “this PC” in setup for one 1.9 GB download, or connect Ollama or MonstarX Studio. After that, speech and screen processing work without internet access.
+- [ChatGPT through Codex](https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/local.md#using-whisper-with-a-chatgpt-subscription) — Sign in with ChatGPT. On Mac and Windows, speech becomes text on the computer by default, and requests that need vision send text and a screenshot. If “Turn speech into text on this computer” is off in Settings → Voice, as it is at first on Linux, ChatGPT receives voice clips.
+- [Live voice and screen sharing](https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/fast-voice.md) — Gemini Live receives microphone audio and primary-screen updates while listening, including during silence.
+- [All connections](https://github.com/arthurwang110505-debug/tapumo#choose-a-connection) — Includes OpenAI Realtime, OpenRouter, TrustedRouter, Vercel AI Gateway, DeepSeek, Groq, Agnes AI and OpenAI-compatible endpoints.
+- [Action review](https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/commands.md#reviewing-an-action) — Tapumo asks before steps that could send, pay, delete, move or record something. Built-in commands can act immediately. Supervise the session and use Stop in the bar or tray to end sharing.
 
 ## Demos and tests
 
 - [Shopping by voice](https://saadkamal.github.io/opensky/#demo) — Opensky finds a camera and checks its review on Linux. Edited to 33 seconds with voiceover.
 - [Desktop demo](https://saadkamal.github.io/opensky/#stargazing) — 2048, LibreOffice Writer, Excalidraw and a new wallpaper on Linux, recorded with Opensky. Edited with voiceover.
-- [Linux test results](https://github.com/arthurwang110505-debug/opensky/tree/main/demo/desktop)
-- [Five model runs on the same task](https://github.com/arthurwang110505-debug/opensky/tree/main/demo)
+- [Linux test results](https://github.com/arthurwang110505-debug/tapumo/tree/main/demo/desktop)
+- [Five model runs on the same task](https://github.com/arthurwang110505-debug/tapumo/tree/main/demo)
 
 ## Project resources
 
-- [Setup, models and troubleshooting in 74 languages](https://github.com/arthurwang110505-debug/opensky/blob/main/docs/languages/README.md)
-- [Voice setup and scroll benchmark](https://github.com/arthurwang110505-debug/opensky/blob/main/docs/fast-voice.md) — Gemini Live, local Whisper with a ChatGPT subscription, and offline vision. The 266 ms median measures a local scroll in an offscreen window. No cloud model handled that command.
+- [Setup, models and troubleshooting in 74 languages](https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/languages/README.md)
+- [Voice setup and scroll benchmark](https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/fast-voice.md) — Gemini Live, local Whisper with a ChatGPT subscription, and offline vision. The 266 ms median measures a local scroll in an offscreen window. No cloud model handled that command.
 - [Where the milliseconds go in Opensky](https://saadkamal.github.io/opensky/inside-opensky/) — Architecture, local and hosted latency, live streaming and interactive pointing results.
-- [Local setup](https://github.com/arthurwang110505-debug/opensky/blob/main/docs/local.md) — Ollama, MonstarX Studio, Whisper and MiniCPM Live.
-- [Latency results and methodology](https://github.com/arthurwang110505-debug/opensky/blob/main/docs/latency.md)
-- [API cost estimates](https://github.com/arthurwang110505-debug/opensky/blob/main/docs/costs.md)
-- [Linux setup for X11, Omarchy and GNOME on Wayland](https://github.com/arthurwang110505-debug/opensky/blob/main/docs/linux.md)
-- [Security and privacy](https://github.com/arthurwang110505-debug/opensky/blob/main/SECURITY.md)
-- [License](https://github.com/arthurwang110505-debug/opensky/blob/main/LICENSE)
+- [Local setup](https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/local.md) — Ollama, MonstarX Studio, Whisper and MiniCPM Live.
+- [Latency results and methodology](https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/latency.md)
+- [API cost estimates](https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/costs.md)
+- [Linux setup for X11, Omarchy and GNOME on Wayland](https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/linux.md)
+- [Security and privacy](https://github.com/arthurwang110505-debug/tapumo/blob/main/SECURITY.md)
+- [License](https://github.com/arthurwang110505-debug/tapumo/blob/main/LICENSE)

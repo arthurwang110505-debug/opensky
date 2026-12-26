@@ -1,7 +1,7 @@
 [← Keeled](README.md) · Eesti · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Parim avatud lähtekoodiga alternatiiv OpenAI Skydive’ile
@@ -211,7 +211,7 @@ Rakendus, testid ja paketid valmisid [GPT-6.3 Astra](https://developers.openai.c
 Kasuta Node.js 24 ja npm-i. Linuxis paigalda esmalt töölaua tööriistad.
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -227,6 +227,6 @@ npm start
 
 ## Kaastöö ja litsents
 
-Vea korral lisa operatsioonisüsteem, käsk ja tulemus. Eemalda võtmed ja isikuandmed. [Teata veast](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [CONTRIBUTING.md](../../CONTRIBUTING.md)
+Vea korral lisa operatsioonisüsteem, käsk ja tulemus. Eemalda võtmed ja isikuandmed. [Teata veast](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [CONTRIBUTING.md](../../CONTRIBUTING.md)
 
 MIT-litsents lubab rakendust kasutada, muuta ja oma versiooni levitada. Tapumo kontot pole vaja. Välistel teenustel ja mudelitel on oma tingimused. [MIT](../../LICENSE) · [Autorid](../../demo/README.md#credits)
