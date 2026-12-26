@@ -4,7 +4,7 @@ const test = require("node:test");
 const { checkRunner, exercise } = require("../scripts/windows-arrow-fixture");
 
 test("the foreground arrow fixture runs only in trusted Windows CI", () => {
-  const repo = "arthurwang110505-debug/opensky";
+  const repo = "arthurwang110505-debug/tapumo";
   const env = {
     GITHUB_ACTIONS: "true",
     RUNNER_ENVIRONMENT: "github-hosted",

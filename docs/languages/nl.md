@@ -1,7 +1,7 @@
 [← Talen](README.md) · Nederlands · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Het beste opensource-alternatief voor OpenAI Skydive
@@ -213,7 +213,7 @@ De app, tests en pakketten zijn gemaakt met [GPT-6.3 Astra](https://developers.o
 Gebruik Node.js 24 en npm. Installeer eerst de desktop tools op Linux. [Linux gids](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Bouw en inspecteer een ongepakte app voor het huidige besturingssysteem. |
 | `npm run dist` | bouwen van installateurs en archieven voor het doel systeem. |
 
-Bij het melden van een fout, omvatten uw besturingssysteem, de input die u hebt geprobeerd en wat er gebeurd is. De bijdragende handleiding legt de desktop-drivers, commandoherkenning, modelsessies en release-controles uit. [Een probleem melden](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Bijkomende gids](../../CONTRIBUTING.md)
+Bij het melden van een fout, omvatten uw besturingssysteem, de input die u hebt geprobeerd en wat er gebeurd is. De bijdragende handleiding legt de desktop-drivers, commandoherkenning, modelsessies en release-controles uit. [Een probleem melden](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Bijkomende gids](../../CONTRIBUTING.md)
 
 ## Licentie
 

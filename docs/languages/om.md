@@ -1,7 +1,7 @@
 [← Afaanota](README.md) · Afaan Oromoo · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Filannoo madda banaa hundarra gaarii kan bakka OpenAI Skydive bu’u
@@ -194,7 +194,7 @@ Tapumo bilisa. Ajajootaa fi moodeelota kompiitaraa irratti kaffaltiin API hin ji
 
 ## Rakkoo furuu
 
-Sagaleen Mac fi Windows irratti ni argama. Achitti, dubbiin kee akka durtiitti kompiitara kee irratti gara barreeffamaatti jijjiirama. Haasaa kallattii keessatti sagaleen kee gara AI sanaa deema. ChatGPT illee yoo **Turn speech into text on this computer** dhaamaa ta’e kallattiin si dhaga’a, akkuma jalqaba Linux irratti ta’utti. Osoo hin dubbatin dura **Settings → Voice** ilaali. Yoo maayikiroofooniin dhaamaa ta’e, **Settings → Access** bani. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Sagaleen Mac fi Windows irratti ni argama. Achitti, dubbiin kee akka durtiitti kompiitara kee irratti gara barreeffamaatti jijjiirama. Haasaa kallattii keessatti sagaleen kee gara AI sanaa deema. ChatGPT illee yoo **Turn speech into text on this computer** dhaamaa ta’e kallattiin si dhaga’a, akkuma jalqaba Linux irratti ta’utti. Osoo hin dubbatin dura **Settings → Voice** ilaali. Yoo maayikiroofooniin dhaamaa ta’e, **Settings → Access** bani. [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
 <a id="build-from-source"></a>
 
@@ -205,7 +205,7 @@ Sagantaan, yaalii fi paakeejjiin Codex keessatti [GPT-6.3 Astra](https://develop
 Node.js 24 fi npm fayyadamaa. Linux irratti dura [meeshaalee deeskitooppii](../linux.md) fe’aa.
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -215,6 +215,6 @@ Qorannoo interneetii malee fi bifa koodiif `npm run check`, yaalii iskiriiniif `
 
 ## Gumaacha fi hayyama
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 Tapumo pirojektii mataa isaa hayyama MIT jalatti jiru. Fayyadamuu, jijjiiruu ykn koppii keessan tolchuu dandeessu. Herregni Tapumo ykn sarvariin dhuunfaa hin barbaachisu. Tajaajiltoonni fi moodeelonni biroon seera mataa isaanii qabu. Mirga garagalchuu 2026 Saad Kamal fi gumaachitoota Opensky.

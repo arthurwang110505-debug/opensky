@@ -1,7 +1,7 @@
 [← Γλώσσες](README.md) · Ελληνικά · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Η καλύτερη εναλλακτική λύση ανοιχτού κώδικα για το OpenAI Skydive
@@ -213,7 +213,7 @@ npm run opensky -- whisper
 Χρησιμοποιήστε Node.js 24 και npm. Στο Linux, εγκαταστήστε πρώτα τα εργαλεία γραφείου. [Οδηγός Linux](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Κατασκευάστε και ελέγξτε μια μη συσκευασμένη εφαρμογή για το τρέχον λειτουργικό σύστημα. |
 | `npm run dist` | Κατασκευάστε εγκαταστάσεις και αρχεία για το σύστημα στόχου. |
 
-Όταν αναφέρετε ένα σφάλμα, συμπεριλάβετε το λειτουργικό σας σύστημα, την είσοδο που δοκίμασες και τι συνέβη. Ο οδηγός συνεισφοράς εξηγεί τους οδηγούς γραφείου, την αναγνώριση εντολών, τις συνεδρίες μοντέλου και τους ελέγχους κυκλοφορίας. [Αναφορά ζητήματος](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Οδηγός συνεισφοράς](../../CONTRIBUTING.md)
+Όταν αναφέρετε ένα σφάλμα, συμπεριλάβετε το λειτουργικό σας σύστημα, την είσοδο που δοκίμασες και τι συνέβη. Ο οδηγός συνεισφοράς εξηγεί τους οδηγούς γραφείου, την αναγνώριση εντολών, τις συνεδρίες μοντέλου και τους ελέγχους κυκλοφορίας. [Αναφορά ζητήματος](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Οδηγός συνεισφοράς](../../CONTRIBUTING.md)
 
 ## Άδεια χρήσης
 

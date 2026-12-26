@@ -1,7 +1,7 @@
 [← Diller](README.md) · Türkçe · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — OpenAI Skydive’a en iyi açık kaynaklı alternatif
@@ -194,7 +194,7 @@ Tapumo ücretsizdir. Yerel komut ve modeller API ücreti çıkarmaz. ChatGPT se�
 
 ## Sorun giderme
 
-Ses özelliği Mac ve Windows’ta hazır gelir. Orada söyledikleriniz varsayılan olarak bilgisayarınızda metne dönüşür. Canlı konuşmada sesiniz o yapay zekâya gider. **Turn speech into text on this computer** kapalıysa ChatGPT de sizi doğrudan duyar. Linux’ta başlangıçta böyledir. Konuşmadan önce **Settings → Voice** bölümüne bakın. Mikrofon kapalıysa **Settings → Access** bölümünü açın. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Ses özelliği Mac ve Windows’ta hazır gelir. Orada söyledikleriniz varsayılan olarak bilgisayarınızda metne dönüşür. Canlı konuşmada sesiniz o yapay zekâya gider. **Turn speech into text on this computer** kapalıysa ChatGPT de sizi doğrudan duyar. Linux’ta başlangıçta böyledir. Konuşmadan önce **Settings → Voice** bölümüne bakın. Mikrofon kapalıysa **Settings → Access** bölümünü açın. [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
 <a id="build-from-source"></a>
 
@@ -205,7 +205,7 @@ Uygulama, testler ve üç platformun paketleri Codex’te [GPT-6.3 Astra](https:
 Node.js 24 ve npm kullanın. Linux’ta önce [masaüstü araçlarını](../linux.md) kurun.
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -215,6 +215,6 @@ Biçim denetimi ve çevrimdışı testler için `npm run check`, yalıtılmış 
 
 ## Katkı ve lisans
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 Tapumo, MIT lisanslı bağımsız bir projedir. Uygulamayı kullanabilir, değiştirebilir ve çatallayabilirsiniz. Tapumo hesabı veya özel sunucu gerekmez. Üçüncü taraf hizmet ve modellerin kendi koşulları vardır. Telif hakkı 2026 Saad Kamal ve Opensky katkıda bulunanları.

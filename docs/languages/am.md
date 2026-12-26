@@ -1,7 +1,7 @@
 [← ቋንቋዎች](README.md) · አማርኛ · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — ለOpenAI Skydive ምርጡ ክፍት ምንጭ አማራጭ
@@ -194,7 +194,7 @@ Tapumo ነፃ ነው። የአካባቢ ትዕዛዝና ሞዴል የAPI ክፍ�
 
 ## ችግር መፍታት
 
-ድምፅ በMac እና Windows ላይ ተካቷል። እዚያ ንግግርዎ በነባሪ በኮምፒውተርዎ ላይ ወደ ጽሑፍ ይቀየራል። በቀጥታ ውይይት ድምፅዎ ወደዚያ AI ይሄዳል። **Turn speech into text on this computer** ከጠፋ፣ በLinux መጀመሪያ ላይ እንደሚሆነው፣ ChatGPTም በቀጥታ ይሰማዎታል። ከመናገርዎ በፊት **Settings → Voice**ን ይመልከቱ። ማይክሮፎኑ ከጠፋ **Settings → Access**ን ይክፈቱ። [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+ድምፅ በMac እና Windows ላይ ተካቷል። እዚያ ንግግርዎ በነባሪ በኮምፒውተርዎ ላይ ወደ ጽሑፍ ይቀየራል። በቀጥታ ውይይት ድምፅዎ ወደዚያ AI ይሄዳል። **Turn speech into text on this computer** ከጠፋ፣ በLinux መጀመሪያ ላይ እንደሚሆነው፣ ChatGPTም በቀጥታ ይሰማዎታል። ከመናገርዎ በፊት **Settings → Voice**ን ይመልከቱ። ማይክሮፎኑ ከጠፋ **Settings → Access**ን ይክፈቱ። [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
 <a id="build-from-source"></a>
 
@@ -205,7 +205,7 @@ Tapumo ነፃ ነው። የአካባቢ ትዕዛዝና ሞዴል የAPI ክፍ�
 Node.js 24 እና npm ይጠቀሙ። በLinux በቅድሚያ [የዴስክቶፕ መሣሪያዎችን](../linux.md) ይጫኑ።
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -215,6 +215,6 @@ npm start
 
 ## አስተዋጽኦ እና ፈቃድ
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 Tapumo በMIT ፈቃድ ያለ ገለልተኛ ፕሮጀክት ነው። መጠቀም፣ መለወጥና ቅጂ መፍጠር ይችላሉ። የTapumo መለያ ወይም የግል አገልጋይ አያስፈልግም። የሌሎች ሞዴሎችና አገልግሎቶች የራሳቸው ውሎች አሏቸው። የቅጂ መብት 2026 Saad Kamal እና የOpensky አስተዋጽኦ አድራጊዎች።

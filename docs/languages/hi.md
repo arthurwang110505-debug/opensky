@@ -1,7 +1,7 @@
 [← भाषाएँ](README.md) · हिन्दी · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — OpenAI Skydive का सबसे अच्छा ओपन सोर्स विकल्प
@@ -188,9 +188,9 @@ Tapumo मुफ़्त है। अंतर्निर्मित कम�
 
 ## समस्या का समाधान
 
-Mac और Windows पर आवाज़ साथ आती है। वहाँ आपकी बात डिफ़ॉल्ट रूप से आपके कंप्यूटर पर ही टेक्स्ट बनती है। लाइव बातचीत में आपकी आवाज़ उस AI तक जाती है। **Turn speech into text on this computer** बंद हो तो ChatGPT भी आपको सीधे सुनता है। Linux पर शुरू में यह बंद रहता है। बोलने से पहले **Settings → Voice** देखें। माइक्रोफ़ोन बंद हो तो **Settings → Access** खोलें। [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Mac और Windows पर आवाज़ साथ आती है। वहाँ आपकी बात डिफ़ॉल्ट रूप से आपके कंप्यूटर पर ही टेक्स्ट बनती है। लाइव बातचीत में आपकी आवाज़ उस AI तक जाती है। **Turn speech into text on this computer** बंद हो तो ChatGPT भी आपको सीधे सुनता है। Linux पर शुरू में यह बंद रहता है। बोलने से पहले **Settings → Voice** देखें। माइक्रोफ़ोन बंद हो तो **Settings → Access** खोलें। [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
-[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -201,7 +201,7 @@ Codex में [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gp
 Node.js 24 और npm लें। Linux में पहले [डेस्कटॉप टूल](../linux.md) लगाएँ।
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start

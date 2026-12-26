@@ -1,7 +1,7 @@
 [← மொழிகள்](README.md) · தமிழ் · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — OpenAI Skydive-க்கான சிறந்த திறந்த மூல மாற்று
@@ -188,9 +188,9 @@ Tapumo இலவசம். உள்ளமைக்கப்பட்ட கட�
 
 ## சிக்கல் தீர்வு
 
-Mac மற்றும் Windows இல் குரல் வசதி சேர்ந்தே வருகிறது. அங்கு உங்கள் பேச்சு இயல்பாக உங்கள் கணினியிலேயே உரையாக மாறும். நேரடி உரையாடலில் உங்கள் குரல் அந்த AI-க்குச் செல்லும். **Turn speech into text on this computer** அணைந்திருந்தால் ChatGPT-யும் உங்களை நேரடியாகக் கேட்கும். Linux இல் தொடக்கத்தில் அது அணைந்திருக்கும். பேசுவதற்கு முன் **Settings → Voice** பாருங்கள். மைக்ரோஃபோன் அணைந்திருந்தால் **Settings → Access** திறக்கவும். [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Mac மற்றும் Windows இல் குரல் வசதி சேர்ந்தே வருகிறது. அங்கு உங்கள் பேச்சு இயல்பாக உங்கள் கணினியிலேயே உரையாக மாறும். நேரடி உரையாடலில் உங்கள் குரல் அந்த AI-க்குச் செல்லும். **Turn speech into text on this computer** அணைந்திருந்தால் ChatGPT-யும் உங்களை நேரடியாகக் கேட்கும். Linux இல் தொடக்கத்தில் அது அணைந்திருக்கும். பேசுவதற்கு முன் **Settings → Voice** பாருங்கள். மைக்ரோஃபோன் அணைந்திருந்தால் **Settings → Access** திறக்கவும். [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
-[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -201,7 +201,7 @@ Codex இல் [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gp
 Node.js 24 மற்றும் npm தேவை. Linux இல் முதலில் [டெஸ்க்டாப் கருவிகளை](../linux.md) நிறுவவும்.
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start

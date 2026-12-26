@@ -1,7 +1,7 @@
 [← Iilwimi](README.md) · isiXhosa · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Eyona nkqubo ivulelekileyo inokuthatha indawo ye-OpenAI Skydive
@@ -194,7 +194,7 @@ I-Tapumo isimahla. Imiyalelo neemodeli zasekhompyutheni azinantlawulo ye-API. IC
 
 ## Sombulula iingxaki
 
-Ilizwi liquka kwiMac nakwiWindows. Apho, intetho yakho ngokuqhelekileyo iguqulwa ibe ngumbhalo kwikhompyutha yakho. Kwincoko ephilayo, ilizwi lakho liya kuloo AI. IChatGPT nayo ikuva ngokuthe ngqo ukuba **Turn speech into text on this computer** icimile, njengoko kunjalo ekuqaleni kwiLinux. Jonga **Settings → Voice** ngaphambi kokuthetha. Ukuba imakrofoni icimile, vula **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Ilizwi liquka kwiMac nakwiWindows. Apho, intetho yakho ngokuqhelekileyo iguqulwa ibe ngumbhalo kwikhompyutha yakho. Kwincoko ephilayo, ilizwi lakho liya kuloo AI. IChatGPT nayo ikuva ngokuthe ngqo ukuba **Turn speech into text on this computer** icimile, njengoko kunjalo ekuqaleni kwiLinux. Jonga **Settings → Voice** ngaphambi kokuthetha. Ukuba imakrofoni icimile, vula **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
 <a id="build-from-source"></a>
 
@@ -205,7 +205,7 @@ Inkqubo, iimvavanyo neepakethe zenziwe nge-[GPT-6.3 Astra](https://developers.op
 Sebenzisa iNode.js 24 ne-npm. KwiLinux faka [izixhobo zedesktop](../linux.md) kuqala.
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -215,6 +215,6 @@ Sebenzisa `npm run check` kwifomathi neemvavanyo zangaphandle kwe-intanethi, `np
 
 ## Igalelo nelayisenisi
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 I-Tapumo yiprojekthi ezimeleyo enelayisenisi ye-MIT. Ungayisebenzisa, uyitshintshe, wenze ikopi yakho. Akukho akhawunti yeTapumo okanye iseva yabucala efunekayo. Iinkonzo zangaphandle zinemigaqo yazo. Ilungelo lokushicilela 2026 Saad Kamal nabaxhasi beOpensky.

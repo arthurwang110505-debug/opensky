@@ -1,7 +1,7 @@
 [← Nyelvek](README.md) · magyar · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Az OpenAI Skydive legjobb nyílt forráskódú alternatívája
@@ -213,7 +213,7 @@ Az alkalmazás, a tesztek és a csomagok a Codexben, [GPT-6.3 Astra](https://dev
 Használd a Node.js 24 és az npm. A Linuxon először telepítsd be az asztali eszközöket. [Linux útmutató](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Készítsen és ellenőrizze az aktuális operációs rendszer kipakoltatott alkalmazását. |
 | `npm run dist` | A célrendszer telepítésének és archívumának kiépítése. |
 
-Ha hibát jelentesz, szerezd be az operációs rendszert, a beadványt, amit megpróbáltál és mi történt. A hozzájáruló útmutató megmagyarázza az asztali vezérlőket, a parancsfelismerést, a modell üléseket és a kibocsátási ellenőrzést. [Jelentés](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Segítő útmutató](../../CONTRIBUTING.md)
+Ha hibát jelentesz, szerezd be az operációs rendszert, a beadványt, amit megpróbáltál és mi történt. A hozzájáruló útmutató megmagyarázza az asztali vezérlőket, a parancsfelismerést, a modell üléseket és a kibocsátási ellenőrzést. [Jelentés](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Segítő útmutató](../../CONTRIBUTING.md)
 
 ## Licenc
 

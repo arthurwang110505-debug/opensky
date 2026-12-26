@@ -1,7 +1,7 @@
 [← 語言一覽](README.md) · 粵語 · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — OpenAI Skydive 嘅最佳開源替代方案
@@ -188,9 +188,9 @@ Tapumo 免費。內置指令同本機模型冇 API 費，ChatGPT 會用 Codex �
 
 ## 有問題點算
 
-Mac 同 Windows 已經包埋語音。喺嗰度，你講嘅嘢預設會喺自己部電腦度變成文字。用即時對話嘅話，你把聲會傳去嗰個 AI。如果 **Turn speech into text on this computer** 熄咗，ChatGPT 都會直接聽到你把聲，Linux 一開始就係咁。講嘢之前睇下 **Settings → Voice**。如果咪高峰熄咗，就打開 **Settings → Access**。 [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Mac 同 Windows 已經包埋語音。喺嗰度，你講嘅嘢預設會喺自己部電腦度變成文字。用即時對話嘅話，你把聲會傳去嗰個 AI。如果 **Turn speech into text on this computer** 熄咗，ChatGPT 都會直接聽到你把聲，Linux 一開始就係咁。講嘢之前睇下 **Settings → Voice**。如果咪高峰熄咗，就打開 **Settings → Access**。 [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
-[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`tapumo.lua`](../../packaging/omarchy/tapumo.lua) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -201,7 +201,7 @@ Mac 同 Windows 已經包埋語音。喺嗰度，你講嘅嘢預設會喺自己�
 用 Node.js 24 同 npm。Linux 先裝[桌面工具](../linux.md)。
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start

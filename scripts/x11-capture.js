@@ -7,7 +7,7 @@ const { join } = require("node:path");
 function checkXvfb(env, files = fs) {
   const { DISPLAY, XAUTHORITY } = env;
   assert.equal(env.GITHUB_ACTIONS, "true");
-  assert.equal(env.GITHUB_REPOSITORY, "arthurwang110505-debug/opensky");
+  assert.equal(env.GITHUB_REPOSITORY, "arthurwang110505-debug/tapumo");
   assert.equal(env.TAPUMO_LINUX_SOURCE, env.GITHUB_REPOSITORY);
   assert.equal(env.RUNNER_ENVIRONMENT, "github-hosted");
   assert.match(DISPLAY, /^:\d+$/);

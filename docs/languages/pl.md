@@ -1,7 +1,7 @@
 [← Języki](README.md) · polski · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Najlepsza otwartoźródłowa alternatywa dla OpenAI Skydive
@@ -215,7 +215,7 @@ Aplikacja, testy i pakiety powstały dzięki [GPT-6.3 Astra](https://developers.
 Użyj Node.js 24 i npm. Na Linuxie, najpierw zainstaluj narzędzia do pracy. [Przewodnik Linux](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -230,7 +230,7 @@ npm start
 | `npm run pack` | Stwórz i sprawdź aplikację dla obecnego systemu operacyjnego. |
 | `npm run dist` | Zbuduj instalatory i archiwa dla systemu docelowego. |
 
-Kiedy zgłaszasz błąd, włącz swój system operacyjny, dane wejściowe, które próbowałeś i co się stało. Przewodnik wyjaśnia sterowniki desktopowe, rozpoznawanie poleceń, sesje modelowe i kontrole uwalniania. [Zgłaszaj problem](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Przewodnik przyczyniający się](../../CONTRIBUTING.md)
+Kiedy zgłaszasz błąd, włącz swój system operacyjny, dane wejściowe, które próbowałeś i co się stało. Przewodnik wyjaśnia sterowniki desktopowe, rozpoznawanie poleceń, sesje modelowe i kontrole uwalniania. [Zgłaszaj problem](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Przewodnik przyczyniający się](../../CONTRIBUTING.md)
 
 ## Licencja
 

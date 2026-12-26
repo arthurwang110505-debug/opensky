@@ -1257,7 +1257,7 @@ handle("permissions", async (action) => {
     shell.openExternal("ms-settings:privacy-microphone");
   if (action === "help" && linux)
     shell.openExternal(
-      "https://github.com/arthurwang110505-debug/opensky/blob/main/docs/linux.md",
+      "https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/linux.md",
     );
   return permissionState();
 });
@@ -3338,7 +3338,7 @@ const links = {
   groq: "https://console.groq.com/keys",
   agnes: "https://platform.agnes-ai.com/settings/apiKeys",
   voiceGuide:
-    "https://github.com/arthurwang110505-debug/opensky/blob/main/docs/local.md#add-voice-with-whisper",
+    "https://github.com/arthurwang110505-debug/tapumo/blob/main/docs/local.md#add-voice-with-whisper",
 };
 handle("getKey", (id) => {
   if (Object.hasOwn(links, id)) return shell.openExternal(links[id]);

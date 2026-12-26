@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="docs/social.png" width="600" alt="Tapumo — Your computer, by voice. Open source. Use your ChatGPT plan, your own key or local AI."></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="docs/social.png" width="600" alt="Tapumo — Your computer, by voice. Open source. Use your ChatGPT plan, your own key or local AI."></a>
 </p>
 
 # The best open-source alternative to OpenAI Skydive
@@ -25,7 +25,7 @@
 
 ## Download
 
-**There are no ready-made Tapumo installers yet.** [Build it from source](#build-from-source) on macOS, Windows or Linux with Node.js 24. New versions will appear under [Releases](https://github.com/arthurwang110505-debug/opensky/releases).
+**There are no ready-made Tapumo installers yet.** [Build it from source](#build-from-source) on macOS, Windows or Linux with Node.js 24. New versions will appear under [Releases](https://github.com/arthurwang110505-debug/tapumo/releases).
 
 The Mac and Windows installers on Opensky’s page contain Opensky, not Tapumo.
 
@@ -114,7 +114,7 @@ For Chinese, an explicit script (`zh-Hans` or `zh-Hant`) takes priority. Otherwi
 
 [Read Tapumo’s README in 74 languages](docs/languages/README.md). Each guide covers installation, permissions, choosing a model, local voice control, latency, costs and troubleshooting. I kept the setting names in English so you can find them in the app.
 
-Does a sentence sound awkward in your language? [Open an issue](https://github.com/arthurwang110505-debug/opensky/issues). You can write in your own language.
+Does a sentence sound awkward in your language? [Open an issue](https://github.com/arthurwang110505-debug/tapumo/issues). You can write in your own language.
 
 Open **Settings → Voice → Language**. Leave it on **Automatic** to switch languages, or pick one for short voice commands and replies.
 
@@ -335,7 +335,7 @@ Try **“Point to the mute button.”** Tapumo can mark the control on screen. I
 Use Node.js 24 and npm. On Linux, install the [desktop tools](docs/linux.md) first.
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 node scripts/check-lockfile.js
 npm ci --ignore-scripts
@@ -356,7 +356,7 @@ To talk to it on a Mac or a Windows PC, run `npm run servers` once before `npm s
 | `npm run dist`                 | Build installers and archives for your platform.                                                                                        |
 | `npm run test:local -- ollama` | [Test a local model](docs/latency.md#local-models) on the sample screenshots.                                                           |
 
-If you try Tapumo on a new desktop, I’d love to hear which shortcuts worked and whether the clicks landed where you expected. [Report a bug](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) or [find your way around the code](CONTRIBUTING.md).
+If you try Tapumo on a new desktop, I’d love to hear which shortcuts worked and whether the clicks landed where you expected. [Report a bug](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) or [find your way around the code](CONTRIBUTING.md).
 
 I built Opensky with **[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) in Codex**. Astra wrote the app and tests, helped me cut latency and packaged the builds for all three platforms. [You choose the model](#choose-a-connection) when you run it.
 

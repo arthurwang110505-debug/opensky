@@ -1,7 +1,7 @@
 [← Idiomes](README.md) · català · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — La millor alternativa de codi obert a OpenAI Skydive
@@ -213,7 +213,7 @@ L’aplicació, les proves i els paquets es van fer amb [GPT-6.3 Astra](https://
 Utilitza Node.js 24 i npm. En Linux, instal·lar les eines de escritori primer. [Guia Linux](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Construir i inspeccionar una aplicació desempaquetada per al sistema operatiu actual. |
 | `npm run dist` | Construir instal·ladores i arxius per al sistema objectiu. |
 
-Quan informeu un error, inclure el vostre sistema operatiu, la entrada que heu intentat i el que va passar. La guia de contribució explica els controladors de taula, el reconeixement de comandos, les sessions de model i els controls de sortida. [Informar un problema](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Guia de contribució](../../CONTRIBUTING.md)
+Quan informeu un error, inclure el vostre sistema operatiu, la entrada que heu intentat i el que va passar. La guia de contribució explica els controladors de taula, el reconeixement de comandos, les sessions de model i els controls de sortida. [Informar un problema](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Guia de contribució](../../CONTRIBUTING.md)
 
 ## Llicència
 

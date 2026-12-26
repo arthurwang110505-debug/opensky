@@ -1,7 +1,7 @@
 [← Luqadaha](README.md) · Soomaali · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Beddelka ugu fiican ee OpenAI Skydive ee koodhkiisu furan yahay
@@ -194,7 +194,7 @@ Tapumo waa bilaash. Amarrada iyo moodeellada gudaha ma laha kharash API. ChatGPT
 
 ## Xallinta ciladaha
 
-Codku wuu ku jiraa Mac iyo Windows. Halkaas, hadalkaaga caadi ahaan waxaa loo beddelaa qoraal kombiyuutarkaaga gudihiisa. Wada hadalka tooska ah, codkaagu wuxuu tagaa AI-gaas. ChatGPT sidoo kale si toos ah ayuu kuu maqlaa haddii **Turn speech into text on this computer** damsan yahay, sida uu bilowga ku yahay Linux. Eeg **Settings → Voice** ka hor intaadan hadlin. Haddii makarafoonku damsan yahay, fur **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Codku wuu ku jiraa Mac iyo Windows. Halkaas, hadalkaaga caadi ahaan waxaa loo beddelaa qoraal kombiyuutarkaaga gudihiisa. Wada hadalka tooska ah, codkaagu wuxuu tagaa AI-gaas. ChatGPT sidoo kale si toos ah ayuu kuu maqlaa haddii **Turn speech into text on this computer** damsan yahay, sida uu bilowga ku yahay Linux. Eeg **Settings → Voice** ka hor intaadan hadlin. Haddii makarafoonku damsan yahay, fur **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
 <a id="build-from-source"></a>
 
@@ -205,7 +205,7 @@ Barnaamijka, tijaabooyinka iyo xidhmooyinka waxaa lagu sameeyay [GPT-6.3 Astra](
 Isticmaal Node.js 24 iyo npm. Linux marka hore ku rakib [qalabka shaashadda](../linux.md).
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -215,6 +215,6 @@ npm start
 
 ## Wax ku biirinta iyo shatiga
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 Tapumo waa mashruuc madaxbannaan oo leh shatiga MIT. Waad adeegsan kartaa, beddeli kartaa, nuqulkaagana samayn kartaa. Akoon Tapumo ama seerfar gaar ah looma baahna. Adeegyada iyo moodeellada kale waxay leeyihiin shuruudahooda. Xuquuqda daabacaadda 2026 Saad Kamal iyo wax ku biiriyeyaasha Opensky.

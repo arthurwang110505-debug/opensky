@@ -1,7 +1,7 @@
 [← اللغات](README.md) · العربية · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — أفضل بديل مفتوح المصدر لـ OpenAI Skydive
@@ -194,7 +194,7 @@ Tapumo مجاني. لا رسوم API للأوامر والنماذج المحل�
 
 ## حل المشكلات
 
-الصوت مضمّن على Mac وWindows، ويتحول كلامك فيهما إلى نص على جهازك افتراضيًا. في المحادثة المباشرة يصل صوتك إلى الذكاء الاصطناعي نفسه. ويسمعك ChatGPT مباشرةً أيضًا إذا كان **Turn speech into text on this computer** مغلقًا، وهو كذلك في البداية على Linux. راجع **Settings → Voice** قبل أن تتكلم. إذا كان الميكروفون مغلقًا فافتح **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+الصوت مضمّن على Mac وWindows، ويتحول كلامك فيهما إلى نص على جهازك افتراضيًا. في المحادثة المباشرة يصل صوتك إلى الذكاء الاصطناعي نفسه. ويسمعك ChatGPT مباشرةً أيضًا إذا كان **Turn speech into text on this computer** مغلقًا، وهو كذلك في البداية على Linux. راجع **Settings → Voice** قبل أن تتكلم. إذا كان الميكروفون مغلقًا فافتح **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
 <a id="build-from-source"></a>
 
@@ -205,7 +205,7 @@ Tapumo مجاني. لا رسوم API للأوامر والنماذج المحل�
 استخدم Node.js 24 وnpm. على Linux ثبّت [أدوات سطح المكتب](../linux.md) أولًا.
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -215,6 +215,6 @@ npm start
 
 ## المساهمة والترخيص
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 Tapumo مشروع مستقل بترخيص MIT. يمكنك استخدامه وتعديله وإنشاء نسخة متفرعة منه. لا يتطلّب حساب Tapumo أو خادمًا خاصًا. للنماذج والخدمات الخارجية شروطها. حقوق النشر 2026 لسعد كمال والمساهمين في Opensky.

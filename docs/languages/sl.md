@@ -1,7 +1,7 @@
 [← Jeziki](README.md) · slovenščina · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Najboljša odprtokodna alternativa za OpenAI Skydive
@@ -213,7 +213,7 @@ Aplikacija, preizkusi in namestitveni paketi so nastali z [GPT-6.3 Astra](https:
 Uporabite Node.js 24 in npm. Na Linuxu najprej namestite orodja. [Vodnik za Linux](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Ustvarite in preverite odprto aplikacijo za trenutni operacijski sistem. |
 | `npm run dist` | Izgradite namestnike in arhive za ciljni sistem. |
 
-Pri poročanju o napaki vključite operacijski sistem, vnos, ki ste ga poskusili in kaj se je zgodilo. Priročnik, ki prispeva, pojasnjuje zastopne pogone, prepoznavanje ukazov, modelne seje in preverjanje izpustov. [Poročaj o zadevi](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Priročnik prispevkov](../../CONTRIBUTING.md)
+Pri poročanju o napaki vključite operacijski sistem, vnos, ki ste ga poskusili in kaj se je zgodilo. Priročnik, ki prispeva, pojasnjuje zastopne pogone, prepoznavanje ukazov, modelne seje in preverjanje izpustov. [Poročaj o zadevi](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Priročnik prispevkov](../../CONTRIBUTING.md)
 
 ## Licenca
 

@@ -1,7 +1,7 @@
 [← Lipuo](README.md) · Sesotho · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Lenaneo le molemo ka ho fetisisa la khoutu e bulehileng le ka nkelang OpenAI Skydive sebaka
@@ -194,7 +194,7 @@ Tapumo ke mahala. Litaelo le mehlala ea lehae ha li lefelle API. ChatGPT e sebel
 
 ## Ho rarolla mathata
 
-Lentswe le kenyelleditswe ho Mac le Windows. Moo, puo ya hao ka tlwaelo e fetolwa mongolo khomphuteng ya hao. Puisanong ya kotloloho, lentswe la hao le ya ho AI eo. ChatGPT le yona e o utlwa ka kotloloho ha **Turn speech into text on this computer** e timilwe, jwalo ka qalong ho Linux. Sheba **Settings → Voice** pele o bua. Ha maekrofouno e timilwe, bula **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues)
+Lentswe le kenyelleditswe ho Mac le Windows. Moo, puo ya hao ka tlwaelo e fetolwa mongolo khomphuteng ya hao. Puisanong ya kotloloho, lentswe la hao le ya ho AI eo. ChatGPT le yona e o utlwa ka kotloloho ha **Turn speech into text on this computer** e timilwe, jwalo ka qalong ho Linux. Sheba **Settings → Voice** pele o bua. Ha maekrofouno e timilwe, bula **Settings → Access**. [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues)
 
 <a id="build-from-source"></a>
 
@@ -205,7 +205,7 @@ Lenaneo, liteko le liphutheloana li entsoe ho Codex ka [GPT-6.3 Astra](https://d
 Sebelisa Node.js 24 le npm. Ho Linux kenya [lisebelisoa tsa desktophong](../linux.md) pele.
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -215,6 +215,6 @@ Sebelisa `npm run check` bakeng sa liteko ntle le inthanete, `npm run smoke` bak
 
 ## Tlatsetso le laesense
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
 Tapumo ke projeke e ikemetseng tlas’a laesense ea MIT. U ka e sebelisa, oa e fetola kapa oa etsa kopi ea hao. Ha e hloke ak’haonte ea Tapumo kapa seva ea poraefete. Litšebeletso le mehlala e meng li na le lipehelo tsa tsona. Tokelo ea khatiso 2026 Saad Kamal le batlatsetsi ba Opensky.

@@ -1,7 +1,7 @@
 [← Мови](README.md) · українська · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Найкраща альтернатива OpenAI Skydive з відкритим кодом
@@ -213,7 +213,7 @@ Tapumo безкоштовний. За вбудовані команди й ло�
 Використовуйте Node.js 24 і npm. На Linux спочатку встановити настільні інструменти. [Руководство Linux](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Створюйте і перевіряйте незапаковане додаток для поточної операційної системи. |
 | `npm run dist` | Створюйте установки та архіви для цільової системи. |
 
-При повідомленні про помилку включайте операційну систему, вхід, який ви спробували і що сталося. У даному керівництві пояснюються драйвери для настільного комп'ютера, розпізнавання команд, модельні сесії та перевірки випуску. [Повідомлення про проблему](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Докладний гід](../../CONTRIBUTING.md)
+При повідомленні про помилку включайте операційну систему, вхід, який ви спробували і що сталося. У даному керівництві пояснюються драйвери для настільного комп'ютера, розпізнавання команд, модельні сесії та перевірки випуску. [Повідомлення про проблему](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Докладний гід](../../CONTRIBUTING.md)
 
 ## Ліцензія
 

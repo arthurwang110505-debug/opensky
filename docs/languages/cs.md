@@ -1,7 +1,7 @@
 [← Jazyky](README.md) · čeština · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Nejlepší open source alternativa k OpenAI Skydive
@@ -213,7 +213,7 @@ Aplikace, testy a instalační balíčky byly vytvořeny pomocí [GPT-6.3 Astra]
 Použijte Node.js 24 a npm. Na Linuxu nejdřív nainštalujte nástroje. [Linuxový průvodce](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Vytvořte a zkontrolujte nevybalenou aplikaci pro aktuální operační systém. |
 | `npm run dist` | Vytvořte instalatory a archivy pro cílový systém. |
 
-Při hlášení chyby zahrněte svůj operační systém, vstup, který jste vyzkoušeli a co se stalo. V příspěvkovém průvodci se vysvětlují stůlové ovladače, rozpoznávání příkazů, modelové sezení a kontroly propuštění. [Zprávy o problému](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Příspěvkový průvodce](../../CONTRIBUTING.md)
+Při hlášení chyby zahrněte svůj operační systém, vstup, který jste vyzkoušeli a co se stalo. V příspěvkovém průvodci se vysvětlují stůlové ovladače, rozpoznávání příkazů, modelové sezení a kontroly propuštění. [Zprávy o problému](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Příspěvkový průvodce](../../CONTRIBUTING.md)
 
 ## Licence
 

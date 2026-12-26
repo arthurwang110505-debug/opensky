@@ -1,7 +1,7 @@
 [← Språk](README.md) · norsk bokmål · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Det beste alternativet til OpenAI Skydive med åpen kildekode
@@ -213,7 +213,7 @@ Appen, testene og pakkene ble laget med [GPT-6.3 Astra](https://developers.opena
 Bruk Node.js 24 og npm. På Linux, installere skrivebordet verktøy først. [Linux-guide](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Bygg og inspiserer en upakket app for det nåværende operativsystemet. |
 | `npm run dist` | Bygg installerere og arkiver for målsystemet. |
 
-Når du rapporterer en feil, inkluder operativsystemet ditt, inngangen du prøvde og hva som skjedde. Den bidragende guiden forklarer skrivebordsdrivere, kommando gjenkjenning, modell sesjoner og frigjøring kontroller. [Rapportere et problem](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Bidrager guide](../../CONTRIBUTING.md)
+Når du rapporterer en feil, inkluder operativsystemet ditt, inngangen du prøvde og hva som skjedde. Den bidragende guiden forklarer skrivebordsdrivere, kommando gjenkjenning, modell sesjoner og frigjøring kontroller. [Rapportere et problem](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Bidrager guide](../../CONTRIBUTING.md)
 
 ## Lisens
 

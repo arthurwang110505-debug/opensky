@@ -1,7 +1,7 @@
 [← Språk](README.md) · svenska · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Det bästa alternativet till OpenAI Skydive med öppen källkod
@@ -213,7 +213,7 @@ Appen, testerna och paketen byggdes med [GPT-6.3 Astra](https://developers.opena
 Använd Node.js 24 och npm. På Linux installerar du verktygen först. [Linux-guide](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Skapa och kontrollera en upppackad app för det nuvarande operativsystemet. |
 | `npm run dist` | Bygg installerare och arkiv för målsystemet. |
 
-När du rapporterar ett fel, inkludera ditt operativsystem, den ingång du försökte och vad som hände. Den bidragande guiden förklarar skrivbordsdrivarna, kommandoerkännandet, modellsessionerna och release-kontrollen. [Rapportera ett problem](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Bidragsriktning](../../CONTRIBUTING.md)
+När du rapporterar ett fel, inkludera ditt operativsystem, den ingång du försökte och vad som hände. Den bidragande guiden förklarar skrivbordsdrivarna, kommandoerkännandet, modellsessionerna och release-kontrollen. [Rapportera ett problem](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Bidragsriktning](../../CONTRIBUTING.md)
 
 ## Licens
 

@@ -8,9 +8,9 @@ test("screen sample refuses a regular X11 display or an unrelated X server", () 
     DISPLAY: ":104",
     XAUTHORITY: "/tmp/xvfb-run.demo/Xauthority",
     GITHUB_ACTIONS: "true",
-    GITHUB_REPOSITORY: "arthurwang110505-debug/opensky",
+    GITHUB_REPOSITORY: "arthurwang110505-debug/tapumo",
     RUNNER_ENVIRONMENT: "github-hosted",
-    TAPUMO_LINUX_SOURCE: "arthurwang110505-debug/opensky",
+    TAPUMO_LINUX_SOURCE: "arthurwang110505-debug/tapumo",
   };
   const fs = {
     readlinkSync: () => "/usr/bin/Xvfb",

@@ -39,7 +39,7 @@ if (process.versions.electron) {
   assert(
     process.platform === "darwin" &&
       env.GITHUB_ACTIONS === "true" &&
-      env.GITHUB_REPOSITORY === "arthurwang110505-debug/opensky" &&
+      env.GITHUB_REPOSITORY === "arthurwang110505-debug/tapumo" &&
       env.RUNNER_ENVIRONMENT === "github-hosted",
     "Use the official hosted macOS verification job",
   );

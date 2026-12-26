@@ -1,7 +1,7 @@
 [← Езици](README.md) · български · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — Най-добрата алтернатива на OpenAI Skydive с отворен код
@@ -213,7 +213,7 @@ Tapumo е безплатен. Локалните команди и модели 
 Използвайте Node.js 24 и npm. На Linux, първо инсталирайте инструментите за работа. [Линукс ръководство](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Създайте и проверявайте непаковано приложение за текущата операционна система. |
 | `npm run dist` | Създайте инсталатори и архиви за целевата система. |
 
-Когато докладвате грешка, включете операционната си система, въвеждането, което сте опитали и какво се е случило. В ръководството, в което участват, се обясняват драйвърите на работното място, разпознаването на командите, моделните сесии и проверките на освобождаването. [Докладване на проблем](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Допълнителен ръковод](../../CONTRIBUTING.md)
+Когато докладвате грешка, включете операционната си система, въвеждането, което сте опитали и какво се е случило. В ръководството, в което участват, се обясняват драйвърите на работното място, разпознаването на командите, моделните сесии и проверките на освобождаването. [Докладване на проблем](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Допълнителен ръковод](../../CONTRIBUTING.md)
 
 ## Лиценз
 

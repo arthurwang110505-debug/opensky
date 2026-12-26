@@ -1,7 +1,7 @@
 [← Idiomas](README.md) · Español · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — La mejor alternativa de código abierto a OpenAI Skydive
@@ -211,7 +211,7 @@ La aplicación, las pruebas y los paquetes se crearon con [GPT-6.3 Astra](https:
 Usa Node.js 24 y npm. En Linux instala primero las herramientas del escritorio.
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -227,6 +227,6 @@ npm start
 
 ## Contribuir y licencia
 
-Si encuentras un error, indica el sistema operativo, el comando y el resultado. Quita las claves y los datos personales. [Informar de un error](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [CONTRIBUTING.md](../../CONTRIBUTING.md)
+Si encuentras un error, indica el sistema operativo, el comando y el resultado. Quita las claves y los datos personales. [Informar de un error](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [CONTRIBUTING.md](../../CONTRIBUTING.md)
 
 Puedes usar, modificar y distribuir tu propia versión de Tapumo bajo la licencia MIT. No necesitas cuenta de Tapumo. Los servicios y modelos externos tienen sus propias condiciones. [MIT](../../LICENSE) · [Créditos](../../demo/README.md#credits)

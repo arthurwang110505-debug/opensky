@@ -1,7 +1,7 @@
 [← Lingue](README.md) · italiano · [English](../../README.md)
 
 <p align="center">
-  <a href="https://github.com/arthurwang110505-debug/opensky"><img src="../social.png" width="600" alt="Tapumo"></a>
+  <a href="https://github.com/arthurwang110505-debug/tapumo"><img src="../social.png" width="600" alt="Tapumo"></a>
 </p>
 
 # Tapumo — La migliore alternativa open source a OpenAI Skydive
@@ -213,7 +213,7 @@ L’app, i test e i pacchetti sono stati realizzati con [GPT-6.3 Astra](https://
 Utilizzare Node.js 24 e npm. Su Linux, installa prima gli strumenti desktop. [Guida Linux](../linux.md)
 
 ```sh
-git clone https://github.com/arthurwang110505-debug/opensky.git
+git clone https://github.com/arthurwang110505-debug/tapumo.git
 cd opensky
 npm ci
 npm start
@@ -228,7 +228,7 @@ npm start
 | `npm run pack` | Costruire e controllare un'app non confezionata per il sistema operativo corrente. |
 | `npm run dist` | Costruire installatori e archivi per il sistema bersaglio. |
 
-Quando segnala un bug, include il tuo sistema operativo, l'ingresso che hai provato e cosa è successo. La guida contribuente spiega i driver desktop, il riconoscimento dei comandi, le sessioni di modello e i controlli di rilascio. [Segnalare un problema](https://github.com/arthurwang110505-debug/opensky/issues/new?template=bug.yml) · [Guida per i contribuenti](../../CONTRIBUTING.md)
+Quando segnala un bug, include il tuo sistema operativo, l'ingresso che hai provato e cosa è successo. La guida contribuente spiega i driver desktop, il riconoscimento dei comandi, le sessioni di modello e i controlli di rilascio. [Segnalare un problema](https://github.com/arthurwang110505-debug/tapumo/issues/new?template=bug.yml) · [Guida per i contribuenti](../../CONTRIBUTING.md)
 
 ## Licenza
 
